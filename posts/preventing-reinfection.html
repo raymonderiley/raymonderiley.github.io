@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Restore the Attacker: Preventing Reinfection After Ransomware</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>June 15, 2026</span>
+                        <span>6 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Don't Restore the Attacker: Preventing Reinfection After Ransomware</h2>
+<p class="text-lg text-[#00e673]">The fastest way to have a second incident is to rush through recovery from the first one!</p>
+</header><section class="mb-8"><p>When ransomware or other malware takes systems down, the pressure is to get everything running again. That pressure is understandable, but it is also how organizations end up getting hit twice. Attackers rarely just encrypt files and leave. They usually spend days or weeks inside first, creating extra admin accounts, stealing credentials, planting scheduled tasks and remote access tools, and sometimes tampering with backups. If you restore systems without removing that foothold, you are putting the attacker back on the network yourself.</p>
+<p>Recovering from a cyber event is not the same as recovering from a power outage or a failed storage array. In a normal disaster you trust your environment and your backups. In a cyber event you have to <strong>prove</strong> they are clean before you trust them. That is why a cyber recovery time objective is usually longer than an operational one (see <a class="text-[#00e673] underline" href="Two-RTOs.html">We Have Two Different RTOs?</a>). The rest of this post walks through what to do, in order, to keep recovery from turning into reinfection.</p></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">1. Contain First, and Preserve the Evidence</h2><div>
+<p>Isolate affected systems from the network, but do not wipe or rebuild them yet. Disconnecting a host stops the spread; reimaging it destroys the evidence you need to learn how the attacker got in and what they touched.</p>
+<ul class="list"><li>Segment or disconnect affected hosts, block known malicious domains and IPs, and disable any accounts confirmed as compromised.</li>
+<li>Capture memory and disk images from key systems before shutting them down, and pull logs from identity, endpoint, firewall, VPN, and cloud platforms before they roll over.</li>
+<li>Keep a chain-of-custody record. Legal counsel, cyber insurance carriers, and regulators may all need it later.</li>
+<li>Bring in incident-response specialists early, along with database administrators and application owners who know what "normal" data looks like. Their input matters later when you validate restores.</li></ul></div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">2. Treat Identity as Compromised Until Proven Otherwise</h2><div>
+<p>In most serious incidents the attacker reaches domain-level or near-domain-level privilege. Directory services are the master key to the environment, so they need to be recovered before anything that depends on them.</p>
+<h3 class="text-xl font-semibold text-[#00e673] mt-4">Active Directory</h3><ul class="list"><li>Review domain controllers for unknown admin accounts, changes to privileged groups, altered Group Policy Objects, new trusts, and accounts granted replication rights (the permission that lets an attacker pull every password hash).</li>
+<li>Reset the KRBTGT account password twice, waiting for replication and ticket lifetimes between resets, so forged "golden tickets" stop working.</li>
+<li>Reset passwords for all privileged accounts, service accounts, and accounts that showed up in the investigation. Rotate local administrator passwords on servers and workstations.</li>
+<li>If the directory's integrity cannot be confirmed, restore it from a known-good backup into an isolated environment, clean it there, and only then bring it forward. Rebuilding applications on top of a poisoned directory undoes everything else.</li>
+<li>Extend the same review to cloud identity: federation settings, app registrations, OAuth consents, conditional access policies, and active sessions or refresh tokens.</li>
+</ul><h3 class="text-xl font-semibold text-[#00e673] mt-4">Privilege Elevation and Password Vaults</h3><p>Privileged access management (PAM) platforms, password vaults, and endpoint privilege elevation tools are high-value targets because they hold or hand out the keys to everything else. Do not assume they are safe just because they are security tools.</p>
+<ul class="list"><li>Confirm the vault itself was not accessed. Review its admin accounts, policy changes, new safes or credential groups, API or integration accounts, and session recordings for the compromise window.</li>
+<li>Once the vault is confirmed clean (or rebuilt), rotate every credential it manages, especially domain admin, database, hypervisor, backup, and cloud console accounts.</li>
+<li>Review break-glass and emergency accounts, re-enroll MFA for privileged users, and remove standing admin rights that crept in during the response.</li>
+<li>Check elevation rules on endpoints and servers (allow lists, sudo rules, just-in-time access policies) for entries the attacker may have added to quietly regain admin rights.</li>
+</ul></div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">3. Find the Way In and Close It</h2><div>
+<p>Restoring without knowing how the attacker got in means leaving the door open. Before broad restoration, the response team should identify the initial access path and close it, whether that was an unpatched internet-facing system, a VPN account without MFA, a phished user, or a third-party remote connection. Then hunt for persistence: scheduled tasks, new services, web shells, startup entries, unauthorized remote monitoring tools, and cloud access keys. Every one you miss is a way back in.</p>
+</div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">4. Verify Backup Integrity and Choose the Right Recovery Point</h2><div>
+<p>"We have backups" is not the same as "we have clean backups." Attackers often sit inside the environment long before they launch encryption, so your most recent backup may include their tools.</p>
+<ul class="list">
+<li>Confirm the backup platform itself was not compromised: console accounts, retention changes, deleted or expired jobs, and disabled immutability.</li>
+<li>Use the investigation timeline to identify the earliest sign of attacker activity. Recovery points before that date are the safest candidates.</li>
+<li>Scan candidate restore points for known indicators of compromise and malware before restoring them into production.</li>
+<li>Balance data loss against risk. An older point means more lost data; a newer point needs more scanning and cleanup. The business owner and incident team should make that decision together, and it should be written down.</li>
+<li>Prefer restoring data over restoring operating systems. Rebuild servers from trusted, patched images and then load data, rather than bringing back a full system image that may carry persistence.</li>
+</ul></div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">5. Restore into a Clean Environment</h2><div>
+<p>Restore into an isolated recovery environment, sometimes called a clean room, that has no network path to the compromised production environment. Build it with new credentials, current patches, and endpoint detection and response running before any restored data arrives. Systems should be proven clean there, not after they are back on the production network.</p>
+</div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">6. Validate Before You Reconnect</h2><div>
+<p>A system that boots is not a system that is ready. Before anything is reconnected, it should pass a validation gate with named owners who sign off.</p>
+<ul class="list"><li><strong class="text-[#00e673] font-semibold">Data consistency:</strong> run database integrity checks, replay or reconcile transaction logs, and compare record counts and balances with upstream and downstream systems.</li>
+<li><strong class="text-[#00e673] font-semibold">Access controls:</strong> confirm group memberships, service account permissions, and application roles match the approved baseline, with no unexplained accounts.</li>
+<li><strong class="text-[#00e673] font-semibold">Applications:</strong> run functional and integration tests, including interfaces, batch jobs, and third-party connections.</li>
+<li><strong class="text-[#00e673] font-semibold">Business-critical transactions:</strong> have business owners run real end-to-end transactions such as placing an order, processing a payment, or closing a ticket, and confirm the results.</li>
+<li><strong class="text-[#00e673] font-semibold">Security posture:</strong> confirm endpoint protection is reporting, logging is flowing to the monitoring platform, and a final compromise scan comes back clean.</li>
+</ul></div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">7. Reconnect in Stages and Watch Closely</h2><div>
+<p>Bring systems back in priority order, starting with identity and core infrastructure and then moving through critical applications, instead of reconnecting everything at once. Keep heightened monitoring and threat hunting in place for weeks afterward, block known attacker infrastructure, restrict outbound traffic, and watch for the same tools and accounts showing up again. Attackers often come back to see whether their access still works.</p>
+</div></section><section class="mb-8"><h2 class="text-2xl font-bold text-[#00e673] mt-8">Leadership Translation</h2><div>
+<p>For executives, the message is simple: a clean recovery takes longer than a fast one, and that extra time buys you not doing this twice. Ask three questions before approving reconnection: <em>Do we know how they got in, and is it closed? Have we reset the keys, meaning identity, privileged accounts, and the vault? Have the business owners confirmed their critical transactions work on clean systems?</em> If any answer is "not yet," the environment is not ready.</p>
+<p>Finally, capture what you learned. Update DR and cyber recovery runbooks, adjust recovery time expectations, fix the control gaps the attacker used, and rehearse the cleanup in your next tabletop. That way the next recovery starts from a stronger position.</p>
+</div></section></div></body></html>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>
