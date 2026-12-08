@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Clean Room: Infrastructure's Role When Disaster or a Cyberattack Hits | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>February 14, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The Clean Room: Infrastructure's Role When Disaster or a Cyberattack Hits</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Two Kinds of Bad Day</h2>
+In a traditional disaster, such as a flood, a power failure, or a failed data center, the production site is gone or unreachable, but it is not lying to you. You fail over to the recovery site, bring the systems up, and get back to business. In a cyberattack, the production site may still be running and look perfectly normal while the attacker sits inside it. The identity system, the management consoles, the hypervisor, and possibly the backups may all be compromised. Failing over the way you would for a flood can simply carry the attacker along with you.
+
+That is the reason for a clean room, also called an isolated recovery environment. It is a place where you can restore systems, inspect them, prove they are trustworthy, and only then put them back into service. Infrastructure is what makes that possible. The compute and storage give you somewhere to rebuild. The network decides who and what can reach that rebuilt environment, and that decision is what keeps it clean. For the time targets that go with this work, see <a href="Two-RTOs.html" class="text-[#00e673] hover:underline">We Have Two Different RTOs</a>.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Ideal: A 1:1 Recovery Location</h2>
+In the best case, the recovery location mirrors production one for one. The same hypervisor versions, the same cluster sizes, the same storage tiers, and the same virtual machine templates are already in place. When that is true, the server and virtualization layer needs no design work during a crisis. The job becomes environment validation, not construction:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Baseline match:</strong> Confirm the compute, storage, and hypervisor builds match the documented baseline and have not drifted since the last test.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Known-good images:</strong> Confirm the gold images and templates in the clean room are the known-good versions, checked against stored hashes.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Capacity:</strong> Confirm the clean room can host the critical tier at the same time as the forensic work, not one after the other.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Management plane:</strong> Confirm the hypervisor managers, storage consoles, and out-of-band hardware controllers are reachable only from inside the clean room and use clean-room-only credentials.</p></div>
+That last point leads into the part that is genuinely different: the network.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Network Is Where the Clean Room Is Different</h2>
+A production network is built to connect things. A clean room network is built to keep things apart. The starting rule is simple: nothing in and nothing out. Every flow is denied by default in both directions, and each exception is opened on purpose, for a named reason, for a limited time, and is closed again afterward.
+
+You can think of it as zero trust taken one step further. Zero trust says "verify every request before allowing it." A clean room says "there are no requests unless we created the path for them." Two directions matter, and each has its own reason.
+
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  Nothing Gets Out:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">If a restored system still carries malware, a dormant implant, or a scheduled task, it must not be able to call home, receive commands, or send data anywhere. Blocking egress turns a hidden infection into a visible one: it tries to connect, the connection fails, and the attempt shows up in the firewall logs.</p><p style="margin: 0 0 6px 0;">There is no default route to the internet and no peering to production or the corporate network. Internal DNS answers only for clean-room names and resolves nothing outside, which also removes DNS tunneling as a way out.</p><p style="margin: 0 0 6px 0;">The few things that must leave, mainly security telemetry, go out one way through a log forwarder or data diode to a monitoring platform that sits outside the compromised estate. Nothing can come back along that path.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Nobody Gets In, Except the People Recovering:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Access is limited to a named roster of responders and testers, using identities that exist only in the clean room. If the production directory is compromised, trusting it here would hand the attacker the keys.</p><p style="margin: 0 0 6px 0;">Entry goes through a dedicated VPN gateway and a jump host. There is no direct access to any server, hypervisor, or storage console.</p><p style="margin: 0 0 6px 0;">Access is granted just in time, expires on its own, and every privileged session is recorded.</p></div>
+The diagram below shows a reference layout. The perimeter firewall surrounds everything, and the internal zones are separated from each other as well, so a problem found in the staging zone cannot spread into the rebuild zone.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clean room reference network architecture">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker>
+    <marker id="a1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker>
+  </defs>
+  <text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Clean Room Reference Architecture (default deny, in and out)</text>
+
+  <!-- Production -->
+  <rect x="15" y="50" width="200" height="160" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="2"/>
+  <text x="115" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#f87171">Production site</text>
+  <text x="115" y="92" text-anchor="middle" font-size="12" fill="#f87171">(suspect / quarantined)</text>
+  <text x="30" y="118" font-size="11.5" fill="#d4d4d4">• Corporate directory: untrusted</text>
+  <text x="30" y="136" font-size="11.5" fill="#d4d4d4">• Management plane: untrusted</text>
+  <text x="30" y="154" font-size="11.5" fill="#d4d4d4">• Preserved for forensics</text>
+  <text x="30" y="172" font-size="11.5" fill="#d4d4d4">• Not a source for restores</text>
+  <text x="30" y="190" font-size="11.5" fill="#d4d4d4">• Rebuilt only after sign-off</text>
+
+  <!-- No connection -->
+  <line x1="215" y1="130" x2="285" y2="130" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="250" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#ef4444">✕</text>
+  <text x="250" y="160" text-anchor="middle" font-size="10.5" fill="#f87171">no link</text>
+
+  <!-- Vault -->
+  <rect x="15" y="330" width="200" height="200" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="115" y="354" text-anchor="middle" font-size="14" font-weight="700" fill="#60a5fa">Immutable / air-gapped</text>
+  <text x="115" y="372" text-anchor="middle" font-size="14" font-weight="700" fill="#60a5fa">backup vault</text>
+  <text x="28" y="398" font-size="11.5" fill="#d4d4d4">• Write-once, retention lock</text>
+  <text x="28" y="416" font-size="11.5" fill="#d4d4d4">• Separate admin domain</text>
+  <text x="28" y="434" font-size="11.5" fill="#d4d4d4">• Multi-person approval to</text>
+  <text x="38" y="450" font-size="11.5" fill="#d4d4d4">change retention or delete</text>
+  <text x="28" y="468" font-size="11.5" fill="#d4d4d4">• Isolated from prod network</text>
+  <text x="28" y="486" font-size="11.5" fill="#d4d4d4">• Catalog + hashes kept apart</text>
+  <text x="28" y="504" font-size="11.5" fill="#d4d4d4">• Link to clean room is off</text>
+  <text x="38" y="520" font-size="11.5" fill="#d4d4d4">until recovery is declared</text>
+
+  <!-- Clean room boundary -->
+  <rect x="285" y="45" width="700" height="540" rx="12" fill="#04140c" stroke="#00e673" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="635" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#00e673">Isolated Recovery Environment (Clean Room)</text>
+
+  <!-- Perimeter firewall -->
+  <rect x="300" y="82" width="38" height="490" rx="6" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+  <text transform="translate(324,327) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PERIMETER FIREWALL — DENY ALL IN / DENY ALL OUT — logged</text>
+
+  <!-- Access zone -->
+  <rect x="355" y="82" width="300" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/>
+  <text x="505" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Access zone</text>
+  <text x="368" y="124" font-size="11.5" fill="#d4d4d4">• Dedicated clean-room VPN gateway</text>
+  <text x="368" y="142" font-size="11.5" fill="#d4d4d4">• Hardware-key MFA, named roster only</text>
+  <text x="368" y="160" font-size="11.5" fill="#d4d4d4">• Jump hosts / bastions (session recording)</text>
+  <text x="368" y="178" font-size="11.5" fill="#d4d4d4">• VDI broker for application testers</text>
+  <text x="368" y="196" font-size="11.5" fill="#d4d4d4">• Just-in-time access, auto-expiry</text>
+  <text x="368" y="214" font-size="11.5" fill="#d4d4d4">• No route from here to the internet</text>
+
+  <!-- Core services -->
+  <rect x="670" y="82" width="300" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/>
+  <text x="820" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Clean core services</text>
+  <text x="683" y="124" font-size="11.5" fill="#d4d4d4">• Clean-room identity (no trust to prod)</text>
+  <text x="683" y="142" font-size="11.5" fill="#d4d4d4">• Internal DNS (no outside resolution)</text>
+  <text x="683" y="160" font-size="11.5" fill="#d4d4d4">• Internal time source</text>
+  <text x="683" y="178" font-size="11.5" fill="#d4d4d4">• Key and secrets store (new keys)</text>
+  <text x="683" y="196" font-size="11.5" fill="#d4d4d4">• Certificate authority (re-issue)</text>
+  <text x="683" y="214" font-size="11.5" fill="#d4d4d4">• Hypervisor/storage management</text>
+
+  <!-- Staging -->
+  <rect x="355" y="250" width="300" height="150" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="505" y="270" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fbbf24">Staging / quarantine zone</text>
+  <text x="368" y="292" font-size="11.5" fill="#d4d4d4">• Backups mounted read-only</text>
+  <text x="368" y="310" font-size="11.5" fill="#d4d4d4">• Malware and indicator-of-compromise scans</text>
+  <text x="368" y="328" font-size="11.5" fill="#d4d4d4">• Integrity checks against vault hashes</text>
+  <text x="368" y="346" font-size="11.5" fill="#d4d4d4">• Forensic workstations</text>
+  <text x="368" y="364" font-size="11.5" fill="#d4d4d4">• Pick the last known good restore point</text>
+  <text x="368" y="382" font-size="11.5" fill="#d4d4d4">• Cannot reach the rebuild zone directly</text>
+
+  <!-- Restore -->
+  <rect x="670" y="250" width="300" height="150" rx="8" fill="#0a0a0a" stroke="#00e673" stroke-width="1.5"/>
+  <text x="820" y="270" text-anchor="middle" font-size="13.5" font-weight="700" fill="#00e673">Restore and rebuild zone</text>
+  <text x="683" y="292" font-size="11.5" fill="#d4d4d4">• Compute cluster mirrors prod 1:1</text>
+  <text x="683" y="310" font-size="11.5" fill="#d4d4d4">• Storage sized for the critical tier</text>
+  <text x="683" y="328" font-size="11.5" fill="#d4d4d4">• Rebuild OS from gold images</text>
+  <text x="683" y="346" font-size="11.5" fill="#d4d4d4">• Restore data only (not binaries)</text>
+  <text x="683" y="364" font-size="11.5" fill="#d4d4d4">• Rotate every credential and key</text>
+  <text x="683" y="382" font-size="11.5" fill="#d4d4d4">• Harden, patch, then hand to testing</text>
+
+  <!-- Validation -->
+  <rect x="355" y="418" width="300" height="150" rx="8" fill="#0a0a0a" stroke="#00e673" stroke-width="1.5"/>
+  <text x="505" y="438" text-anchor="middle" font-size="13.5" font-weight="700" fill="#00e673">Application validation zone</text>
+  <text x="368" y="460" font-size="11.5" fill="#d4d4d4">• Restored app tiers (web, app, data)</text>
+  <text x="368" y="478" font-size="11.5" fill="#d4d4d4">• Testers reach the front end only</text>
+  <text x="368" y="496" font-size="11.5" fill="#d4d4d4">• Test accounts, known test transactions</text>
+  <text x="368" y="514" font-size="11.5" fill="#d4d4d4">• Stubbed outside dependencies</text>
+  <text x="368" y="532" font-size="11.5" fill="#d4d4d4">• Owner and security sign-off recorded</text>
+  <text x="368" y="550" font-size="11.5" fill="#d4d4d4">• Then the promotion gate</text>
+
+  <!-- Egress exceptions -->
+  <rect x="670" y="418" width="300" height="150" rx="8" fill="#1a0f06" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="820" y="438" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fb923c">Controlled exceptions (off by default)</text>
+  <text x="683" y="460" font-size="11.5" fill="#d4d4d4">• One-way log export (data diode) to an</text>
+  <text x="693" y="476" font-size="11.5" fill="#d4d4d4">outside monitoring platform</text>
+  <text x="683" y="494" font-size="11.5" fill="#d4d4d4">• Offline patch and package mirror,</text>
+  <text x="693" y="510" font-size="11.5" fill="#d4d4d4">seeded and scanned before use</text>
+  <text x="683" y="528" font-size="11.5" fill="#d4d4d4">• Forward proxy: allowlist only, opened</text>
+  <text x="693" y="544" font-size="11.5" fill="#d4d4d4">per change, time-boxed, then closed</text>
+
+  <!-- Vault to staging -->
+  <path d="M215,420 L340,420" stroke="#00e673" stroke-width="3" fill="none" marker-end="url(#a1g)"/>
+  <text x="255" y="410" text-anchor="middle" font-size="10.5" fill="#00e673">one-way</text>
+  <text x="252" y="440" text-anchor="middle" font-size="10.5" fill="#00e673">restore link</text>
+  <line x1="338" y1="420" x2="353" y2="360" stroke="#00e673" stroke-width="3" marker-end="url(#a1g)"/>
+
+  <!-- Staging to restore -->
+  <line x1="655" y1="325" x2="668" y2="325" stroke="#d4d4d4" stroke-width="2" marker-end="url(#a1)"/>
+  <!-- restore to validation -->
+  <path d="M760,400 L760,410 L610,410 L610,418" stroke="#d4d4d4" stroke-width="2" fill="none" marker-end="url(#a1)"/>
+  <text x="768" y="413" font-size="9.5" fill="#d4d4d4">after scan passes</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#04140c;border:2px dashed #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Clean room boundary (isolated recovery environment)</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#f97316;border-radius:2px;vertical-align:middle;margin-right:6px;"></span><span>Perimeter firewall: deny all in and out</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Production site: suspect, no connection to the clean room</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Immutable / air-gapped backup vault</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Staging / quarantine: untrusted data being checked</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trusted zones: rebuild and application validation</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Supporting zones: access and core services</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a0f06;border:2px dashed #fb923c;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Controlled exceptions: off by default, time-boxed</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #00e673;vertical-align:middle;margin-right:6px;"></span><span>One-way restore path from the vault</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px dashed #ef4444;vertical-align:middle;margin-right:6px;"></span><span>No link allowed</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Internal flow, only after checks pass</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. The production site and the backup vault sit outside the boundary. The only path in for data is a one-way restore link from the vault that is opened when recovery is declared. Internal zones are segmented from each other, and the only planned outbound path is one-way telemetry.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Getting the Recovery Team In: Due Diligence Access</h2>
+The responders who scan backups, investigate, and rebuild need real administrative access. That makes their path the one most worth protecting. The main principle is that nothing used to get in should depend on production: not the laptop, not the network connection, not the identity, and not the MFA system.
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Clean device:</strong> A freshly imaged laptop or a privileged access workstation kept in storage for this purpose. It has never been joined to the production domain.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Out-of-band connection:</strong> A separate internet circuit or a cellular link, not the corporate WAN, which may be watched or unavailable.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Dedicated VPN:</strong> A clean-room-only gateway using device certificates plus hardware security keys. Its address pool is allowed to reach the jump hosts and nothing else.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Jump host:</strong> Every administrative session passes through a recorded bastion. Two people approve privileged actions such as opening the restore link or changing firewall rules.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Scoped reach:</strong> From the jump host, responders reach the staging, forensic, and rebuild zones. Access ends at the end of the shift and has to be granted again.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Getting the Application Tester In: Validation Access</h2>
+Application testers need something very different. They have to confirm that the application works and that its data is right, not administer servers. They should see the application exactly as an end user would and nothing beyond that. Their path shares the clean device, out-of-band connection, and VPN steps, but it ends in a much smaller space:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Separate VPN group:</strong> Testers get their own address pool, so firewall rules can tell testers and responders apart.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Virtual desktop only:</strong> The firewall allows the tester pool to reach only the VDI broker. The tester works inside a virtual desktop or isolated browser session hosted in the clean room, with clipboard, file transfer, printing, and drive mapping turned off.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Front end only:</strong> From that desktop, the tester reaches only the front end of the application under test. There is no path to the database, the hypervisor, the staging zone, or any other application.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Recorded sign-off:</strong> Testers use test accounts created in the clean-room identity system and run a scripted set of known transactions. Their sign-off is recorded and becomes one of the conditions of the promotion gate.</p></div>
+<!-- ===== DESIGN 2 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Access paths for responders and application testers">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker>
+  </defs>
+  <text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 2 — How People Get Into the Clean Room</text>
+
+  <!-- clean room boundary band -->
+  <rect x="468" y="40" width="522" height="420" rx="10" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/>
+  <text x="729" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#00e673">Inside the clean room</text>
+  <rect x="470" y="70" width="22" height="380" fill="#f97316"/>
+  <text transform="translate(485,260) rotate(-90)" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">PERIMETER FIREWALL</text>
+
+  <!-- Lane A -->
+  <text x="12" y="88" font-size="14" font-weight="700" fill="#60a5fa">A. Recovery team (due diligence)</text>
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="10" y="100" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="80" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">1. Clean device</text>
+    <text x="20" y="140">Fresh image or</text><text x="20" y="156">stored privileged</text><text x="20" y="172">workstation; never</text><text x="20" y="188">on the prod domain</text>
+
+    <rect x="165" y="100" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="235" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">2. Out-of-band link</text>
+    <text x="175" y="140">Separate ISP or</text><text x="175" y="156">cellular; not the</text><text x="175" y="172">corporate WAN</text>
+
+    <rect x="320" y="100" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="390" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">3. Clean-room VPN</text>
+    <text x="330" y="140">Device cert +</text><text x="330" y="156">hardware key;</text><text x="330" y="172">"Responder" pool;</text><text x="330" y="188">named roster only</text>
+
+    <rect x="505" y="100" width="150" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="580" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">4. Firewall rule</text>
+    <text x="515" y="140">Responder pool →</text><text x="515" y="156">jump hosts only</text><text x="515" y="172">(SSH / RDP / HTTPS)</text><text x="515" y="188">everything else: deny</text>
+
+    <rect x="670" y="100" width="150" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="745" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">5. Jump host</text>
+    <text x="680" y="140">Session recording;</text><text x="680" y="156">just-in-time grant;</text><text x="680" y="172">two-person rule for</text><text x="680" y="188">privileged changes</text>
+
+    <rect x="835" y="100" width="145" height="110" rx="7" fill="#1a1306" stroke="#f59e0b"/>
+    <text x="907" y="120" text-anchor="middle" font-weight="700" fill="#ffffff">6. Work zones</text>
+    <text x="845" y="140">Staging and</text><text x="845" y="156">forensics; restore</text><text x="845" y="172">and rebuild; core</text><text x="845" y="188">services admin</text>
+  </g>
+  <g stroke="#d4d4d4" stroke-width="2" marker-end="url(#a2)">
+    <line x1="150" y1="155" x2="163" y2="155"/><line x1="305" y1="155" x2="318" y2="155"/>
+    <line x1="460" y1="155" x2="503" y2="155"/><line x1="655" y1="155" x2="668" y2="155"/><line x1="820" y1="155" x2="833" y2="155"/>
+  </g>
+
+  <!-- Lane B -->
+  <text x="12" y="268" font-size="14" font-weight="700" fill="#60a5fa">B. Application tester (validation)</text>
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="10" y="280" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="80" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">1. Clean device</text>
+    <text x="20" y="320">Issued for the</text><text x="20" y="336">recovery; no local</text><text x="20" y="352">admin needed</text>
+
+    <rect x="165" y="280" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="235" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">2. Out-of-band link</text>
+    <text x="175" y="320">Same separate</text><text x="175" y="336">connection as</text><text x="175" y="352">responders</text>
+
+    <rect x="320" y="280" width="140" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="390" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">3. Clean-room VPN</text>
+    <text x="330" y="320">"Tester" pool;</text><text x="330" y="336">test identity from</text><text x="330" y="352">clean-room IdP;</text><text x="330" y="368">time-boxed</text>
+
+    <rect x="505" y="280" width="150" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="580" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">4. Firewall rule</text>
+    <text x="515" y="320">Tester pool →</text><text x="515" y="336">VDI broker only</text><text x="515" y="352">(HTTPS)</text><text x="515" y="368">everything else: deny</text>
+
+    <rect x="670" y="280" width="150" height="110" rx="7" fill="#0a0a0a" stroke="#525252"/>
+    <text x="745" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">5. VDI / isolated</text>
+    <text x="745" y="315" text-anchor="middle" font-weight="700" fill="#ffffff">browser session</text>
+    <text x="680" y="336">No clipboard, file</text><text x="680" y="352">transfer, printing,</text><text x="680" y="368">or drive mapping</text>
+
+    <rect x="835" y="280" width="145" height="110" rx="7" fill="#05190f" stroke="#00e673"/>
+    <text x="907" y="300" text-anchor="middle" font-weight="700" fill="#ffffff">6. App front end</text>
+    <text x="845" y="320">Validation zone</text><text x="845" y="336">only; scripted test</text><text x="845" y="352">transactions;</text><text x="845" y="368">sign-off recorded</text>
+  </g>
+  <g stroke="#d4d4d4" stroke-width="2" marker-end="url(#a2)">
+    <line x1="150" y1="335" x2="163" y2="335"/><line x1="305" y1="335" x2="318" y2="335"/>
+    <line x1="460" y1="335" x2="503" y2="335"/><line x1="655" y1="335" x2="668" y2="335"/><line x1="820" y1="335" x2="833" y2="335"/>
+  </g>
+
+  <!-- Blocked for testers -->
+  <rect x="505" y="405" width="475" height="44" rx="7" fill="#1c0909" stroke="#ef4444" stroke-dasharray="5 3"/>
+  <text x="742" y="423" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f87171">Blocked for testers: database tier, staging, rebuild, core services,</text>
+  <text x="742" y="440" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f87171">other applications, the internet, and production</text>
+
+  <!-- Controls footer -->
+  <rect x="10" y="470" width="980" height="42" rx="7" fill="#111111" stroke="#404040"/>
+  <text x="500" y="488" text-anchor="middle" font-size="11.5" fill="#d4d4d4">Applies to both lanes: identities exist only in the clean room · access expires at end of shift · every session and denied</text>
+  <text x="500" y="504" text-anchor="middle" font-size="11.5" fill="#d4d4d4">connection is logged to the one-way telemetry feed · roster changes need the recovery lead's approval</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#04140c;border:2px dashed #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Inside the clean room</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#f97316;border-radius:2px;vertical-align:middle;margin-right:6px;"></span><span>Perimeter firewall: where the two paths split</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Access step (device, connection, VPN, rule, host)</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Responder work zones: suspect data handled here</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Tester destination: application front end only</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px dashed #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Blocked: no access for testers</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Path a person follows to get in</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 2. Both groups enter the same way and split at the firewall. Responders land on a recorded jump host with reach into the work zones. Testers land in a locked-down virtual desktop that can see only the application front end.</p></div>
+<!-- ===== DESIGN 2 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Bringing Backups In: From the Vault to the Clean Room</h2>
+Your backups are the reason the clean room has anything to recover, and they are also one of the likeliest places for an attacker to have left something behind. Attackers often sit undetected for weeks, so the most recent backup may already contain their tools. Getting the data out of the vault and into service follows a fixed sequence, and each step is a gate that has to be passed:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">The vault stays isolated until it is needed:</strong> The link between the immutable vault and the clean room is switched off in normal operations. Opening it takes two approvals and is logged. Data moves in one direction only, and the clean room side starts the transfer so the vault never has to reach out.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Staging comes first, and it is read-only:</strong> Restore points are mounted read-only in the quarantine zone. They are scanned for malware and known indicators of compromise, hashed and compared to the catalog kept separately in the vault, and checked for signs of persistence such as new scheduled tasks, unfamiliar services, or new privileged accounts.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Pick the last known good point, not the latest:</strong> If a restore point fails, the team steps back to an earlier one and tests again. The forensic timeline tells you how far back you need to go. This is also where the backup retention period proves whether it was long enough.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Rebuild, then restore:</strong> In the rebuild zone, operating systems and applications come from gold images and trusted installers, not from the backup. The backup supplies the data and configuration. Every password, key, certificate, and service account secret is replaced.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Validate, then promote:</strong> Application owners test and security signs off. Only then does the workload move through the promotion gate to a rebuilt production environment or the recovery site, following a planned change, never as a general opening of the network.</p></div>
+<!-- ===== DESIGN 3 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backup flow from immutable vault to clean room and promotion">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker>
+    <marker id="a3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker>
+  </defs>
+  <text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 3 — Backup Path: Vault → Quarantine → Rebuild → Validate → Promote</text>
+
+  <rect x="178" y="40" width="642" height="250" rx="10" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/>
+  <text x="499" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#00e673">Clean room</text>
+
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="10" y="80" width="150" height="190" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="2"/>
+    <text x="85" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#60a5fa">Immutable vault</text>
+    <text x="20" y="124">Write-once copies</text><text x="20" y="141">Retention lock</text><text x="20" y="158">Own admin domain</text><text x="20" y="175">Separate catalog</text><text x="20" y="192">and hashes</text><text x="20" y="209">Link off by default</text><text x="20" y="226">Two approvals to</text><text x="20" y="243">open the link</text>
+
+    <rect x="195" y="80" width="145" height="190" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="267" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#fbbf24">Quarantine</text>
+    <text x="205" y="124">Mount read-only</text><text x="205" y="141">Malware and IOC</text><text x="205" y="158">scans</text><text x="205" y="175">Hash vs catalog</text><text x="205" y="192">Persistence hunt</text><text x="205" y="209">(tasks, services,</text><text x="205" y="226">new admins)</text>
+
+    <rect x="355" y="80" width="140" height="190" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/>
+    <text x="425" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#ffffff">Decision</text>
+    <text x="365" y="124">Last known good</text><text x="365" y="141">point selected</text><text x="365" y="158">against the</text><text x="365" y="175">forensic timeline</text><text x="365" y="200" font-weight="700" fill="#00e673">Pass → rebuild</text><text x="365" y="220" font-weight="700" fill="#f87171">Fail → go back</text><text x="365" y="237" font-weight="700" fill="#f87171">to an earlier point</text>
+
+    <rect x="510" y="80" width="145" height="190" rx="8" fill="#0a0a0a" stroke="#00e673" stroke-width="1.5"/>
+    <text x="582" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#00e673">Rebuild + restore</text>
+    <text x="520" y="124">OS and apps from</text><text x="520" y="141">gold images</text><text x="520" y="158">Restore data and</text><text x="520" y="175">configuration only</text><text x="520" y="192">Rotate all secrets,</text><text x="520" y="209">keys, certificates</text><text x="520" y="226">Patch and harden</text>
+
+    <rect x="670" y="80" width="135" height="190" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.5"/>
+    <text x="737" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#00e673">Validate</text>
+    <text x="680" y="124">App owner tests</text><text x="680" y="141">(via VDI)</text><text x="680" y="158">Data integrity and</text><text x="680" y="175">reconciliation</text><text x="680" y="192">Security sign-off</text><text x="680" y="209">Monitoring shows</text><text x="680" y="226">no blocked call-</text><text x="680" y="243">home attempts</text>
+
+    <rect x="840" y="80" width="150" height="190" rx="8" fill="#111111" stroke="#ffffff" stroke-width="2"/>
+    <text x="915" y="102" text-anchor="middle" font-weight="700" font-size="12.5" fill="#ffffff">Promotion gate</text>
+    <text x="850" y="124">Planned change, not</text><text x="850" y="141">a network opening</text><text x="850" y="158">To rebuilt prod or</text><text x="850" y="175">the recovery site</text><text x="850" y="192">One workload at a</text><text x="850" y="209">time, in recovery</text><text x="850" y="226">priority order</text>
+  </g>
+  <g stroke="#d4d4d4" stroke-width="2.2" marker-end="url(#a3)">
+    <line x1="160" y1="175" x2="193" y2="175"/><line x1="340" y1="175" x2="353" y2="175"/>
+    <line x1="495" y1="175" x2="508" y2="175"/><line x1="655" y1="175" x2="668" y2="175"/><line x1="805" y1="175" x2="838" y2="175"/>
+  </g>
+  <path d="M425,270 L425,320 L85,320 L85,272" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a3r)"/>
+  <text x="255" y="338" text-anchor="middle" font-size="11.5" fill="#f87171" font-weight="700">Scan fails → request an earlier restore point</text>
+  <text x="915" y="300" text-anchor="middle" font-size="10.5" fill="#d4d4d4">one-way, approved</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Immutable / air-gapped backup vault</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#04140c;border:2px dashed #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Clean room boundary</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Quarantine: backups not yet trusted</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Decision point: pass or step back</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trusted: rebuilt and validated</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Promotion gate: planned change back to service</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Forward path when each gate passes</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px dashed #ef4444;vertical-align:middle;margin-right:6px;"></span><span>Scan fails: go back to an earlier restore point</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 3. Each box is a gate. Data cannot reach the rebuild zone without passing quarantine, and nothing reaches production without validation and a planned promotion.</p></div>
+<!-- ===== DESIGN 3 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Practical Exceptions, and How to Keep Them Honest</h2>
+A clean room with no connections at all is the goal, but recovery work produces real needs. The aim is to meet each one without quietly turning the room back into an ordinary network:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Patches and packages:</strong> Keep an offline mirror inside the clean room, seeded ahead of time and refreshed on a schedule. If something newer is needed, bring it in on scanned media or through a forward proxy that allows one specific destination, for one change, for a set window, and is then closed.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Telemetry:</strong> Send logs out one way to a monitoring platform outside the compromised estate. Denied outbound attempts are some of the most useful signals the clean room will produce.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Outside dependencies:</strong> Payment processors, partner feeds, and SaaS integrations stay stubbed or mocked during validation. Connect them for real only after promotion.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Every exception is written down:</strong> Each one has an owner, a reason, an opening time, and a closing time, and the list is reviewed at each shift change.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">No Clean Room? An Alternative That Still Works</h2>
+Many organizations, especially smaller ones, do not have a permanent second environment sitting idle. That does not mean recovering straight into a possibly compromised network. The alternative is an on-demand isolated recovery bubble: an environment that does not exist day to day but can be built quickly from templates kept in the vault, using the same rules described above.
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Cloud option:</strong> Build an isolated network in a separate cloud account or tenant reserved for recovery, using infrastructure-as-code templates stored with the backups. Give it no internet gateway, no peering, and deny-all security rules. Allow a private endpoint to the backup copy only, and use the provider's bastion service with break-glass identities from that separate account.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">On-premises option:</strong> Set up an isolated VLAN or routing domain at the recovery site with its own firewall context, which can even be a separate physical firewall kept in storage. Do not route it to the rest of the network. Use spare or reallocated hosts and connect them to the vault only when recovery is declared.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Service option:</strong> Some backup and recovery-as-a-service offerings include an isolated recovery environment. Check that it truly blocks outbound traffic by default and that its access does not rely on your production identity system.</p></div>
+The tradeoff is time. A bubble takes hours to build and size, while a standing clean room is ready to use. Write that build time into your cyber RTO honestly, and test the templates at least twice a year, because a template that has never been run is only a hope.
+
+<!-- ===== DESIGN 4 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alternative on-demand isolated recovery bubble options">
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker>
+  </defs>
+  <text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 4 — Alternative: On-Demand Isolated Recovery Bubble</text>
+
+  <!-- Vault center-left -->
+  <rect x="15" y="110" width="170" height="120" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="100" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#60a5fa">Immutable vault</text>
+  <text x="27" y="156" font-size="11" fill="#d4d4d4">• Backup copies</text>
+  <text x="27" y="174" font-size="11" fill="#d4d4d4">• Infrastructure-as-code</text>
+  <text x="37" y="190" font-size="11" fill="#d4d4d4">templates for the bubble</text>
+  <text x="27" y="208" font-size="11" fill="#d4d4d4">• Firewall rule sets</text>
+
+  <!-- Cloud option -->
+  <rect x="240" y="45" width="355" height="265" rx="10" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/>
+  <text x="417" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Option A — Cloud bubble</text>
+  <text x="417" y="83" text-anchor="middle" font-size="11" fill="#00e673">(separate recovery account / tenant)</text>
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="255" y="95" width="325" height="40" rx="6" fill="#f97316"/>
+    <text x="417" y="112" text-anchor="middle" font-weight="700" fill="#ffffff">No internet gateway · no peering · deny-all rules</text>
+    <text x="417" y="127" text-anchor="middle" fill="#ffffff">flow logs exported one way</text>
+    <rect x="255" y="145" width="155" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="332" y="163" text-anchor="middle" font-weight="700" fill="#ffffff">Access</text>
+    <text x="265" y="181">Provider bastion</text><text x="265" y="197">Break-glass IDs</text>
+    <rect x="425" y="145" width="155" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="502" y="163" text-anchor="middle" font-weight="700" fill="#ffffff">Quarantine subnet</text>
+    <text x="435" y="181">Private endpoint</text><text x="435" y="197">to backup copy only</text>
+    <rect x="255" y="225" width="155" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="332" y="243" text-anchor="middle" font-weight="700" fill="#ffffff">Rebuild subnet</text>
+    <text x="265" y="261">Built from IaC</text><text x="265" y="277">on declaration</text>
+    <rect x="425" y="225" width="155" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="502" y="243" text-anchor="middle" font-weight="700" fill="#ffffff">Validation subnet</text>
+    <text x="435" y="261">Tester VDI / isolated</text><text x="435" y="277">browser only</text>
+  </g>
+
+  <!-- On-prem option -->
+  <rect x="625" y="45" width="360" height="265" rx="10" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/>
+  <text x="805" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Option B — On-premises bubble</text>
+  <text x="805" y="83" text-anchor="middle" font-size="11" fill="#00e673">(at the recovery site)</text>
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="640" y="95" width="330" height="40" rx="6" fill="#f97316"/>
+    <text x="805" y="112" text-anchor="middle" font-weight="700" fill="#ffffff">Dedicated firewall context or stored spare firewall</text>
+    <text x="805" y="127" text-anchor="middle" fill="#ffffff">isolated VLAN / routing domain · no route to corporate</text>
+    <rect x="640" y="145" width="160" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="720" y="163" text-anchor="middle" font-weight="700" fill="#ffffff">Access</text>
+    <text x="650" y="181">Stored VPN appliance</text><text x="650" y="197">or local console</text>
+    <rect x="810" y="145" width="160" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="890" y="163" text-anchor="middle" font-weight="700" fill="#ffffff">Spare / borrowed hosts</text>
+    <text x="820" y="181">Wiped and reloaded</text><text x="820" y="197">from gold images</text>
+    <rect x="640" y="225" width="330" height="70" rx="6" fill="#0a0a0a" stroke="#525252"/>
+    <text x="805" y="243" text-anchor="middle" font-weight="700" fill="#ffffff">Same gates as the full clean room</text>
+    <text x="805" y="261" text-anchor="middle">quarantine → rebuild → validate → promote,</text>
+    <text x="805" y="277" text-anchor="middle">only at smaller scale (critical tier first)</text>
+  </g>
+
+  <g stroke="#00e673" stroke-width="2.5" fill="none" marker-end="url(#a4)">
+    <path d="M185,150 L238,150"/>
+    <path d="M100,230 L100,330 L610,330 L610,60 L622,60"/>
+  </g>
+  <text x="211" y="140" text-anchor="middle" font-size="10" fill="#00e673">builds</text>
+  <text x="355" y="350" text-anchor="middle" font-size="11" fill="#00e673">templates + one-way restore when declared</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Immutable vault holding backups and build templates</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#04140c;border:2px dashed #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Isolated recovery bubble, built on demand</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#f97316;border-radius:2px;vertical-align:middle;margin-right:6px;"></span><span>Isolation controls: no internet, no peering, deny all</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Bubble component (access, quarantine, rebuild, validation)</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #00e673;vertical-align:middle;margin-right:6px;"></span><span>Build from templates and one-way restore when declared</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 4. When there is no standing clean room, keep the blueprint in the vault and build the bubble on demand, either in a separate cloud account or as an isolated segment at the recovery site. The rules stay the same. Only the scale and build time change.</p></div>
+<!-- ===== DESIGN 4 END ===== -->
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">If the servers already match production, the hard engineering is in the network and identity layers: default deny in both directions, segmented zones, clean-room-only identities, a one-way path from the vault, and a planned promotion gate. Every exception gets an owner and an end time.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">In a disaster, the recovery site gets you back. In a cyberattack, the recovery site can get you back with the attacker still inside unless you have a place to check what you are restoring. The network is what makes that place trustworthy: no traffic out, no people in except the recovery team, and backups brought in through a one-way, inspected path.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">If our directory and MFA were compromised tonight, how would our recovery team log in to anything?</p><p style="margin: 0 0 6px 0;">What is the only path from our backup vault into the place where we would restore, and who can open it?</p><p style="margin: 0 0 6px 0;">If a restored server tried to reach the internet, would it succeed, and would anyone notice?</p><p style="margin: 0 0 6px 0;">How would an application owner test their system without being given administrator access?</p><p style="margin: 0;">If we do not have a standing clean room, how many hours would it take to build one, and is that number in our cyber RTO?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+If those answers are vague, the gap is not in the backup technology. It is in the infrastructure and network design around it, and that is something you can test in your next tabletop exercise. For how AI can and cannot help with this work, see <a href="ai-in-dr.html" class="text-[#00e673] hover:underline">AI in Disaster Recovery: Co-Pilot, Not Autopilot</a>.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>
