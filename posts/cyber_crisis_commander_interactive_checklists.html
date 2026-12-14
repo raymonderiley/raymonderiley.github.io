@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Crisis Commander Checklists | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Clean print layout for hardcopy or Save as PDF */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            header, footer, #bg-canvas, .no-print { display: none !important; }
+            main { padding-top: 0 !important; }
+            .print-flat { background: #ffffff !important; border: 1px solid #999999 !important; box-shadow: none !important; backdrop-filter: none !important; }
+            .print-flat * { color: #000000 !important; }
+            .phase-head { background: #f2f2f2 !important; }
+            .phase-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 1.25rem !important; }
+            input[type="text"] { background: transparent !important; border: none !important; border-bottom: 1px solid #999999 !important; border-radius: 0 !important; padding-left: 0 !important; color: #000000 !important; }
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 no-print flex flex-wrap items-center gap-6">
+                <a href="cyber-crisis-commander.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Commanding the Chaos
+                </a>
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Playbook Selector -->
+                <nav aria-label="Playbook Selector" class="no-print grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm">
+                    <button type="button" id="btn-switch-general" aria-pressed="true" class="tab-btn">
+                        <span class="flex items-center gap-2 text-left">
+                            <i class="fa-solid fa-file-shield"></i>
+                            <span>General Cyber Incident (Non-Ransomware)</span>
+                        </span>
+                        <span id="badge-count-general" class="tab-badge">0/16</span>
+                    </button>
+                    <button type="button" id="btn-switch-ransomware" aria-pressed="false" class="tab-btn">
+                        <span class="flex items-center gap-2 text-left">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>Ransomware &amp; Data Extortion</span>
+                        </span>
+                        <span id="badge-count-ransomware" class="tab-badge">0/16</span>
+                    </button>
+                </nav>
+
+                <!-- Playbook Header Card -->
+                <article id="playbook-summary-card" class="print-flat p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>Incident Command System</span>
+                        <span>Interactive Playbook</span>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6 border-b border-neutral-800">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span id="playbook-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#00e673]/10 text-[#00e673] border border-[#00e673]/30">
+                                    <span id="playbook-pill-dot" class="w-2 h-2 rounded-full bg-[#00e673]"></span>
+                                    <span id="playbook-pill-label">Non-Ransomware Response Protocol</span>
+                                </span>
+                                <span class="text-xs font-mono text-neutral-500">4 Phases • 16 Action Items</span>
+                            </div>
+                            <h1 id="playbook-heading" class="text-3xl md:text-2xl font-bold text-[#00e673]">
+                                General Cyber Incident Commander Checklist (Non-Ransomware)
+                            </h1>
+                            <p id="playbook-subheading" class="text-sm font-mono text-neutral-400 max-w-3xl">
+                                Operational Response Playbook for Security Breaches, Unauthorized Access &amp; System Compromises
+                            </p>
+                        </div>
+
+                        <!-- Action Toolbar -->
+                        <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button type="button" id="btn-export-txt" class="px-3.5 py-2 rounded-lg text-sm bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i><span>Export (.txt)</span>
+                            </button>
+                            <button type="button" id="btn-export-csv" class="px-3.5 py-2 rounded-lg text-sm bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-csv"></i><span>Export (.csv)</span>
+                            </button>
+                            <button type="button" id="btn-print" class="px-3.5 py-2 rounded-lg text-sm bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-print"></i><span>Print / Save PDF</span>
+                            </button>
+                            <button type="button" id="btn-reset-prompt" class="px-3.5 py-2 rounded-lg text-sm bg-neutral-900 text-rose-400 border border-rose-900/60 hover:bg-rose-950/40 transition-all inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i><span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inline Reset Confirmation Bar -->
+                    <div id="inline-reset-banner" class="hidden no-print p-4 rounded-xl bg-amber-950/40 border border-amber-700/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="flex items-center gap-2.5 text-sm text-amber-200">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+                            <span id="inline-reset-text" class="font-medium">Reset all 16 tasks, timestamps, notes, and metadata for this playbook?</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="btn-reset-cancel" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:bg-neutral-800">Cancel</button>
+                            <button type="button" id="btn-reset-confirm" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">Confirm Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Incident Metadata Inputs (Isolated per Playbook) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-6 border-b border-neutral-800">
+                        <div>
+                            <label for="input-incident-id" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#00e673] mb-1.5">Incident ID / Name</label>
+                            <input type="text" id="input-incident-id" placeholder="e.g., INC-2026-089 / Op Watchtower" class="field">
+                        </div>
+                        <div>
+                            <label for="input-commander" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#00e673] mb-1.5">Incident Commander</label>
+                            <input type="text" id="input-commander" placeholder="e.g., Jordan Vance (Lead IC)" class="field">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-activation-utc" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#00e673]">Activation Time (UTC)</label>
+                                <button type="button" id="btn-set-now-utc" class="no-print text-xs font-mono font-bold text-neutral-400 hover:text-[#00e673] transition-colors">Set Now (UTC)</button>
+                            </div>
+                            <input type="text" id="input-activation-utc" placeholder="YYYY-MM-DD HH:MM UTC" class="field font-mono">
+                        </div>
+                    </div>
+
+                    <!-- Overall Progress Bar -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-bold font-mono text-white">Playbook Execution Progress</span>
+                                <span id="storage-status" class="no-print text-xs font-mono text-neutral-500">Ready</span>
+                            </div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-neutral-300">
+                                <span id="progress-fraction">0 / 16</span> Completed (<span id="progress-pct">0%</span>)
+                            </div>
+                        </div>
+                        <div class="w-full h-3 bg-neutral-900 rounded-full overflow-hidden border border-neutral-800">
+                            <div id="progress-fill" class="h-full bg-[#00e673] rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Dynamic Phases & Tasks Container -->
+                <div id="phases-container" class="space-y-6"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // Shared classes (site style: black background, neutral cards, green #00e673 accent)
+            const FIELD_CLASS = "w-full px-3.5 py-2.5 text-sm bg-black/60 border border-neutral-800 rounded-lg text-white placeholder-neutral-600 focus:outline-none focus:border-[#00e673] focus:ring-1 focus:ring-[#00e673]/40 transition";
+            const TAB_ACTIVE = "cursor-pointer flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold font-mono transition-all duration-150 bg-[#00e673] text-black";
+            const TAB_IDLE = "cursor-pointer flex items-center justify-between sm:justify-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold font-mono transition-all duration-150 text-neutral-400 hover:text-white hover:bg-neutral-900";
+            const BADGE_ACTIVE = "font-mono text-[11px] px-2 py-0.5 rounded-full bg-black/20 text-black shrink-0";
+            const BADGE_IDLE = "font-mono text-[11px] px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-400 border border-neutral-800 shrink-0";
+
+            document.querySelectorAll(".field").forEach((el) => {
+                const extra = el.classList.contains("font-mono") ? " font-mono" : "";
+                el.className = FIELD_CLASS + extra;
+            });
+
+            const PLAYBOOKS = {
+                general: {
+                    id: "general",
+                    pillLabel: "Non-Ransomware Response Protocol",
+                    title: "General Cyber Incident Commander Checklist (Non-Ransomware)",
+                    subtitle: "Operational Response Playbook for Security Breaches, Unauthorized Access & System Compromises",
+                    theme: {
+                        brandBadge: "bg-[#1B2A4A] border-[#2B6CB0]/60 text-sky-300",
+                        cardTopBorder: "border-t-[#2B6CB0]",
+                        pillClass: "bg-[#1B2A4A]/10 text-[#1B2A4A] border-[#2B6CB0]/30",
+                        pillDot: "bg-[#2B6CB0]",
+                        utcBtnText: "text-[#2B6CB0]",
+                        progressBar: "bg-[#2B6CB0]",
+                        phaseBadge: "bg-[#1B2A4A] text-white border-[#1B2A4A]",
+                        checkboxAccent: "accent-[#2B6CB0]",
+                        checkedRowBg: "bg-sky-50/50",
+                        idBadge: "bg-slate-100 text-[#1B2A4A] border-slate-200"
+                    },
+                    phases: [
+                        {
+                            id: "p1",
+                            title: "Phase 1: Immediate Triage & Command Setup",
+                            window: "0–2 Hours",
+                            items: [
+                                {
+                                    code: "1.1",
+                                    title: "Assume formal command and announce commander identity",
+                                    guidance: "Establish a single point of authority so technical teams and executives know who is running the bridge.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "1.2",
+                                    title: "Activate out-of-band communication channels",
+                                    guidance: "Move war-room discussions off primary corporate email/chat if identity or messaging systems may be compromised.",
+                                    owner: "Incident Commander / IT Ops"
+                                },
+                                {
+                                    code: "1.3",
+                                    title: "Establish separate communication swimlanes",
+                                    guidance: "Separate the Technical Response Bridge from the Executive/Stakeholder Briefing Channel to prevent micromanagement.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "1.4",
+                                    title: "Assign a dedicated Scribe / Log Keeper",
+                                    guidance: "Ensure every decision, timestamp, IOC, and action item is recorded for legal privilege and post-incident review.",
+                                    owner: "Incident Scribe"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p2",
+                            title: "Phase 2: Containment & Investigation",
+                            window: "2–12 Hours",
+                            items: [
+                                {
+                                    code: "2.1",
+                                    title: "Assess initial blast radius and critical asset impact",
+                                    guidance: "Confirm which business units, identity providers, backups, and customer-facing systems are affected.",
+                                    owner: "SOC / Forensics Lead"
+                                },
+                                {
+                                    code: "2.2",
+                                    title: "Approve emergency containment actions",
+                                    guidance: "Authorize network segmentation, credential resets, or service shutdowns while weighing operational downtime.",
+                                    owner: "Incident Commander / CISO"
+                                },
+                                {
+                                    code: "2.3",
+                                    title: "Enforce forensic evidence preservation",
+                                    guidance: "Ensure volatile memory, disk images, and cloud logs are captured before wiping or reimaging infected hosts.",
+                                    owner: "Digital Forensics Lead"
+                                },
+                                {
+                                    code: "2.4",
+                                    title: "Activate external Incident Response (IR) retainer",
+                                    guidance: "Engage third-party forensics or threat intelligence specialists early if internal capacity is strained.",
+                                    owner: "Incident Commander / Legal"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p3",
+                            title: "Phase 3: Legal, Executive & External Alignment",
+                            window: "12–24 Hours",
+                            items: [
+                                {
+                                    code: "3.1",
+                                    title: "Loop in General Counsel and outside breach counsel",
+                                    guidance: "Place the investigation under attorney-client privilege and start tracking regulatory notification clocks (e.g., SEC, GDPR).",
+                                    owner: "General Counsel"
+                                },
+                                {
+                                    code: "3.2",
+                                    title: "Notify cyber insurance carrier",
+                                    guidance: "Confirm panel vendor approval requirements before signing emergency remediation contracts.",
+                                    owner: "Risk / Legal Lead"
+                                },
+                                {
+                                    code: "3.3",
+                                    title: "Deliver structured executive situational briefing",
+                                    guidance: "Summarize confirmed facts, business impact, active mitigations, unknowns, and immediate C-suite decisions required.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "3.4",
+                                    title: "Approve internal and external holding statements",
+                                    guidance: "Review employee, customer, and PR drafts for factual accuracy so messaging does not tip off the threat actor.",
+                                    owner: "Comms Lead / IC"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p4",
+                            title: "Phase 4: Sustainment, Eradication & Recovery",
+                            window: "24+ Hours",
+                            items: [
+                                {
+                                    code: "4.1",
+                                    title: "Implement responder shift rotations and formal handoffs",
+                                    guidance: "Prevent analyst burnout by enforcing 8–12 hour shifts with documented commander-to-commander turnover briefings.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "4.2",
+                                    title: "Verify eradication and integrity of clean backups",
+                                    guidance: "Confirm persistence mechanisms are removed and restoration images are scanned before reconnecting systems.",
+                                    owner: "Infrastructure / SecOps Lead"
+                                },
+                                {
+                                    code: "4.3",
+                                    title: "Oversee phased business restoration and heightened monitoring",
+                                    guidance: "Bring services online in priority order with enhanced telemetry to detect any re-entry attempts.",
+                                    owner: "IT Ops / SOC Lead"
+                                },
+                                {
+                                    code: "4.4",
+                                    title: "Declare incident closure and schedule After-Action Review (AAR)",
+                                    guidance: "Formally stand down the crisis bridge and set a blameless post-mortem within 5–10 business days.",
+                                    owner: "Incident Commander"
+                                }
+                            ]
+                        }
+                    ]
+                },
+
+                ransomware: {
+                    id: "ransomware",
+                    pillLabel: "Ransomware & Double-Extortion Protocol",
+                    title: "Ransomware & Data Extortion Incident Commander Checklist",
+                    subtitle: "Operational Response Playbook for Encryption Events & Double-Extortion Attacks",
+                    theme: {
+                        brandBadge: "bg-[#742A2A] border-[#9B2C2C] text-rose-200",
+                        cardTopBorder: "border-t-[#9B2C2C]",
+                        pillClass: "bg-[#742A2A]/10 text-[#742A2A] border-[#9B2C2C]/30",
+                        pillDot: "bg-[#9B2C2C]",
+                        utcBtnText: "text-[#9B2C2C]",
+                        progressBar: "bg-[#9B2C2C]",
+                        phaseBadge: "bg-[#742A2A] text-white border-[#742A2A]",
+                        checkboxAccent: "accent-[#9B2C2C]",
+                        checkedRowBg: "bg-rose-50/50",
+                        idBadge: "bg-rose-50 text-[#742A2A] border-rose-200"
+                    },
+                    phases: [
+                        {
+                            id: "p1",
+                            title: "Phase 1: Immediate Triage & Isolation",
+                            window: "0–2 Hours",
+                            items: [
+                                {
+                                    code: "1.1",
+                                    title: "Assume formal command and move to out-of-band comms",
+                                    guidance: "Assume Active Directory, email, and Slack/Teams are monitored by the threat actor; use dedicated out-of-band channels immediately.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "1.2",
+                                    title: "Authorize aggressive network and identity isolation",
+                                    guidance: "Sever external internet egress, disable VPNs, isolate affected VLANs, and lock down privileged domain admin accounts.",
+                                    owner: "Incident Commander / NetOps"
+                                },
+                                {
+                                    code: "1.3",
+                                    title: "Secure immutable backups and offline storage immediately",
+                                    guidance: "Air-gap or lock down backup consoles and cloud snapshots—ransomware operators routinely target backups before deploying encryption.",
+                                    owner: "Backup / Storage Lead"
+                                },
+                                {
+                                    code: "1.4",
+                                    title: "Assign a dedicated Scribe and preserve the ransom note",
+                                    guidance: "Collect exact copies of ransom notes, encrypted file extensions, and extortion portal URLs without interacting with the threat actor.",
+                                    owner: "Incident Scribe / Forensics"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p2",
+                            title: "Phase 2: Forensics, Backups & Extortion Assessment",
+                            window: "2–12 Hours",
+                            items: [
+                                {
+                                    code: "2.1",
+                                    title: "Engage outside breach counsel and cyber insurance carrier",
+                                    guidance: "Establish attorney-client privilege immediately and verify insurance-approved panel vendors before signing emergency retainers.",
+                                    owner: "General Counsel / Risk"
+                                },
+                                {
+                                    code: "2.2",
+                                    title: "Onboard external DFIR and Ransomware Negotiation specialists",
+                                    guidance: "Retain specialized negotiators to profile the threat group (reliability of decryptors, leak-site behavior) while DFIR hunts initial access.",
+                                    owner: "Incident Commander / Legal"
+                                },
+                                {
+                                    code: "2.3",
+                                    title: "Investigate data exfiltration scope (Double Extortion)",
+                                    guidance: "Check firewall egress logs, cloud storage access, and staging servers to determine what sensitive data was stolen prior to encryption.",
+                                    owner: "DFIR Lead"
+                                },
+                                {
+                                    code: "2.4",
+                                    title: "Assess backup integrity and Recovery Time Objectives (RTO)",
+                                    guidance: "Verify whether clean backups exist for Tier-0 identity systems and revenue-critical apps, and estimate how long full rebuilds will take.",
+                                    owner: "IT Recovery Lead"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p3",
+                            title: "Phase 3: Legal, Negotiation & Executive Alignment",
+                            window: "12–24 Hours",
+                            items: [
+                                {
+                                    code: "3.1",
+                                    title: "Brief C-Suite and Board on the 'Pay vs. Rebuild' decision matrix",
+                                    guidance: "Present operational downtime costs, backup viability, stolen data sensitivity, and OFAC sanctions compliance risks.",
+                                    owner: "Incident Commander / CISO"
+                                },
+                                {
+                                    code: "3.2",
+                                    title: "Approve initial threat actor contact strategy (if authorized)",
+                                    guidance: "Allow professional negotiators to open dialogue to buy time, request proof-of-life/sample decryption, and verify proof of stolen files.",
+                                    owner: "Executive Crisis Committee"
+                                },
+                                {
+                                    code: "3.3",
+                                    title: "Start regulatory and law enforcement notification clocks",
+                                    guidance: "Work with legal counsel to prepare FBI/CISA outreach and track statutory breach reporting deadlines (SEC 4-day rule, GDPR 72-hour rule).",
+                                    owner: "General Counsel"
+                                },
+                                {
+                                    code: "3.4",
+                                    title: "Deploy crisis communications and dark-web leak monitoring",
+                                    guidance: "Issue factual holding statements to employees/customers without tipping off attackers, and monitor leak sites for data dumps.",
+                                    owner: "Comms Lead / Threat Intel"
+                                }
+                            ]
+                        },
+                        {
+                            id: "p4",
+                            title: "Phase 4: Decryption/Recovery & Post-Incident",
+                            window: "24+ Hours",
+                            items: [
+                                {
+                                    code: "4.1",
+                                    title: "Enforce responder shift rotations and command handoffs",
+                                    guidance: "Ransomware recoveries run for days or weeks; enforce strict 8–12 hour shifts and documented commander turnover briefings.",
+                                    owner: "Incident Commander"
+                                },
+                                {
+                                    code: "4.2",
+                                    title: "Rebuild identity infrastructure and execute global credential resets",
+                                    guidance: "Stand up clean Active Directory/IdP environments and execute double KRBTGT resets before restoring business servers.",
+                                    owner: "Identity / AD Lead"
+                                },
+                                {
+                                    code: "4.3",
+                                    title: "Sandbox-test decryptors (if paid) and restore Tier-1 systems",
+                                    guidance: "Never run threat-actor decryptors in production without isolating and testing them first; bring services online in priority order.",
+                                    owner: "DFIR / IT Recovery Lead"
+                                },
+                                {
+                                    code: "4.4",
+                                    title: "Conduct formal After-Action Review (AAR) and close bridge",
+                                    guidance: "Stand down the war room once monitoring stabilizes and schedule a blameless post-mortem within 10 business days.",
+                                    owner: "Incident Commander"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            };
+
+            const STORAGE_KEY = "cyber_crisis_commander_playbooks_v2";
+
+            // In-memory state (always works even if localStorage is blocked)
+            let appState = {
+                activePlaybook: "general",
+                playbooks: {
+                    general: { metadata: { incidentId: "", commander: "", activationUtc: "" }, tasks: {} },
+                    ransomware: { metadata: { incidentId: "", commander: "", activationUtc: "" }, tasks: {} }
+                }
+            };
+
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            }
+
+            function getCurrentUtcTimeShort() {
+                const now = new Date();
+                return `${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")} UTC`;
+            }
+
+            function getCurrentUtcDateTime() {
+                const now = new Date();
+                const yyyy = now.getUTCFullYear();
+                const mo = String(now.getUTCMonth() + 1).padStart(2, "0");
+                const dd = String(now.getUTCDate()).padStart(2, "0");
+                return `${yyyy}-${mo}-${dd} ${getCurrentUtcTimeShort()}`;
+            }
+
+            // Playbook chosen by link: ?playbook=general | ?playbook=ransomware (or #general / #ransomware)
+            function getRequestedPlaybook() {
+                try {
+                    const q = new URLSearchParams(window.location.search).get("playbook");
+                    const h = window.location.hash.replace("#", "");
+                    const v = (q || h || "").toLowerCase();
+                    if (v === "general" || v === "ransomware") return v;
+                } catch (e) { /* ignore */ }
+                return null;
+            }
+
+            function setUrlPlaybook(key) {
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("playbook", key);
+                    url.hash = "";
+                    window.history.replaceState(null, "", url.toString());
+                } catch (e) { /* ignore */ }
+            }
+
+            function loadFromStorage() {
+                try {
+                    const saved = window.localStorage.getItem(STORAGE_KEY);
+                    if (!saved) return;
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === "object") {
+                        if (parsed.activePlaybook === "general" || parsed.activePlaybook === "ransomware") {
+                            appState.activePlaybook = parsed.activePlaybook;
+                        }
+                        ["general", "ransomware"].forEach((key) => {
+                            if (parsed.playbooks && parsed.playbooks[key]) {
+                                const src = parsed.playbooks[key];
+                                if (src.metadata) {
+                                    appState.playbooks[key].metadata = {
+                                        incidentId: String(src.metadata.incidentId || ""),
+                                        commander: String(src.metadata.commander || ""),
+                                        activationUtc: String(src.metadata.activationUtc || "")
+                                    };
+                                }
+                                if (src.tasks && typeof src.tasks === "object") {
+                                    appState.playbooks[key].tasks = src.tasks;
+                                }
+                            }
+                        });
+                    }
+                } catch (e) { /* continue in memory */ }
+            }
+
+            function saveToStorage() {
+                const statusEl = document.getElementById("storage-status");
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    statusEl.textContent = "Saved locally";
+                    statusEl.className = "no-print text-xs font-mono text-[#00e673]";
+                } catch (e) {
+                    statusEl.textContent = "Session active (in-memory)";
+                    statusEl.className = "no-print text-xs font-mono text-neutral-500";
+                }
+            }
+
+            function getCompletedCount(playbookKey) {
+                const taskMap = appState.playbooks[playbookKey].tasks;
+                let count = 0;
+                PLAYBOOKS[playbookKey].phases.forEach((phase) => {
+                    phase.items.forEach((item) => {
+                        if (taskMap[item.code] && taskMap[item.code].checked) count++;
+                    });
+                });
+                return count;
+            }
+
+            function switchPlaybook(targetKey) {
+                if (!PLAYBOOKS[targetKey]) return;
+                appState.activePlaybook = targetKey;
+                setUrlPlaybook(targetKey);
+                hideResetBanner();
+                saveToStorage();
+                render();
+            }
+
+            function hideResetBanner() {
+                document.getElementById("inline-reset-banner").classList.add("hidden");
+            }
+
+            function showResetBanner() {
+                const pb = PLAYBOOKS[appState.activePlaybook];
+                document.getElementById("inline-reset-text").textContent = `Reset all 16 tasks, timestamps, notes, and metadata for "${pb.title}"?`;
+                document.getElementById("inline-reset-banner").classList.remove("hidden");
+            }
+
+            function resetActivePlaybook() {
+                appState.playbooks[appState.activePlaybook] = {
+                    metadata: { incidentId: "", commander: "", activationUtc: "" },
+                    tasks: {}
+                };
+                hideResetBanner();
+                saveToStorage();
+                render();
+            }
+
+            function toggleTask(code, isChecked) {
+                const key = appState.activePlaybook;
+                const existing = appState.playbooks[key].tasks[code] || { checked: false, timestamp: "", note: "" };
+                existing.checked = Boolean(isChecked);
+                existing.timestamp = existing.checked ? getCurrentUtcTimeShort() : "";
+                appState.playbooks[key].tasks[code] = existing;
+                saveToStorage();
+                render();
+            }
+
+            function updateTaskNote(code, noteValue) {
+                const key = appState.activePlaybook;
+                const existing = appState.playbooks[key].tasks[code] || { checked: false, timestamp: "", note: "" };
+                existing.note = noteValue;
+                appState.playbooks[key].tasks[code] = existing;
+                saveToStorage();
+            }
+
+            function downloadFile(filename, content, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function filePrefix(key) {
+                return key === "general" ? "General_Cyber_Incident_Checklist" : "Ransomware_Extortion_Checklist";
+            }
+
+            function exportAsTxt() {
+                const key = appState.activePlaybook;
+                const pb = PLAYBOOKS[key];
+                const stateData = appState.playbooks[key];
+                const lines = [
+                    "====================================================================",
+                    pb.title.toUpperCase(),
+                    pb.subtitle,
+                    "====================================================================",
+                    `Incident ID / Name : ${stateData.metadata.incidentId || "N/A"}`,
+                    `Incident Commander : ${stateData.metadata.commander || "N/A"}`,
+                    `Activation (UTC)   : ${stateData.metadata.activationUtc || "N/A"}`,
+                    `Completion Status  : ${getCompletedCount(key)} / 16 Tasks Completed`,
+                    `Exported At        : ${getCurrentUtcDateTime()}`,
+                    "====================================================================",
+                    ""
+                ];
+                pb.phases.forEach((phase) => {
+                    lines.push(`--- ${phase.title} (${phase.window}) ---`);
+                    phase.items.forEach((item) => {
+                        const t = stateData.tasks[item.code] || {};
+                        lines.push(`${t.checked ? "[X]" : "[ ]"} [${item.code}] ${item.title}${t.timestamp ? ` (Completed: ${t.timestamp})` : ""}`);
+                        lines.push(`    Owner    : ${item.owner}`);
+                        lines.push(`    Guidance : ${item.guidance}`);
+                        if (t.note && t.note.trim()) lines.push(`    IC Notes : ${t.note.trim()}`);
+                        lines.push("");
+                    });
+                });
+                downloadFile(`${filePrefix(key)}.txt`, lines.join("\n"), "text/plain;charset=utf-8");
+            }
+
+            function exportAsCsv() {
+                const key = appState.activePlaybook;
+                const pb = PLAYBOOKS[key];
+                const stateData = appState.playbooks[key];
+                const esc = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+                const rows = [[
+                    "Playbook", "Incident ID", "Commander", "Activation (UTC)", "Phase", "Timeframe", "Item ID",
+                    "Status", "Completed Timestamp", "Action Item", "Operational Guidance", "Primary Owner", "Commander Notes"
+                ].map(esc).join(",")];
+                pb.phases.forEach((phase) => {
+                    phase.items.forEach((item) => {
+                        const t = stateData.tasks[item.code] || {};
+                        rows.push([
+                            pb.title, stateData.metadata.incidentId, stateData.metadata.commander, stateData.metadata.activationUtc,
+                            phase.title, phase.window, item.code, t.checked ? "Completed" : "Pending", t.timestamp || "",
+                            item.title, item.guidance, item.owner, t.note || ""
+                        ].map(esc).join(","));
+                    });
+                });
+                downloadFile(`${filePrefix(key)}.csv`, "﻿" + rows.join("\n"), "text/csv;charset=utf-8");
+            }
+
+            function render() {
+                const key = appState.activePlaybook;
+                const pb = PLAYBOOKS[key];
+                const stateData = appState.playbooks[key];
+
+                // 1. Tabs
+                const isGen = key === "general";
+                document.getElementById("btn-switch-general").className = isGen ? TAB_ACTIVE : TAB_IDLE;
+                document.getElementById("btn-switch-general").setAttribute("aria-pressed", String(isGen));
+                document.getElementById("btn-switch-ransomware").className = isGen ? TAB_IDLE : TAB_ACTIVE;
+                document.getElementById("btn-switch-ransomware").setAttribute("aria-pressed", String(!isGen));
+                document.getElementById("badge-count-general").className = isGen ? BADGE_ACTIVE : BADGE_IDLE;
+                document.getElementById("badge-count-ransomware").className = isGen ? BADGE_IDLE : BADGE_ACTIVE;
+                document.getElementById("badge-count-general").textContent = `${getCompletedCount("general")}/16`;
+                document.getElementById("badge-count-ransomware").textContent = `${getCompletedCount("ransomware")}/16`;
+
+                // 2. Header card
+                document.getElementById("playbook-pill-label").textContent = pb.pillLabel;
+                document.getElementById("playbook-pill-dot").className = `w-2 h-2 rounded-full ${isGen ? "bg-[#00e673]" : "bg-rose-500"}`;
+                document.getElementById("playbook-heading").textContent = pb.title;
+                document.getElementById("playbook-subheading").textContent = pb.subtitle;
+                document.title = `${pb.title} | Raymond E. Riley`;
+
+                // 3. Metadata
+                document.getElementById("input-incident-id").value = stateData.metadata.incidentId || "";
+                document.getElementById("input-commander").value = stateData.metadata.commander || "";
+                document.getElementById("input-activation-utc").value = stateData.metadata.activationUtc || "";
+
+                // 4. Progress
+                const completed = getCompletedCount(key);
+                const pct = Math.round((completed / 16) * 100);
+                document.getElementById("progress-fraction").textContent = `${completed} / 16`;
+                document.getElementById("progress-pct").textContent = `${pct}%`;
+                document.getElementById("progress-fill").style.width = `${pct}%`;
+
+                // 5. Phases and items
+                const container = document.getElementById("phases-container");
+                container.innerHTML = "";
+
+                pb.phases.forEach((phase) => {
+                    const phaseDone = phase.items.filter((it) => stateData.tasks[it.code] && stateData.tasks[it.code].checked).length;
+                    const phaseAllDone = phaseDone === phase.items.length;
+
+                    const section = document.createElement("section");
+                    section.className = "phase-block print-flat rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm overflow-hidden";
+
+                    const headerDiv = document.createElement("div");
+                    headerDiv.className = "phase-head bg-neutral-900/60 border-b border-neutral-800 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2";
+                    headerDiv.innerHTML = `
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-[#00e673] text-black">${escapeHtml(phase.window)}</span>
+                            <h2 class="text-xl font-bold font-mono text-[#00e673]">${escapeHtml(phase.title)}</h2>
+                        </div>
+                        <span class="self-start sm:self-center inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold ${
+                            phaseAllDone ? "bg-[#00e673]/15 text-[#00e673] border border-[#00e673]/40" : "bg-black/60 text-neutral-400 border border-neutral-800"
+                        }">${phaseAllDone ? "✓ " : ""}${phaseDone} / ${phase.items.length} Done</span>
+                    `;
+                    section.appendChild(headerDiv);
+
+                    const listDiv = document.createElement("div");
+                    listDiv.className = "divide-y divide-neutral-800";
+
+                    phase.items.forEach((item) => {
+                        const taskRecord = stateData.tasks[item.code] || { checked: false, timestamp: "", note: "" };
+                        const isChecked = Boolean(taskRecord.checked);
+                        const checkboxId = `chk-${key}-${item.code.replace(".", "-")}`;
+                        const noteId = `note-${key}-${item.code.replace(".", "-")}`;
+
+                        const row = document.createElement("div");
+                        row.className = `px-6 py-5 transition-colors duration-150 ${isChecked ? "bg-[#00e673]/5" : "hover:bg-neutral-900/50"}`;
+                        row.innerHTML = `
+                            <div class="flex items-start gap-4">
+                                <div class="pt-0.5 shrink-0">
+                                    <input type="checkbox" id="${checkboxId}" ${isChecked ? "checked" : ""} class="w-5 h-5 rounded cursor-pointer accent-[#00e673]">
+                                </div>
+                                <div class="flex-grow min-w-0 space-y-2">
+                                    <div class="flex flex-wrap items-start justify-between gap-2">
+                                        <label for="${checkboxId}" class="cursor-pointer flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold leading-snug">
+                                            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded border border-[#00e673]/40 text-[#00e673] bg-[#00e673]/10">${escapeHtml(item.code)}</span>
+                                            <span class="${isChecked ? "line-through text-neutral-500" : "text-white"}">${escapeHtml(item.title)}</span>
+                                        </label>
+                                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                            ${isChecked && taskRecord.timestamp
+                                                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#00e673]/10 text-[#00e673] border border-[#00e673]/40">✓ ${escapeHtml(taskRecord.timestamp)}</span>`
+                                                : ""}
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800">Owner: ${escapeHtml(item.owner)}</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm font-mono leading-relaxed ${isChecked ? "text-neutral-600" : "text-neutral-400"}">${escapeHtml(item.guidance)}</p>
+                                    <div class="pt-1">
+                                        <label for="${noteId}" class="sr-only">Commander Notes for ${escapeHtml(item.code)}</label>
+                                        <input type="text" id="${noteId}" placeholder="Commander notes, ticket #, or decision log..." class="w-full px-3 py-1.5 text-xs font-mono bg-black/60 border border-neutral-800 rounded-lg text-neutral-200 placeholder-neutral-600 focus:outline-none focus:border-[#00e673] transition">
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        row.querySelector(`#${checkboxId}`).addEventListener("change", (e) => toggleTask(item.code, e.target.checked));
+                        const noteInputEl = row.querySelector(`#${noteId}`);
+                        noteInputEl.value = taskRecord.note || "";
+                        noteInputEl.addEventListener("input", (e) => updateTaskNote(item.code, e.target.value));
+
+                        listDiv.appendChild(row);
+                    });
+
+                    section.appendChild(listDiv);
+                    container.appendChild(section);
+                });
+            }
+
+            function init() {
+                loadFromStorage();
+                const requested = getRequestedPlaybook();
+                if (requested) appState.activePlaybook = requested;
+
+                document.getElementById("btn-switch-general").addEventListener("click", () => switchPlaybook("general"));
+                document.getElementById("btn-switch-ransomware").addEventListener("click", () => switchPlaybook("ransomware"));
+
+                document.getElementById("input-incident-id").addEventListener("input", (e) => {
+                    appState.playbooks[appState.activePlaybook].metadata.incidentId = e.target.value;
+                    saveToStorage();
+                });
+                document.getElementById("input-commander").addEventListener("input", (e) => {
+                    appState.playbooks[appState.activePlaybook].metadata.commander = e.target.value;
+                    saveToStorage();
+                });
+                document.getElementById("input-activation-utc").addEventListener("input", (e) => {
+                    appState.playbooks[appState.activePlaybook].metadata.activationUtc = e.target.value;
+                    saveToStorage();
+                });
+                document.getElementById("btn-set-now-utc").addEventListener("click", () => {
+                    const nowStr = getCurrentUtcDateTime();
+                    appState.playbooks[appState.activePlaybook].metadata.activationUtc = nowStr;
+                    document.getElementById("input-activation-utc").value = nowStr;
+                    saveToStorage();
+                });
+
+                document.getElementById("btn-export-txt").addEventListener("click", exportAsTxt);
+                document.getElementById("btn-export-csv").addEventListener("click", exportAsCsv);
+                document.getElementById("btn-print").addEventListener("click", () => window.print());
+                document.getElementById("btn-reset-prompt").addEventListener("click", showResetBanner);
+                document.getElementById("btn-reset-cancel").addEventListener("click", hideResetBanner);
+                document.getElementById("btn-reset-confirm").addEventListener("click", resetActivePlaybook);
+
+                render();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
