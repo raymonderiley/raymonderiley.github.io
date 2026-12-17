@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-CapEx Cyber-Recovery: Network-Isolated Clean Room | Raymond E. Riley</title>
+    <meta name="description" content="How infrastructure and disaster recovery architects can engineer a deterministic, network-isolated clean room using non-routable VLANs, VRF separation, hypervisor console access, and immutable object storage—without buying dedicated clean-room hardware.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .credit-ref {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #00e673;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(0, 230, 115, 0.55);
+            margin-left: 0.35rem;
+            padding: 0.05rem 0.25rem;
+            border-radius: 3px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+        .credit-ref:hover {
+            background-color: rgba(0, 230, 115, 0.14);
+            color: #ffffff;
+            border-bottom-style: solid;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+                <a href="artex-2027-ai-security-budgets-v4.html" class="text-xs font-mono text-[#00e673] hover:underline inline-flex items-center gap-1.5"><i class="fa-solid fa-link"></i> Companion: ARTEX &amp; 2027 Budgets</a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>December 16, 2026</span>
+                        <span>6 min read</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Zero-CapEx Cyber-Recovery: Engineering a Network-Isolated Clean Room on Existing Infrastructure</h1>
+                    <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">How to build a deterministic, non-routable Isolated Recovery Environment (IRE) using existing switches, hypervisors, VRF segmentation, and immutable backup storage when dedicated clean-room hardware isn't in the budget.</p>
+
+                    <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                        <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// Architectural TL;DR</span>
+                        You do not need a multi-million-dollar greenfield facility to stand up a cyber-recovery clean room. A true clean room is a <strong>network and identity boundary</strong>, not a separate building. By combining non-routable Layer-2 VLANs (no SVI/default gateway), VRF-isolated recovery enclaves, hypervisor-console-only administration (zero RDP/SSH from production), and read-only mounts from immutable backup repositories, resilience engineers can achieve deterministic malware containment and Active Directory forest recovery using existing compute and network gear.
+                    </div>
+
+                    <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                        <p>
+                            In our companion analysis on <a href="artex-2027-ai-security-budgets-v4.html" class="text-[#00e673] hover:underline">why ARTEX is driving dedicated 2027 AI security budgets</a>, we highlighted the necessity of funding air-gapped recovery vaults and clean-room validation workflows. In reality, many mid-market enterprises and constrained IT teams cannot immediately secure seven-figure capital expenditures for dedicated third-site hardware or turnkey vendor recovery appliances—yet they still face sub-hour autonomous intrusions.
+                            <a class="credit-ref" href="https://www.scality.com/blog/ransomware-recovery-clean-room" target="_blank" rel="noopener noreferrer">[Credit: Scality Clean Room Guide]</a>
+                        </p>
+
+                        <p>
+                            Fortunately, a cyber-recovery clean room is fundamentally an architectural pattern defined by <strong>routing isolation, identity independence, and controlled ingress/egress</strong> rather than proprietary hardware. With disciplined Layer-2/Layer-3 network engineering on existing hypervisors and core switches, you can build a defensible Isolated Recovery Environment (IRE) out of spare capacity you already own.
+                            <a class="credit-ref" href="https://eurokommerz.at/blog/isolated-recovery-environment-design/" target="_blank" rel="noopener noreferrer">[Credit: Eurokommerz IRE Design]</a>
+                        </p>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">01 // Layer-2 &amp; Layer-3 Boundary: Non-Routable VLANs vs. VRF Enclaves</h2>
+                        <p>
+                            The golden rule of clean-room networking is simple: <strong>zero routed paths to or from production by default</strong>. When a compromised workload or Domain Controller is restored into a recovery bubble, any active Layer-3 adjacency to your production core risks immediate lateral re-infection or Command-and-Control (C2) callback.
+                            <a class="credit-ref" href="https://www.hcltech.com/en-us/blogs/building-isolated-recovery-environment-cyber-resilience" target="_blank" rel="noopener noreferrer">[Credit: HCLTech IRE Architecture]</a>
+                        </p>
+
+                        <ul class="list-disc pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">Option A — Gateway-Less Isolated VLANs (Zero-Cost Baseline):</strong> Carve out dedicated Layer-2 VLANs (for example, <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3990-Quarantine</code> and <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3991-Validated</code>) on your existing top-of-rack switches and hypervisor distributed virtual switches (vDS / Hyper-V Virtual Switch). Crucially, <strong>do not create a Switched Virtual Interface (SVI) or default gateway</strong> on your core routers for these VLANs, and prune them from all upstream WAN/SD-WAN trunks. Restored VMs can communicate locally over Layer 2 (e.g., an isolated Domain Controller serving DNS/Kerberos to a restored Tier-1 app server) while remaining mathematically unreachable from production subnets.</li>
+                            <li><strong class="text-white">Option B — VRF-Lite / Virtual Firewall Enclave (Multi-Subnet Recovery):</strong> If your Tier-0/Tier-1 recovery stack spans multiple subnets, terminate the clean-room VLANs inside a dedicated <strong>Virtual Routing and Forwarding (VRF)</strong> instance or a virtualized firewall (such as pfSense, OPNsense, or a dedicated virtual context on your existing Palo Alto/Fortinet cluster). Keep the VRF routing table completely disconnected from your global production VRF, with a default-deny ingress policy and zero NAT/internet egress.</li>
+                        </ul>
+
+                        <div class="my-6 text-center">
+                            <img src="../images/poormanscleanroom_iso.jpeg" alt="Zero-CapEx Isolated Recovery Enclave (IRE) Network Architecture Diagram" class="w-full max-w-4xl mx-auto rounded-xl border border-neutral-800 shadow-lg" />
+                        </div>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">02 // The Two-Zone "Yellow-to-Green" Promotion Pipeline</h2>
+                        <p>
+                            Even on existing hardware, avoid restoring systems directly into a single flat recovery network. Splitting your isolated enclave into two logical zones prevents a dirty restore point from contaminating workloads you have already remediated.
+                            <a class="credit-ref" href="https://cloud.google.com/blog/topics/threat-intelligence/isolated-recovery-environments-modern-cyber-resilience" target="_blank" rel="noopener noreferrer">[Credit: Google Cloud Threat Intelligence]</a>
+                        </p>
+
+                        <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                                    <tr>
+                                        <th class="px-4 py-3">Enclave Zone</th>
+                                        <th class="px-4 py-3">Network Configuration</th>
+                                        <th class="px-4 py-3">Operational Purpose &amp; Exit Criteria</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-800 bg-black/50">
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">Yellow Zone (Quarantine)<br><code class="text-[#00e673] text-xs">VLAN 3990</code></td>
+                                        <td class="px-4 py-3">Non-routable L2 segment; promiscuous mode disabled; MAC address changes &amp; forged transmits blocked at vSwitch port-group level.</td>
+                                        <td class="px-4 py-3">Initial mount/restore of Domain Controllers and Tier-1 VMs. Run offline AV/EDR scanners, YARA/IOC sweeps, and scheduled-task/persistence audits.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">Green Zone (Validated)<br><code class="text-[#00e673] text-xs">VLAN 3991</code></td>
+                                        <td class="px-4 py-3">Isolated L2/VRF segment; strict stateful firewall ACLs allowing only required internal app ports (e.g., Kerberos 88, LDAP 389/636, SQL 1433).</td>
+                                        <td class="px-4 py-3">Workloads move here only after passing malware scans, patch hardening, credential/certificate rotation, and double <code class="text-[#00e673] text-xs">krbtgt</code> resets.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">03 // Securing the Data Ingestion &amp; Control Planes</h2>
+                        <p>
+                            A gateway-less VLAN is only as isolated as its storage mount paths and management interfaces. If an attacker already holds domain admin credentials, they will target your hypervisor management plane and backup proxies first.
+                            <a class="credit-ref" href="https://www.mydatapath.com/blog/backup-immutability-checklist-ransomware-resilient-it-environments/" target="_blank" rel="noopener noreferrer">[Credit: Datapath / NIST IR 8374r1 Guidance]</a>
+                        </p>
+
+                        <ul class="list-disc pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">Storage-Level Read-Only Ingestion:</strong> Never attach your production backup server directly to the clean room over standard SMB/NFS read-write shares. Instead, expose immutable object storage (S3 Object Lock) or hardened Linux repository snapshots to a dedicated clean-room backup proxy over a restricted storage VLAN with <strong>read-only permissions</strong>, or use hypervisor-native instant recovery mounts pinned strictly to <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3990</code>.</li>
+                            <li><strong class="text-white">Console-Only Administration (Zero RDP/SSH):</strong> Never enable RDP, WinRM, or SSH across the clean-room boundary. Administrators must connect from a hardened, non-domain-joined Privileged Access Workstation (PAW) via out-of-band hypervisor consoles (vSphere WebMKS / Hyper-V VMConnect) or IPMI/iLO/iDRAC interfaces using separate local MFA credentials.</li>
+                            <li><strong class="text-white">Severing Hybrid Identity &amp; DNS Leakage:</strong> When restoring an on-premises Active Directory Domain Controller into the clean room, verify that conditional forwarders to external DNS and outbound ports for <strong>Microsoft Entra Connect / Cloud Sync</strong> are blocked at the virtual switch before powering on the VM—preventing rogue directory synchronization or split-brain DNS pollution.</li>
+                        </ul>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">04 // Step-by-Step Execution Without Dedicated Hardware</h2>
+                        <p>
+                            To operationalize this architecture before an incident occurs, infrastructure teams can implement a repeatable recovery workflow in four stages using existing compute clusters:
+                            <a class="credit-ref" href="https://www.cayosoft.com/ransomware-recovery/" target="_blank" rel="noopener noreferrer">[Credit: Cayosoft Microsoft Recovery Guide]</a>
+                        </p>
+
+                        <ol class="list-decimal pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">Pre-Stage the Virtual Port Groups:</strong> Create <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3990 (IRE-Yellow)</code> and <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3991 (IRE-Green)</code> across your hypervisor cluster today, confirming via automated port scans that neither segment can reach any production gateway or management IP.</li>
+                            <li><strong class="text-white">Deploy an Offline Security &amp; Forensic Toolkit ISO:</strong> Stage a read-only ISO image in your datastore containing standalone malware scanners, Sysinternals utilities, AD forest recovery scripts, and offline Windows/Linux security patches so you never need internet egress to remediate restored hosts.</li>
+                            <li><strong class="text-white">Restore Identity &amp; Core Infrastructure First:</strong> Boot a single authoritative Domain Controller (seizing FSMO roles and performing metadata cleanup of offline DCs) alongside internal DNS/DHCP inside <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3990</code>, then execute a double <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">krbtgt</code> password reset before bringing up Tier-1 application servers.</li>
+                            <li><strong class="text-white">Promote via Clean Re-IP or Controlled Cutover:</strong> Once workloads are validated in <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3991</code> and production networks have been scrubbed or rebuilt, migrate the clean VMs onto freshly provisioned production port groups with newly rotated service-account credentials.</li>
+                        </ol>
+
+                        <div class="p-6 rounded-xl bg-neutral-900/60 border border-neutral-800 mt-8">
+                            <h3 class="font-mono text-sm font-bold text-[#00e673] uppercase tracking-wider mb-3">// Key Takeaways for Budget-Constrained Architects</h3>
+                            <ol class="list-decimal pl-5 space-y-2 text-neutral-300 text-sm">
+                                <li><strong class="text-white">Isolation is a routing decision, not a purchase order:</strong> A non-routable Layer-2 VLAN with no SVI and blocked vSwitch promiscuous mode provides immediate containment on existing switches.</li>
+                                <li><strong class="text-white">Eliminate network-layer management:</strong> Restricting access to hypervisor console sessions from an out-of-band PAW removes the RDP/SSH attack surface that lateral-movement frameworks exploit.</li>
+                                <li><strong class="text-white">Validate your runbook quarterly:</strong> Run a 2-hour tabletop and live sandbox boot of one Domain Controller and one critical app VM inside <code class="text-[#00e673] bg-neutral-900 px-1.5 py-0.5 rounded text-xs">VLAN 3990</code> to verify zero leakage to production before an actual intrusion tests it for you.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

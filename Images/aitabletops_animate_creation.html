@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tabletop Generation Animation</title>
+    <style>
+        .ai-animation-container {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace, system-ui, sans-serif;
+            border: 1px solid #22c55e;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 0 20px rgba(0, 230, 115, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .animation-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .animation-header h3 {
+            color: #00e673;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .workflow-stages {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .workflow-stages {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .stage-card {
+            background: #0a0a0a;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 1.25rem;
+            flex: 1;
+            position: relative;
+            opacity: 0.3;
+            transform: translateY(10px);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .stage-card.active {
+            opacity: 1;
+            border-color: #00e673;
+            box-shadow: 0 0 15px rgba(0, 230, 115, 0.2);
+            transform: translateY(0);
+        }
+
+        .stage-card.review-active {
+            opacity: 1;
+            border-color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+            transform: translateY(0);
+        }
+
+        .stage-title {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stage-1 .stage-title { color: #00e673; }
+        .stage-2 .stage-title { color: #ef4444; }
+        .stage-3 .stage-title { color: #00e673; }
+
+        .stage-desc {
+            font-size: 0.85rem;
+            color: #a1a1aa;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .terminal-output {
+            background: #050505;
+            border-left: 3px solid #00e673;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #00e673;
+            min-height: 40px;
+            font-family: monospace;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background: #111111;
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #00e673;
+            transition: width 0.3s linear;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #52525b;
+        }
+
+        .active .status-indicator {
+            background: #00e673;
+            box-shadow: 0 0 8px #00e673;
+            animation: pulse 1.5s infinite;
+        }
+
+        .review-active .status-indicator {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ai-animation-container">
+    <div class="animation-header">
+        <h3>Live Workflow Simulation: AI Generation & Review</h3>
+    </div>
+    
+    <div class="workflow-stages">
+        <!-- Stage 1 -->
+        <div class="stage-card active" id="stage1">
+            <div class="stage-title">
+                <span class="status-indicator"></span> 
+                1. AI Engine Ideation
+            </div>
+            <p class="stage-desc">Synthesizing multi-vector ransomware & HVAC failure scripts based on NIST IR 8621.</p>
+            <div class="terminal-output" id="terminal1">Initializing model weights...</div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="stage-card" id="stage2">
+            <div class="stage-title">
+                <span class="status-indicator"></span> 
+                2. Human SME Review
+            </div>
+            <p class="stage-desc">Validating technical realism, filtering hallucinations, & tuning complexity.</p>
+            <div class="terminal-output" id="terminal2" style="border-left-color: #ef4444; color: #ef4444;">Waiting for pipeline input...</div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="stage-card" id="stage3">
+            <div class="stage-title">
+                <span class="status-indicator"></span> 
+                3. Robust Tabletop Exercise
+            </div>
+            <p class="stage-desc">Deploying validated injection timeline and executive action playbooks.</p>
+            <div class="terminal-output" id="terminal3">Ready for deployment.</div>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<script>
+    const stage1 = document.getElementById('stage1');
+    const stage2 = document.getElementById('stage2');
+    const stage3 = document.getElementById('stage3');
+    const term1 = document.getElementById('terminal1');
+    const term2 = document.getElementById('terminal2');
+    const term3 = document.getElementById('terminal3');
+    const progressBar = document.getElementById('progressBar');
+
+    const logs1 = [
+        "Analyzing tech stack topology...",
+        "Drafting ransomware timeline...",
+        "Injecting RAG pipeline vectors..."
+    ];
+
+    const logs2 = [
+        "Scanning for logical fallacies...",
+        "Adjusting RTO/RPO thresholds...",
+        "Verifying internal politics/nuance..."
+    ];
+
+    const logs3 = [
+        "Compiling inject schedule...",
+        "Locking down evaluation metrics...",
+        "Exercise ready for execution."
+    ];
+
+    let currentStep = 0;
+    let progress = 0;
+
+    function runAnimation() {
+        progress += 1;
+        if (progress > 100) progress = 0;
+        progressBar.style.width = progress + '%';
+
+        if (progress < 33) {
+            stage1.className = "stage-card active";
+            stage2.className = "stage-card";
+            stage3.className = "stage-card";
+            term1.innerText = logs1[Math.floor((progress / 33) * logs1.length)];
+            term2.innerText = "Pending stage 1 completion...";
+            term3.innerText = "Pending review validation...";
+        } else if (progress < 66) {
+            stage1.className = "stage-card";
+            stage2.className = "stage-card review-active";
+            stage3.className = "stage-card";
+            term1.innerText = "✓ Generation complete.";
+            term2.innerText = logs2[Math.floor(((progress - 33) / 33) * logs2.length)];
+            term3.innerText = "Pending human sign-off...";
+        } else {
+            stage1.className = "stage-card";
+            stage2.className = "stage-card";
+            stage3.className = "stage-card active";
+            term1.innerText = "✓ Generation complete.";
+            term2.innerText = "✓ Human filter passed.";
+            term3.innerText = logs3[Math.floor(((progress - 66) / 34) * logs3.length)];
+        }
+    }
+
+    setInterval(runAnimation, 100);
+</script>
+
+</body>
+</html>
