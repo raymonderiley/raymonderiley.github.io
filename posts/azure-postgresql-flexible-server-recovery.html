@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure PostgreSQL Flexible: Storage, 3-Tier, Recovery Patterns & Failback | Raymond E. Riley</title>
+    <meta name="description" content="Complete 3-tier Azure PostgreSQL guide covering WAL storage, LRS/ZRS/GRS/GZRS, Zone-to-Zone, Region-to-Region, Active/Active, GRS Rebuild, Defense in Depth, and Failback.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .credit-ref {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            color: #00e673;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(0, 230, 115, 0.55);
+            margin-left: 0.35rem;
+            padding: 0.05rem 0.25rem;
+            border-radius: 3px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+        .credit-ref:hover {
+            background-color: rgba(0, 230, 115, 0.14);
+            color: #ffffff;
+            border-bottom-style: solid;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex flex-wrap items-center justify-start gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>August 20, 2026</span>
+                        <span>13 min read</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Azure Database for PostgreSQL (Flexible Server): Storage, 3-Tier Architecture, All 4 Recovery Patterns &amp; Failback</h1>
+                    <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">Combining WAL diary storage, Zone HA, Read Replicas, and Geo-Restore with Private DNS nicknames, Defense in Depth, and safe failback steps.</p>
+
+                    <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                        <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// Quick Summary (The Big Idea)</span>
+                        Use <strong>Zone HA</strong> inside one city, <strong>Read Replicas / Geo-Restore</strong> across regions, and a custom <strong>Private DNS nickname</strong> so cutover and failback are fast and predictable.
+                    </div>
+
+                    <div class="space-y-5 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                        
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">How Storage Works Under the Hood: PostgreSQL WAL &amp; Flexible Server</h2>
+                        <p>
+                            <strong>Azure Database for PostgreSQL (Flexible Server)</strong> protects your data using a live running diary called the <strong>Write-Ahead Log (WAL)</strong> paired with managed Premium SSD storage and built-in <strong>PgBouncer</strong> connection pooling: <a class='credit-ref' href='https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-high-availability' target='_blank' rel='noopener noreferrer'>[Credit: Microsoft Learn — PostgreSQL HA]</a>
+                        </p>
+                        <ul class="list-disc pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">Write-Ahead Log (WAL):</strong> Before PostgreSQL changes any row on disk, it writes the exact change in the WAL diary first. During a restore (Point-in-Time Restore or Geo-Restore), Azure replays that diary up to the exact second you pick.</li>
+                            <li><strong class="text-white">Zone-Redundant Storage &amp; Automatic HA:</strong> With Same-Zone or Zone-Redundant HA turned on, a live standby in another building stays in sync so power or rack failures trigger an automatic switchover.</li>
+                            <li><strong class="text-white">The New-Address Gotcha:</strong> When you use <strong>Geo-Restore</strong> to rebuild in Region B from GRS backups, Azure gives the restored server a <em>brand-new server name (FQDN)</em>. Always point your middleware to a custom <strong>Private DNS nickname</strong> (e.g., <code class="text-[#00e673] bg-neutral-900 px-1 rounded text-xs">db.internal.company.com</code>) so cutover and failback are fast and clean.</li>
+                        </ul>
+
+                        <h3 class="text-lg font-bold font-mono text-white pt-2">Storage Redundancy Options: Where Your Copies Actually Sit</h3>
+                        <p>
+                            Before choosing a recovery pattern, you have to know how Azure copies your underlying <strong>backup storage</strong>. Picking the wrong storage option on day one can leave you stranded during a city-wide outage:
+                        </p>
+                        <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                                    <tr>
+                                        <th class="px-4 py-3">Storage Type</th>
+                                        <th class="px-4 py-3">What It Does</th>
+                                        <th class="px-4 py-3">What It Survives</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-800 bg-black/50">
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">LRS (Locally Redundant)</td>
+                                        <td class="px-4 py-3">Saves <strong>3 copies</strong> inside <em>one</em> single data center building.</td>
+                                        <td class="px-4 py-3">A failed hard drive or server rack. <em>Does NOT survive a building fire or regional storm.</em></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">ZRS (Zone Redundant)</td>
+                                        <td class="px-4 py-3">Saves <strong>3 copies</strong> spread across 3 separate buildings (Availability Zones) in the <strong>same city</strong>.</td>
+                                        <td class="px-4 py-3">Building power loss, cooling failure, or fire. <em>Does NOT survive a regional hurricane or flood.</em></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">GRS (Geo-Redundant)</td>
+                                        <td class="px-4 py-3">Saves 3 copies in Region A, plus automatically sends 3 async copies to a paired <strong>Region B hundreds of miles away</strong>.</td>
+                                        <td class="px-4 py-3">A full-region disaster. Best default for <strong>Rebuild-on-Demand</strong> backups.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">GZRS (Geo-Zone-Redundant)</td>
+                                        <td class="px-4 py-3">Combines <strong>ZRS in Region A</strong> + <strong>LRS in Region B</strong>.</td>
+                                        <td class="px-4 py-3">Both single-building failures <em>and</em> full-region disasters. Best overall protection.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-[#fcd34d]">Immutable GRS (WORM Lock)</td>
+                                        <td class="px-4 py-3">Write-Once-Read-Many lock on top of GRS/GZRS backups. Even an admin cannot delete or shorten retention early.</td>
+                                        <td class="px-4 py-3"><strong>Ransomware, insider sabotage, and accidental mass deletion.</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">The Full 3-Layer Picture (Front-End, Middleware, and Database)</h2>
+                        <p>
+                            A database never lives alone. To keep your app fast and safe, split your network into three locked layers so a hacker who breaks a website page cannot jump straight into your database:
+                        </p>
+                        <ul class="list-disc pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">Layer 1 — Front-End App (<code class="text-[#00e673] bg-neutral-900 px-1 py-0.5 rounded text-xs">10.10.1.0/24</code>):</strong> The website or mobile screen behind <strong>Azure Front Door + WAF</strong>. Only accepts HTTPS (443) and is <em>blocked</em> from touching the database directly.</li>
+                            <li><strong class="text-white">Layer 2 — Middleware / API Layer (<code class="text-[#00e673] bg-neutral-900 px-1 py-0.5 rounded text-xs">10.10.2.0/24</code>):</strong> The “waiter” handling logins, business rules, connection pooling, and retries—and the <em>only</em> layer allowed to call the database port.</li>
+                            <li><strong class="text-white">Layer 3 — Database Layer (<code class="text-[#00e673] bg-neutral-900 px-1 py-0.5 rounded text-xs">10.10.3.0/24</code>):</strong> Private Endpoint only, no public IP address, encrypted at rest and in transit, locked down with strict Network Security Groups (NSGs).</li>
+                        </ul>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">All 4 Recovery Patterns Explained (Zones vs. Regions)</h2>
+                        <p>
+                            When designing disaster and cyber recovery, you can pick from <strong>four main patterns</strong>—and many companies mix and match them so they get the best balance of speed, safety, and cost:
+                        </p>
+                        <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                                    <tr>
+                                        <th class="px-4 py-3">Pattern</th>
+                                        <th class="px-4 py-3">Where Copies Live</th>
+                                        <th class="px-4 py-3">Best For</th>
+                                        <th class="px-4 py-3">Cost / Speed</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-800 bg-black/50">
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">1. Zone-to-Zone (AZ1 &rarr; AZ2)</td>
+                                        <td class="px-4 py-3">Two separate buildings in the <strong>same city</strong> (Availability Zones).</td>
+                                        <td class="px-4 py-3">Power outage, cooling failure, or a dead server rack.</td>
+                                        <td class="px-4 py-3">Medium cost &middot; Seconds to ~2 min (RPO = 0)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">2. Region-to-Region (Active / Passive)</td>
+                                        <td class="px-4 py-3">Primary runs live in Region A; a standby copy waits quietly in Region B (hundreds of miles away).</td>
+                                        <td class="px-4 py-3">Hurricanes, floods, or a full-region cloud outage.</td>
+                                        <td class="px-4 py-3">High cost &middot; Minutes to switch over</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">3. Region-to-Region (Active / Active)</td>
+                                        <td class="px-4 py-3">Both Region A and Region B serve users at the exact same time.</td>
+                                        <td class="px-4 py-3">Global apps that cannot stop for even a minute.</td>
+                                        <td class="px-4 py-3">Highest cost &middot; Instant (complex to sync writes!)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-white">4. Cross-Region Backups / GRS (Rebuild on Demand)</td>
+                                        <td class="px-4 py-3">No idle database running. Locked backups sit in Geo-Redundant Storage (GRS) and you rebuild the server only when needed.</td>
+                                        <td class="px-4 py-3"><strong>Ransomware &amp; cyber recovery</strong>, plus budget-friendly DR flexibility.</td>
+                                        <td class="px-4 py-3">Lowest cost &middot; Longer rebuild (minutes to hours)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Editable source file (for author use only): 03-azure-postgresql-v6.drawio -->
+                        <div class="my-6 p-4 rounded-xl bg-black border border-neutral-800">
+                            <p class="text-xs font-mono text-[#00e673] uppercase tracking-wider mb-3 text-center">Figure 1: Complete 3-Tier & Multi-Pattern Recovery Map — Azure Database for PostgreSQL (Flexible Server)</p>
+                            <svg viewBox="0 0 1000 620" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="990" height="610" rx="10" fill="#050505" stroke="#262626" stroke-width="1.5"/>
+
+                                <!-- Users Row -->
+                                <rect x="20" y="18" width="225" height="64" rx="6" fill="#171717" stroke="#00e673" stroke-width="1.5"/>
+                                <text x="132" y="36" fill="#00e673" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">EXTERNAL / PUBLIC USERS</text>
+                                <text x="132" y="53" fill="#fff" font-family="monospace" font-size="8.5" text-anchor="middle">Internet (HTTPS 443) → Front Door + WAF</text>
+                                <text x="132" y="68" fill="#a3a3a3" font-family="monospace" font-size="8" text-anchor="middle">Global Failover / Routing</text>
+
+                                <rect x="270" y="18" width="230" height="64" rx="6" fill="#171717" stroke="#a855f7" stroke-width="1.5"/>
+                                <text x="385" y="36" fill="#c084fc" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">COMPANY / INTERNAL USERS</text>
+                                <text x="385" y="53" fill="#fff" font-family="monospace" font-size="8.5" text-anchor="middle">Office / Remote Staff &amp; DBAs</text>
+                                <text x="385" y="68" fill="#a3a3a3" font-family="monospace" font-size="8" text-anchor="middle">ExpressRoute / Site-to-Site VPN</text>
+
+                                <rect x="525" y="18" width="215" height="64" rx="6" fill="#171717" stroke="#3b82f6" stroke-width="1.5"/>
+                                <text x="632" y="36" fill="#93c5fd" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">IDENTITY &amp; SECRETS</text>
+                                <text x="632" y="53" fill="#fff" font-family="monospace" font-size="8.5" text-anchor="middle">Entra ID + MFA + PIM</text>
+                                <text x="632" y="68" fill="#a3a3a3" font-family="monospace" font-size="8" text-anchor="middle">Azure Key Vault</text>
+
+                                <rect x="765" y="18" width="215" height="64" rx="6" fill="#171717" stroke="#3b82f6" stroke-width="1.5"/>
+                                <text x="872" y="36" fill="#93c5fd" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">HUB FIREWALL &amp; ADMIN</text>
+                                <text x="872" y="53" fill="#fff" font-family="monospace" font-size="8.5" text-anchor="middle">Azure Firewall + Bastion</text>
+                                <text x="872" y="68" fill="#a3a3a3" font-family="monospace" font-size="8" text-anchor="middle">Private DNS Cutover</text>
+
+                                <!-- Primary Region -->
+                                <rect x="20" y="102" width="585" height="458" rx="8" fill="#0a0a0a" stroke="#00e673" stroke-width="1.5"/>
+                                <text x="312" y="122" fill="#00e673" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">PRIMARY REGION — 3-TIER VNET (10.10.0.0/16) [ZONE-TO-ZONE HA]</text>
+
+                                <!-- Layer 1 -->
+                                <rect x="38" y="136" width="550" height="72" rx="6" fill="#111" stroke="#00e673"/>
+                                <text x="312" y="158" fill="#00e673" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">LAYER 1: FRONT-END WEB / APP SUBNET (10.10.1.0/24)</text>
+                                <text x="312" y="177" fill="#fff" font-family="monospace" font-size="9" text-anchor="middle">App Service / Containers (AZ1 + AZ2) • HTTPS 443 only • Blocked from DB</text>
+
+                                <line x1="312" y1="208" x2="312" y2="226" stroke="#06b6d4" stroke-width="2.5"/>
+
+                                <!-- Layer 2 -->
+                                <rect x="38" y="226" width="550" height="74" rx="6" fill="#111" stroke="#06b6d4"/>
+                                <text x="312" y="248" fill="#22d3ee" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">LAYER 2: MIDDLEWARE / API SUBNET (10.10.2.0/24)</text>
+                                <text x="312" y="267" fill="#fff" font-family="monospace" font-size="9" text-anchor="middle">API Management / Microservices • Only layer allowed to call DB on Port 5432</text>
+
+                                <line x1="312" y1="300" x2="312" y2="320" stroke="#00e673" stroke-width="2.5"/>
+
+                                <!-- Layer 3 with Zone-to-Zone -->
+                                <rect x="38" y="320" width="550" height="224" rx="6" fill="#111" stroke="#00e673" stroke-dasharray="6 3"/>
+                                <text x="312" y="340" fill="#00e673" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">LAYER 3: DATABASE SUBNET (10.10.3.0/24) — PRIVATE ENDPOINT ONLY</text>
+
+                                <rect x="55" y="355" width="248" height="172" rx="5" fill="#171717" stroke="#00e673" stroke-width="1.5"/>
+                                <text x="179" y="384" fill="#fff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">Zone 1 (AZ1) — Primary</text>
+                                <text x="179" y="410" fill="#00e673" font-family="monospace" font-size="9" text-anchor="middle">PostgreSQL Flexible</text>
+                                <text x="179" y="432" fill="#a3a3a3" font-family="monospace" font-size="8.5" text-anchor="middle">Zone HA + PgBouncer + WAL</text>
+                                <text x="179" y="468" fill="#d4d4d4" font-family="monospace" font-size="8.5" text-anchor="middle">No Public IP • Strict NSG</text>
+
+                                <rect x="322" y="355" width="248" height="172" rx="5" fill="#171717" stroke="#3b82f6" stroke-width="1.5"/>
+                                <text x="446" y="384" fill="#93c5fd" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">Zone 2 (AZ2) — Live Twin</text>
+                                <text x="446" y="410" fill="#fff" font-family="monospace" font-size="9" text-anchor="middle">Zone-to-Zone Sync Copy</text>
+                                <text x="446" y="432" fill="#00e673" font-family="monospace" font-size="8.5" text-anchor="middle">Survives building/power loss</text>
+                                <text x="446" y="468" fill="#a3a3a3" font-family="monospace" font-size="8.5" text-anchor="middle">Auto-failover (RPO = 0)</text>
+
+                                <line x1="303" y1="440" x2="322" y2="440" stroke="#00e673" stroke-width="2"/>
+
+                                <!-- Secondary Region (Region-to-Region) -->
+                                <rect x="630" y="102" width="350" height="225" rx="8" fill="#0a0a0a" stroke="#3b82f6" stroke-width="1.5"/>
+                                <text x="805" y="122" fill="#93c5fd" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">REGION B — ACTIVE/PASSIVE OR ACTIVE/ACTIVE</text>
+                                <rect x="650" y="138" width="310" height="172" rx="6" fill="#171717" stroke="#ef4444" stroke-width="1.5"/>
+                                <text x="805" y="172" fill="#fff" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">Cross-Region Replica / Geo-Restore</text>
+                                <text x="805" y="196" fill="#93c5fd" font-family="monospace" font-size="9" text-anchor="middle">Replays WAL diary (new FQDN on restore)</text>
+                                <text x="805" y="226" fill="#fca5a5" font-family="monospace" font-size="8.5" text-anchor="middle">⚠ Copies mistakes &amp; ransomware deletes!</text>
+                                <text x="805" y="256" fill="#00e673" font-family="monospace" font-size="8.5" text-anchor="middle">⇄ Failback: Reverse sync after region heals</text>
+                                <text x="805" y="276" fill="#a3a3a3" font-family="monospace" font-size="8" text-anchor="middle">VNet 10.20.0.0/16</text>
+
+                                <!-- GRS Rebuild on Demand / Clean Room -->
+                                <rect x="630" y="344" width="350" height="216" rx="8" fill="#0a0a0a" stroke="#f59e0b" stroke-width="1.5"/>
+                                <text x="805" y="364" fill="#fcd34d" font-family="monospace" font-size="10.5" font-weight="bold" text-anchor="middle">CROSS-REGION GRS BACKUP &amp; REBUILD</text>
+                                <rect x="650" y="380" width="310" height="74" rx="6" fill="#171717" stroke="#f59e0b"/>
+                                <text x="805" y="408" fill="#fcd34d" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Immutable GRS/GZRS Vault (WORM)</text>
+                                <text x="805" y="428" fill="#d4d4d4" font-family="monospace" font-size="8.5" text-anchor="middle">Lowest cost • Rebuild on demand anywhere</text>
+                                <rect x="650" y="468" width="310" height="74" rx="6" fill="#171717" stroke="#00e673" stroke-dasharray="4 2"/>
+                                <text x="805" y="496" fill="#00e673" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">Clean-Room Restore VNet (10.99.0.0/16)</text>
+                                <text x="805" y="516" fill="#d4d4d4" font-family="monospace" font-size="8.5" text-anchor="middle">Scan clean → Rebuild Prod → Reset keys</text>
+
+                                <line x1="605" y1="415" x2="650" y2="230" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 3"/>
+                                <line x1="605" y1="475" x2="650" y2="418" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="500" y="592" fill="#737373" font-family="monospace" font-size="9.5" text-anchor="middle">Covers all 4 patterns: Zone-to-Zone (AZ1→AZ2) • Region-to-Region (Active/Passive or Active/Active) • Cross-Region GRS Rebuild-on-Demand • Failback</text>
+                            </svg>
+                            
+                            <div class="mt-4 pt-3 border-t border-neutral-800 flex flex-wrap justify-center gap-4 text-xs font-mono text-neutral-300">
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#00e673]"></span> Green: Active App / Primary Path</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#06b6d4]"></span> Teal: Middleware / API Layer</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#3b82f6]"></span> Blue: Security, Firewall &amp; Zone/Region DR</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#f59e0b]"></span> Amber: GRS Backups &amp; Clean-Room Rebuild</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#ef4444]"></span> Red: Danger / Ransomware Risk</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[#a855f7]"></span> Purple: Internal Company Access</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-red-950/30 border border-red-900/70 border-l-4 border-l-[#ef4444] text-sm text-neutral-200 leading-relaxed my-4">
+                            <span class="block font-mono text-xs font-bold text-[#fca5a5] uppercase tracking-wider mb-1">// The Ransomware Trap (Why Replication Alone Is NOT Backup)</span>
+                            Zone-to-Zone sync and Region-to-Region replicas copy <em>everything</em> in real time—including accidental <code class="text-[#fca5a5] bg-black px-1 rounded text-xs">DROP TABLE</code> commands, corrupted records, and ransomware encryption. That is why every production architecture needs <strong>immutable, cross-region GRS backups (Rebuild on Demand)</strong> in a separate security boundary where attackers cannot reach them.
+                        </div>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">How to Fail Back Safely (Getting Back to Normal)</h2>
+                        <p>
+                            Surviving the emergency is only half the job. Once the storm passes or the hackers are kicked out, you need a careful plan to move back to your primary home region (<strong>failback</strong>) without losing new customer data:
+                        </p>
+                        <ul class="list-disc pl-6 space-y-2 text-neutral-300">
+                            <li><strong class="text-white">After a Weather or Power Outage (Clean Failback):</strong> First verify the Primary Region is 100% healthy. Next, reverse the replication link so any new data written in Region B copies back to Region A. Once the replication lag hits zero, schedule a short maintenance window, pause new writes for a minute, flip DNS / Azure Front Door back to Region A, and run quick smoke tests to confirm logins and transactions work.</li>
+                            <li><strong class="text-white">After a Cyber or Ransomware Attack (Rebuild &amp; Verify):</strong> <em>Never</em> just flip traffic back to the old infected environment! First wipe and rebuild clean servers and middleware from trusted code (Infrastructure as Code). Reset compromised admin passwords and rotate keys in <strong>Azure Key Vault</strong>. Verify your restored data inside the <strong>Clean Room</strong> with security scanners, copy only verified clean data back into the freshly built Primary Region, and monitor logs closely for 30 days.</li>
+                        </ul>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">Defense in Depth: Locking Every Layer</h2>
+                        <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                                    <tr>
+                                        <th class="px-4 py-3">Security Layer</th>
+                                        <th class="px-4 py-3">How to Set It Up (Plain-Language Example)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-800 bg-black/50">
+                                    <tr><td class="px-4 py-3 font-semibold text-white">1. Edge / Front Door</td><td class="px-4 py-3">External users enter via HTTPS (443) through <strong>Azure Front Door + WAF + DDoS Protection</strong>.</td></tr>
+                                    <tr><td class="px-4 py-3 font-semibold text-white">2. Internal Access</td><td class="px-4 py-3">Employees &amp; DBAs use <strong>ExpressRoute / VPN</strong>, <strong>Entra ID + MFA</strong>, and <strong>Azure Bastion</strong> (no public RDP/SSH).</td></tr>
+                                    <tr><td class="px-4 py-3 font-semibold text-white">3. Subnet Walls (NSGs)</td><td class="px-4 py-3">Separate Web, Middleware, and Database subnets. Web can only talk to Middleware—never directly to DB.</td></tr>
+                                    <tr><td class="px-4 py-3 font-semibold text-white">4. Identity &amp; Secrets</td><td class="px-4 py-3">Store keys in <strong>Azure Key Vault</strong>, use Managed Identities, and require just-in-time admin approval (PIM).</td></tr>
+                                    <tr><td class="px-4 py-3 font-semibold text-white">5. Locked Backups</td><td class="px-4 py-3">Keep <strong>immutable (WORM) backups</strong> in GRS/GZRS controlled by a separate admin group.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">Pre-Go-Live Readiness Checklist</h2>
+                        <ul class="list-disc pl-6 space-y-1.5 text-neutral-300">
+                            <li>Confirm <strong>backup storage redundancy</strong> (GRS/GZRS) is selected correctly <em>at creation time</em>.</li>
+                            <li>Verify <strong>Private Endpoint</strong> is enabled and public network access is turned <strong>OFF</strong>.</li>
+                            <li>Test a real <strong>Rebuild-on-Demand restore</strong> into an isolated Clean-Room VNet and time it against your RTO.</li>
+                            <li>Document the exact <strong>DNS / Front Door cutover and failback steps</strong> and store an offline copy outside Azure.</li>
+                        </ul>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

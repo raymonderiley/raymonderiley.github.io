@@ -97,6 +97,216 @@ gtag('config', 'G-YZS57X026L');
                 <!-- Blog Link Item Template -->
                 <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
                     <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>November 25, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-timestream-time-series.html" class="hover:text-green-400 transition-colors">Amazon Timestream / Time-Series Architectures: Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose Timestream over RDS/Aurora or DynamoDB when your primary workload is append-heavy IoT telemetry, industrial sensor metrics, or DevOps observability data queried by time windows (e.g., BIN(time, 5m), moving averages, interpolation). Unlike relational databases that choke on index bloat and require manual partition rotation, Timestream automatically tiers aging records out of expensive memory into low-cost magnetic storage—keeping recent queries fast without manual DBA housekeeping.</p>
+                    <a href="../posts/aws-timestream-time-series.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>October 21, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-self-managed-sql-oracle-ec2.html" class="hover:text-green-400 transition-colors">Self-Managed SQL/Oracle on Amazon EC2: Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose EC2 over Amazon RDS only when you have strict requirements RDS cannot meet: OS/RDP/SSH root access, custom kernel tuning, legacy third-party agents, specific SQL Server/Oracle enterprise add-ons, or Bring-Your-Own-License (BYOL) optimization on Dedicated Hosts. Otherwise, RDS eliminates significant operational toil, human-error patching risk, and complex manual cluster witness configuration.</p>
+                    <a href="../posts/aws-self-managed-sql-oracle-ec2.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>September 28, 2026</span>
+                        <span>14 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-sql-db-hyperscale-vs-standard-recovery.html" class="hover:text-green-400 transition-colors">Azure SQL Database (Hyperscale vs. Standard): Storage, 3-Tier Architecture &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Comparing Hyperscale page-server architecture with Standard/General Purpose storage, Zone-Redundant HA, Failover Groups, Geo-Restore, Defense in Depth, and safe failback.</p>
+                    <a href="../posts/azure-sql-db-hyperscale-vs-standard-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>September 20, 2026</span>
+                        <span>13 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-cosmos-db-recovery.html" class="hover:text-green-400 transition-colors">Azure Cosmos DB: Storage, Multi-Region Writes, 3-Tier Architecture &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">A plain-language guide to Cosmos DB's globally distributed storage, consistency levels, continuous backup mode, Zone-to-Zone &amp; Region-to-Region failover, Defense in Depth, and safe failback.</p>
+                    <a href="../posts/azure-cosmos-db-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>September 16, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-s3-crr-mrap-object-lock.html" class="hover:text-green-400 transition-colors">Amazon S3 (CRR, MRAP, &amp; Object Lock) for Immutable Data Lakes</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose S3 over EBS/EFS for unstructured objects, database backups, immutable audit logs, and data lakes needing 11 nines of durability without managing filesystem sizing. Adding MRAP gives applications a single global S3 endpoint that automatically routes traffic to the lowest-latency or healthiest Region over AWS Global Accelerator—eliminating hardcoded regional bucket names during failover. Adding Object Lock (Compliance Mode) guarantees that even compromised root or admin credentials cannot overwrite or delete backups before the retention timer expires.</p>
+                    <a href="../posts/aws-s3-crr-mrap-object-lock.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>September 12, 2026</span>
+                        <span>14 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-sql-mi-bc-vs-gp-recovery.html" class="hover:text-green-400 transition-colors">Azure SQL Managed Instance: Storage, 3-Tier Architecture, All 4 Recovery Patterns &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">A complete plain-language guide covering GP vs. BC storage, backup redundancy, Zone-to-Zone HA, Region-to-Region Active/Passive &amp; Active/Active, Cross-Region GRS Rebuild-on-Demand, Defense in Depth, and safe failback.</p>
+                    <a href="../posts/azure-sql-mi-bc-vs-gp-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>August 20, 2026</span>
+                        <span>13 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-postgresql-flexible-server-recovery.html" class="hover:text-green-400 transition-colors">Azure Database for PostgreSQL (Flexible Server): Storage, 3-Tier Architecture, All 4 Recovery Patterns &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Combining WAL diary storage, Zone HA, Read Replicas, and Geo-Restore with Private DNS nicknames, Defense in Depth, and safe failback steps.</p>
+                    <a href="../posts/azure-postgresql-flexible-server-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>August 12, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-redshift-ra3-disaster-recovery.html" class="hover:text-green-400 transition-colors">Amazon Redshift (RA3 Managed Storage &amp; Data Sharing): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose Redshift RA3 over RDS/Aurora for petabyte-scale OLAP analytics, complex star-schema aggregations, and columnar compression—not high-concurrency row-level OLTP transactions. Choose RA3 over legacy DC2/DS2 nodes because RMS eliminates the need to buy extra compute nodes just to hold cold historical data, and enables cross-Region snapshot copy and data sharing directly off S3-backed storage.</p>
+                    <a href="../posts/aws-redshift-ra3-disaster-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>August 11, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-mysql-flexible-server-recovery.html" class="hover:text-green-400 transition-colors">Azure Database for MySQL (Flexible Server): Storage, 3-Tier Architecture &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">How MySQL binary logs (binlogs), Zone-Redundant HA, and cross-region Read Replicas work together with Private DNS nicknames and clean failback.</p>
+                    <a href="../posts/azure-mysql-flexible-server-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>July 30, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-redis-cache-enterprise-recovery.html" class="hover:text-green-400 transition-colors">Azure Cache for Redis: Memory vs. Disk Persistence, 3-Tier Architecture &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Keeping ultra-fast in-memory caches resilient using RDB snapshots, AOF logs, Zone Redundancy, and Enterprise Active Geo-Replication.</p>
+                    <a href="../posts/azure-redis-cache-enterprise-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>July 21, 2026</span>
+                        <span>13 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-blob-storage-object-recovery.html" class="hover:text-green-400 transition-colors">Azure Blob Storage: Tiers, Immutable WORM Locks, Object Replication &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Designing ransomware-proof object storage using RA-GZRS, versioning, soft delete, Legal Hold WORM locks, and account-level failover.</p>
+                    <a href="../posts/azure-blob-storage-object-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>July 8, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-files-smb-nfs-recovery.html" class="hover:text-green-400 transition-colors">Azure Files (SMB / NFS): Shared Drives, Snapshots, File Sync &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Protecting cloud file shares against accidental deletes and ransomware using share snapshots, soft delete, Private Endpoints, and Azure Backup.</p>
+                    <a href="../posts/azure-files-smb-nfs-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>July 8, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-rds-multi-az-db-cluster-vs-instance.html" class="hover:text-green-400 transition-colors">Amazon RDS Multi-AZ (DB Instance vs. DB Cluster): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose RDS Multi-AZ over Amazon Aurora when you must run standard commercial or open-source engines without Aurora's storage layer (e.g., SQL Server, Oracle, or strict upstream MySQL/PostgreSQL parity). Choose the Multi-AZ DB Cluster (two readable standbys) over the DB Instance when you need 2x faster write commits (semi-synchronous local disk quorum), readable standby capacity for reporting, and ~35-second failovers instead of 60–120 seconds. For cross-Region DR, however, neither Multi-AZ option replaces Aurora Global Database or RDS Cross-Region Read Replicas.</p>
+                    <a href="../posts/aws-rds-multi-az-db-cluster-vs-instance.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>June 27, 2026</span>
+                        <span>14 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-aks-kubernetes-recovery.html" class="hover:text-green-400 transition-colors">Azure Kubernetes Service (AKS): Clusters, Stateful Volumes, GitOps &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Why containers need a two-part recovery plan: rebuild cluster configuration from GitOps, and restore persistent volumes with Azure Backup for AKS.</p>
+                    <a href="../posts/azure-aks-kubernetes-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>June 19, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/azure-key-vault-secrets-recovery.html" class="hover:text-green-400 transition-colors">Azure Key Vault: Secrets, Encryption Keys, Purge Protection &amp; Failback</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">If your encryption keys are deleted, even your cleanest backups become unreadable junk. How to protect Key Vault with Purge Protection and multi-region design.</p>
+                    <a href="../posts/azure-key-vault-secrets-recovery.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
                         <span>June 15, 2026</span>
                         <span>6 min read</span>
                     </div>
@@ -108,6 +318,21 @@ gtag('config', 'G-YZS57X026L');
                         Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>June 3, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-neptune-graph-database.html" class="hover:text-green-400 transition-colors">Amazon Neptune (Graph Database): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose Amazon Neptune over RDS/Aurora when your queries traverse deep, multi-hop relationships (fraud rings, identity graphs, network topology, knowledge graphs, supply-chain dependencies) where recursive SQL JOINs degrade exponentially. Choose Neptune Database Global over Neptune Analytics when you need transactional OLTP graph updates, continuous incremental writes, and cross-Region HA/DR rather than transient in-memory graph algorithm runs.</p>
+                    <a href="../posts/aws-neptune-graph-database.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
                 <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
                     <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
                         <span>May 27, 2026</span>
@@ -121,6 +346,49 @@ gtag('config', 'G-YZS57X026L');
                         Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>April 29, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-elasticache-redis-valkey.html" class="hover:text-green-400 transition-colors">Amazon ElastiCache (Redis/Valkey Serverless &amp; Cluster Mode): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose ElastiCache (Valkey/Redis OSS) over DynamoDB or Aurora for ephemeral session stores, rate limiters, leaderboards, pub/sub messaging, and read-through query caches requiring sub-millisecond response times. Choose Valkey over legacy Redis OSS when you want open-source continuity with lower per-GB pricing and memory optimizations. Remember: ElastiCache should rarely be your sole system of record; pair it with a durable database (Aurora/DynamoDB) whenever zero data loss is mandatory.</p>
+                    <a href="../posts/aws-elasticache-redis-valkey.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>March 25, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-dynamodb-global-tables-vs-pitr.html" class="hover:text-green-400 transition-colors">Amazon DynamoDB (Global Tables vs. On-Demand Backups): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose DynamoDB Global Tables over Aurora Global or RDS when you require active-active multi-Region writes with single-digit millisecond local latency, automatic elastic scaling, and zero server patching or connection-pool bottlenecks. Unlike relational databases that enforce strict ACID joins across normalized tables, DynamoDB trades flexible ad-hoc SQL queries for predictable key-value/document performance at virtually unlimited scale. Choose PITR for rolling operational rollback (up to 35 days) and AWS Backup when you need long-term immutable vault locks for compliance.</p>
+                    <a href="../posts/aws-dynamodb-global-tables-vs-pitr.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>February 18, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-documentdb-global-clusters.html" class="hover:text-green-400 transition-colors">Amazon DocumentDB (MongoDB-compatible): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose DocumentDB Global Clusters over DynamoDB when your applications rely on MongoDB drivers, rich nested JSON document queries, aggregation pipelines, and secondary indexes without rewriting data-access code. Choose it over self-managed MongoDB on EC2 when you want AWS to eliminate replica-set oplog maintenance, automated patching, and storage scaling across 6 copies in 3 AZs—while getting sub-second physical cross-Region DR replication.</p>
+                    <a href="../posts/aws-documentdb-global-clusters.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
+                <!-- Blog Link Item Template -->
                 <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
                     <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
                         <span>February 14, 2026</span>
@@ -134,7 +402,20 @@ gtag('config', 'G-YZS57X026L');
                         Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </article>
-            <div class="space-y-6">
+                <!-- Blog Link Item Template -->
+                <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
+                        <span>January 14, 2026</span>
+                        <span>12 min read</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">
+                        <a href="../posts/aws-aurora-global-database.html" class="hover:text-green-400 transition-colors">Amazon Aurora Global Database (MySQL &amp; PostgreSQL): Setup vs. Recovery</a>
+                    </h2>
+                    <p class="text-neutral-400 text-sm mb-4">Choose Aurora Global Database over RDS Multi-AZ when you need cross-Region disaster recovery with RPO &lt; 1 second and RTO &lt; 1 minute, plus low-latency local reads across continents. Unlike RDS Cross-Region Read Replicas (which rely on MySQL binlog or PostgreSQL logical/WAL streaming over the database engine and can lag minutes under heavy write bursts), Aurora replicates at the storage layer using dedicated fleet infrastructure with virtually zero impact on primary writer CPU or I/O. Compared to DynamoDB Global Tables, Aurora fits relational ACID workloads, complex joins, and existing MySQL/PostgreSQL applications that cannot be re-architected around single-table NoSQL access patterns.</p>
+                    <a href="../posts/aws-aurora-global-database.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
+                        Read Full Article <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </article>
                 <!-- Blog Link Item Template -->
                 <article class="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-green-500/50 transition-all">
                     <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-2">
@@ -156,7 +437,7 @@ gtag('config', 'G-YZS57X026L');
                         <span>5 min read</span>
                     </div>
                     <h2 class="text-2xl font-bold mb-2">
-                        <a href="../posts/ad-entra-resilience.html" class="hover:text-green-400 transition-colors">Active Directory & Entra ID Resilience in Hybrid Environments</a>
+                        <a href="../posts/ad-entra-resilience.html" class="hover:text-green-400 transition-colors">Active Directory &amp; Entra ID Resilience in Hybrid Environments</a>
                     </h2>
                     <p class="text-neutral-400 text-sm mb-4">Examining core strategies for protecting identity control planes, handling forest recovery protocols, and securing federated trust boundaries.</p>
                     <a href="../posts/ad-entra-resilience.html" class="text-sm font-semibold text-green-500 hover:text-green-400 inline-flex items-center gap-1.5">
