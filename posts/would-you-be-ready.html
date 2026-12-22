@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Would You Be Ready Tonight? Hard Questions About Disaster and Cyber Recovery | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>December 22, 2026</span>
+                        <span>4 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Would You Be Ready Tonight? Hard Questions About Disaster and Cyber Recovery</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">This Is Not Next Year's Problem</h2>
+December is not over, and government systems in <a href="https://stateline.org/2026/12/16/beset-by-cyberattacks-outgunned-states-brace-for-an-ai-crisis/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">at least 25 states</a> have already come under attack this month. People could not file for unemployment. Health insurance marketplaces went offline. Some payrolls were disrupted. Much of the activity appears to be driven by AI, although investigators are still working out how much.
+
+Those were public agencies, but nothing about the attacks was unique to government. So put the headlines aside and ask a more personal question: if it were us tonight, would we be ready?
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">What 2026 Has Been Telling Us</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Attacks:</strong> One city and county lost phones and computers on a Sunday morning. <a href="https://www.wowt.com/2026/12/20/omaha-douglas-county-cyberattack-officials-continue-work-service-restoration/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">A week later</a>, staff were still bringing services back.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Attempts:</strong> A university in the same area found the <a href="https://www.knopnews2.com/2026/12/18/omaha-douglas-county-cyberattack-attempts-made-uno-systems/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">same flaw being tried</a> against its own servers. A failed attempt rarely makes the news, but it is a free warning.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Breaches:</strong> Intruders used a vendor's login to reach a lender's data on <a href="https://cyberinsider.com/avant-data-breach-11-million-people-personal-financial-information/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">nearly 11 million people</a>. The earliest access dates to April. The alert came in late October.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Exposures:</strong> A serious flaw in widely used web server software was being exploited <a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">within a day of the fix being released</a>. A monthly patch cycle cannot win that race.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Physical impact:</strong> Hackers reached the refrigeration controls at hundreds of European supermarkets and pushed temperatures <a href="https://aljazeera.com/news/2026/11/2/freezers-in-sweden-belgium-overheat-following-possible-cyberattacks" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">as high as 122°F</a>. Food was thrown away. Is your equipment in your recovery plan, or only your servers?</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">AI as a weapon:</strong> A 2026 industry study found that <a href="https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">one in four malicious breaches</a> involved AI, with deepfake impersonation leading the way. July also brought the <a href="https://www.helpnetsecurity.com/2026/10/02/ai-cybersecurity-threats-microsoft-report/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">first documented automated ransomware extortion</a> attack, with software doing work that used to need a crew.</p></div>
+The methods are mostly familiar. What has changed is the speed, and most recovery plans were written for a slower attacker.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Hard Questions</h2>
+Answer these honestly, and notice where you hesitate.
+
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  Is the plan ready?</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">When was it last tested, and did that test assume an attacker was still inside? Restoring after a power failure is not the same as restoring after a break-in, and the two need <a href="twortos.html" class="text-[#00e673] hover:underline">different recovery times</a>. Could you open the plan if your network, email, and shared drives were all down? Do you know which backup you would trust, and who decides?</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Is your crisis leader in tune?</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Could your crisis leader describe this month's attacks without preparation, and say what they mean for your business? Do they have authority to shut down a revenue system at 2 a.m., or would they need to find someone first? Who takes over if they are on a plane? A crisis leader who learns about the threat during the crisis is already behind.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Do your employees know what is happening?</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Annual training does not prepare someone for a phone call in their manager's own voice. Would your finance team hang up and call back on a known number? Does everyone know how to report something odd, and would they be thanked for a false alarm? If email went dark, how would you reach them, and how would they know the message was really from you?</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Are your vendors part of the answer?</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Which vendors can log in to your systems today? If one of them were breached, how soon would they tell you, and could you cut their access within the hour? If a critical vendor were down for two weeks, what would you do on day one?</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Are you, the leader, ready?</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">How long can the business run by hand? Who speaks to customers, regulators, and the press? Have you decided how a ransom demand would be handled, or will that debate begin with the clock running?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Where to Start in January</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Hold a one-hour exercise:</strong> Pick one headline above and change the victim to your company. Put the crisis leader, legal, communications, HR, and operations in the room, not only IT.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Prove one restore:</strong> Choose one critical system and recover it as if production could not be trusted. Time it, then compare the result with what the business has been promised. A <a href="clean-room-infrastructure.html" class="text-[#00e673] hover:underline">clean room</a> is the safest place to do it.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Test the call tree:</strong> Reach every crisis team member without using company email or chat. Count who answers.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Brief your people:</strong> Send one plain page: what is happening, what a fake request looks like, and who to call.</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Assume patching will sometimes lose the race. Keep protected backups that an attacker cannot change, recovery logins that do not depend on production, and a tested way to check systems before they return to service.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">You cannot control whether you are targeted. You can control how long you are down, how clearly you communicate, and whether the first hour is spent acting or arguing about who is in charge.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Every organization in this year's headlines had an ordinary day right before the bad one. If you hesitated on any question here, you have found your first agenda item for January. Give it an owner and a date, and find out the answer while it is still only a question.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>
