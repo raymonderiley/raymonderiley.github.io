@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster Architecture & Control Plane Internals: Under the Hood of Kubernetes | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="hover:text-white">Home</a>
+                <a href="../about.html" class="hover:text-white">About</a>
+                <a href="../experience.html" class="hover:text-white">Experience</a>
+                <a href="../certificates.html" class="hover:text-white">Certification/Training</a>
+                <a href="../skills.html" class="hover:text-white">Skills</a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs rounded-lg bg-[#00e673] text-black font-semibold">Exercise Simulations</a>
+            </nav>
+        </div>
+    </header>
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+                <span class="text-xs font-mono text-neutral-500">Reference #K8S-03</span>
+            </div>
+            <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/85 border border-neutral-800 space-y-6">
+                <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                    <span>October 20, 2023</span>
+                    <span></span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Cluster Architecture & Control Plane Internals: Under the Hood of Kubernetes</h1>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">When a production cluster starts stalling, guessing won't fix it. You need a clear mental model of how Kubernetes reconciles desired state into running containers. In this architectural walkthrough, we dissect the Control Plane, Worker Node daemons, and the real-world trade-offs between managed services (EKS, AKS, GKE) and self-hosted clusters.</p>
+                <p class="text-neutral-200 text-center max-w-4xl mx-auto text-base my-4">NOTE: This blog was updated in December 2026 to reflect the latest changes in Kubernetes architecture.  Although the core concepts remain the same, some implementation details have evolved.</p>
+                <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">Understanding kube-apiserver, scheduler, controller manager, etcd, kubelet, and managed vs. self-hosted trade-offs.</p>
+                <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                    <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// What You Are Looking At in This Diagram</span>
+                    This diagram breaks down the two halves of a Kubernetes cluster. The green Primary box illustrates Control Plane components (API Server, Scheduler, Controller Manager, etcd) communicating internally over mTLS. The purple box shows Worker Node execution (kubelet, containerd, kube-proxy) executing the actual Pod workloads.
+                </div>
+                <div class="my-4"><svg viewBox="0 0 980 540" class="w-full h-auto rounded-xl border border-neutral-800 bg-black" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KUBERNETES INTERNALS: CONTROL PLANE & WORKER NODE ARCHITECTURE">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#00e673" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="980" height="540" fill="#000000"/>
+  <rect width="980" height="540" fill="url(#grid)"/>
+  <text x="490" y="30" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">KUBERNETES INTERNALS: CONTROL PLANE & WORKER NODE ARCHITECTURE</text>
+  <rect x="25" y="60" width="210" height="90" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CLI / GitOps Clients</text>
+  <text x="130" y="108" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">kubectl / ArgoCD</text>
+  <text x="130" y="126" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">REST/JSON via HTTPS</text>
+  <rect x="25" y="175" width="210" height="95" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="203" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Cloud Provider API</text>
+  <text x="130" y="223" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">Load Balancers & Disks</text>
+  <text x="130" y="241" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Cloud Controller Mgr</text>
+  <rect x="25" y="295" width="210" height="190" rx="8" fill="#1c1406" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="130" y="322" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Container Runtime</text>
+  <text x="130" y="346" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9.5">containerd / CRI-O</text>
+  <text x="130" y="368" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Linux cgroups v2</text>
+  <text x="130" y="390" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Namespaces (PID/Net)</text>
+  <text x="130" y="412" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">CNI Plugin Interface</text>
+  <text x="130" y="434" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">CSI Storage Driver</text>
+  <text x="130" y="458" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">OCI Image Pulls</text>
+  <rect x="265" y="55" width="335" height="430" rx="10" fill="#07130d" stroke="#00e673" stroke-width="2"/>
+  <text x="432" y="80" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CONTROL PLANE (THE CLUSTER BRAIN)</text>
+  <rect x="285" y="98" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">kube-apiserver</text>
+  <text x="432" y="142" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Single Entry Point (REST)</text>
+  <text x="432" y="160" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">AuthN, AuthZ, Admission</text>
+  <rect x="285" y="205" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">kube-scheduler & Controllers</text>
+  <text x="432" y="249" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Watches Unassigned Pods</text>
+  <text x="432" y="267" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Reconciles Desired State</text>
+  <rect x="285" y="312" width="295" height="150" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.8"/>
+  <text x="432" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">etcd (Key-Value Store)</text>
+  <text x="432" y="362" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Raft Consensus Quorum</text>
+  <text x="432" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Stores All Cluster Objects</text>
+  <text x="432" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Encrypted at Rest</text>
+  <text x="432" y="432" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Watch Streams to Components</text>
+  <rect x="630" y="55" width="325" height="430" rx="10" fill="#130b1f" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="792" y="80" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">WORKER NODE (DATA PLANE)</text>
+  <rect x="650" y="98" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">kubelet Agent</text>
+  <text x="792" y="142" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Watches API, Runs Pods</text>
+  <rect x="650" y="205" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">kube-proxy / eBPF</text>
+  <text x="792" y="249" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Service ClusterIP Routing</text>
+  <rect x="650" y="312" width="285" height="150" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="792" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Running Pods</text>
+  <text x="792" y="362" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">App Containers + Sidecars</text>
+  <text x="792" y="384" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Liveness / Readiness Probes</text>
+  <text x="792" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Resource Limits Enforced</text>
+  <line x1="235" y1="105" x2="285" y2="135" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="235" y1="222" x2="285" y2="245" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="432" y1="180" x2="432" y2="205" stroke="#00e673" stroke-width="2"/>
+  <line x1="432" y1="287" x2="432" y2="312" stroke="#00e673" stroke-width="2"/>
+  <line x1="580" y1="385" x2="650" y2="385" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="615" y="374" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="8.5">Watch/Sync</text>
+  <rect x="25" y="502" width="930" height="26" rx="5" fill="#0b0f0c" stroke="#262626"/>
+</svg></div>
+                <div class="p-4 rounded-xl bg-neutral-900/80 border border-neutral-800 my-4">
+                    <div class="font-mono text-xs uppercase text-[#00e673] font-bold mb-2">// Diagram Color Legend </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono text-neutral-200">
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#38bdf8] inline-block"></span> Ingress / Edge / IAM</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#00e673] inline-block"></span> Control Plane / Flow</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#f59e0b] inline-block"></span> Security / Policy / Storage</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#a855f7] inline-block"></span> DR / Failover / Multi-Cluster</div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                    
+    
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">01 // The Control Plane: Nothing Talks to etcd Directly</h2>
+        <p>Every single component in Kubernetes—including the scheduler, controllers, kubelets, and <code>kubectl</code>—talks <strong>exclusively</strong> to the <code>kube-apiserver</code>. The API server is the only component allowed to read from or write to <code>etcd</code>. This design guarantees consistent authentication, authorization, admission control, and optimistic concurrency across the entire cluster.</p>
+        <p>The <strong>kube-controller-manager</strong> runs dozens of tight reconciliation loops (Deployment controller, ReplicaSet controller, Node controller), continuously comparing <em>desired state</em> in etcd against <em>actual state</em> reported by kubelets.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">THE POD CREATION LIFECYCLE</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">1. API Server → etcd</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Writes Pending Pod</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">2. kube-scheduler</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Binds Pod to Node</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">3. kubelet + containerd</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Pulls & Starts App</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#00e673" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#38bdf8" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">02 // Inside the Worker Node</h2>
+        <p>Each worker node runs three critical pieces: <strong>kubelet</strong> (the node agent that registers with the API server and manages pod lifecycles), a <strong>container runtime</strong> (typically <code>containerd</code>), and <strong>kube-proxy</strong> (which maintains <code>iptables</code> or <code>IPVS</code> rules—or gets replaced by Cilium eBPF—so traffic hitting a Service IP reaches healthy pods).</p>
+        <p>If <code>kubelet</code> crashes, running containers may stay alive briefly, but probes stop, node heartbeats time out, and the cluster marks the node <code>NotReady</code> after 40 seconds.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#00e673" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">WORKER NODE DATA PLANE</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">kubelet</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Talks to API Server</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">containerd</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Manages Linux cgroups</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">kube-proxy</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Routes Service Traffic</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#00e673" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">03 // Managed (EKS, AKS, GKE) vs. Self-Hosted</h2>
+        <p>Running self-hosted Kubernetes gives you total control over API flags, custom etcd hardware, and air-gapped on-prem environments—but you own 24/7 etcd quorum recovery, certificate rotation, and control-plane patching. Managed services (<strong>AWS EKS</strong>, <strong>Azure AKS</strong>, <strong>Google GKE</strong>) offload control-plane operations to the cloud provider, letting your team focus on workloads, node pools, and resilience.</p>
+        <p>Rule of thumb: choose managed Kubernetes unless you have strict regulatory air-gap requirements or specialized bare-metal edge hardware.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#fbbf24" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">OPERATIONAL RESPONSIBILITY</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#f87171" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Self-Hosted</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">You Manage Everything</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Managed (EKS/AKS)</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Cloud Manages etcd/API</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Serverless (Fargate)</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Cloud Manages Nodes Too</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#f87171" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#fbbf24" stroke-width="2"/>
+</svg></div>
+        
+    <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">04 // Tabletop Exercise &amp; Operational Checklist</h2>
+    <p>Tabletop Exercise: Developers report that new pods stay stuck in <code>Pending</code> while existing traffic works normally. Trace the fault step-by-step across <code>kube-scheduler</code> events, API server throttling, and node taint/resource exhaustion.</p>
+    <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                <tr>
+                    <th class="px-4 py-3">Domain</th>
+                    <th class="px-4 py-3">Architecture Control</th>
+                    <th class="px-4 py-3">Verification / Day-2 Check</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800 bg-black/50">
+                
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">kube-apiserver</td>
+            <td class="px-4 py-3">REST gateway & admission control</td>
+            <td class="px-4 py-3">Monitor 429 throttling & p99 latency</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">etcd</td>
+            <td class="px-4 py-3">Raft consensus key-value store</td>
+            <td class="px-4 py-3">Keep disk fsync latency < 10ms on SSD</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">kubelet</td>
+            <td class="px-4 py-3">Node pod lifecycle daemon</td>
+            <td class="px-4 py-3">Check journalctl -u kubelet on NotReady</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+    
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+    </footer>
+</body>
+</html>

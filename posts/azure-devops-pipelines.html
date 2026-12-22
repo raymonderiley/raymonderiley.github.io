@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Pipelines: From Code to Customer Without the Guesswork | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>July 13, 2022</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Azure Pipelines: From Code to Customer Without the Guesswork</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Problem With "Just Copy the Files Over"</h2>
+Not long ago, many teams released software by hand. Someone stayed late on a Friday with a long checklist, copying files, changing settings, and restarting servers. If they missed step 14, the app went down, and no one knew why.
+
+Azure Pipelines replaces that checklist with automation. You write the steps down once, and the system runs them the same way each time. So far in this series, we planned a school lunch app in <a href="azure-devops-boards.html" class="text-[#00e673] hover:underline">Azure Boards</a> and stored its code in <a href="azure-devops-repos.html" class="text-[#00e673] hover:underline">Azure Repos</a>. Now we need to get it into the hands of parents.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Think of a Car Wash</h2>
+A car wash moves each car through the same steps in the same order: soap, scrub, rinse, and dry. A pipeline does the same thing for code, and its steps have two names you will hear a lot:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Continuous integration (CI):</strong> Each time someone adds code, the system builds the app and tests it. Problems show up in minutes, not weeks.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Continuous delivery (CD):</strong> Once the code passes, the system can release it to a test site, and then to the real one.</p></div>
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline from code through build, test, test site, approval and production"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker></defs><text x="500" y="22" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">Design 1 — From Code to Customer</text><rect x="10" y="95" width="145" height="150" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/><text x="82.5" y="119" text-anchor="middle" font-size="14" fill="#60a5fa" font-weight="700">Code</text><text x="82.5" y="141" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Pull request</text><text x="82.5" y="159" text-anchor="middle" font-size="12.5" fill="#d4d4d4">is merged</text><text x="82.5" y="177" text-anchor="middle" font-size="12.5" fill="#d4d4d4">to main</text><rect x="175" y="45" width="350" height="240" rx="8" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/><text x="350" y="67" text-anchor="middle" font-size="14" fill="#00e673" font-weight="700">Continuous integration (CI)</text><rect x="190" y="95" width="150" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/><text x="265.0" y="119" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Build</text><text x="265.0" y="141" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Get the code</text><text x="265.0" y="159" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Put the app</text><text x="265.0" y="177" text-anchor="middle" font-size="12.5" fill="#d4d4d4">together</text><text x="265.0" y="195" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Save the package</text><rect x="360" y="95" width="150" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/><text x="435.0" y="119" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Test</text><text x="435.0" y="141" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Run automatic</text><text x="435.0" y="159" text-anchor="middle" font-size="12.5" fill="#d4d4d4">tests</text><text x="435.0" y="177" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Stop here if</text><text x="435.0" y="195" text-anchor="middle" font-size="12.5" fill="#d4d4d4">one fails</text><rect x="545" y="45" width="445" height="240" rx="8" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="9 5"/><text x="767" y="67" text-anchor="middle" font-size="14" fill="#00e673" font-weight="700">Continuous delivery (CD)</text><rect x="560" y="95" width="130" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/><text x="625.0" y="119" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Test site</text><text x="625.0" y="141" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Deploy the</text><text x="625.0" y="159" text-anchor="middle" font-size="12.5" fill="#d4d4d4">same package</text><text x="625.0" y="177" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Check it</text><rect x="710" y="95" width="120" height="150" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/><text x="770.0" y="119" text-anchor="middle" font-size="14" fill="#fbbf24" font-weight="700">Approval</text><text x="770.0" y="141" text-anchor="middle" font-size="12.5" fill="#d4d4d4">A person</text><text x="770.0" y="159" text-anchor="middle" font-size="12.5" fill="#d4d4d4">says yes</text><text x="770.0" y="177" text-anchor="middle" font-size="12.5" fill="#d4d4d4">or no</text><rect x="850" y="95" width="128" height="150" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.5"/><text x="914" y="119" text-anchor="middle" font-size="14" fill="#00e673" font-weight="700">Production</text><text x="914" y="143" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Azure</text><text x="914" y="163" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Other clouds</text><text x="914" y="183" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Containers</text><text x="914" y="203" text-anchor="middle" font-size="12.5" fill="#d4d4d4">On-premises</text><text x="914" y="221" text-anchor="middle" font-size="12.5" fill="#d4d4d4">servers</text><path d="M155,170 L188,170" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M340,170 L358,170" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M510,170 L558,170" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M690,170 L708,170" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M830,170 L848,170" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M435,245 L435,312 L82,312 L82,247" stroke="#ef4444" stroke-width="2.2" fill="none" stroke-dasharray="6 4" marker-end="url(#ra)"/><text x="258" y="331" text-anchor="middle" font-size="12.5" fill="#f87171" font-weight="700">A test fails: the team is told and fixes the code</text><path d="M890,245 L890,312 L938,312 L938,247" stroke="#ef4444" stroke-width="2.2" fill="none" stroke-dasharray="6 4" marker-end="url(#ra)"/><text x="815" y="331" text-anchor="middle" font-size="12.5" fill="#f87171" font-weight="700">Problem in production: redeploy the last good version</text></svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Source code</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Automatic step</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>A person decides</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Live app that customers use</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Moves ahead when the step passes</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px dashed #ef4444;vertical-align:middle;margin-right:6px;"></span><span>Something went wrong: fix it or roll back</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. The same package moves through each step. A failed test stops it before customers ever see it.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Step One: Build</h2>
+Building means turning source code into an app that can run. Azure Pipelines does this work on a computer called an <strong>agent</strong>. Microsoft can supply the agent, with Windows, Linux, or macOS, or you can set up your own, which is called a self-hosted agent. Teams often do that when they need special software or must reach servers inside their own network.
+
+It works with many languages, such as C#, Java, Python, and JavaScript, and it can build phone apps for Android and iOS too. Your code can live in Azure Repos, GitHub, or a few other places.
+
+The steps are kept in a small text file that sits next to your code and uses a format called YAML. Here is a simple one for our lunch app:
+
+<div class="text-neutral-300" style="padding:12px 16px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;white-space:pre-wrap;">trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: npm ci
+  displayName: Install what the app needs
+- script: npm test
+  displayName: Run the tests</div>
+In plain words: when main changes, get a fresh Linux computer, install what the app needs, and run the tests. Because the file lives in the repo, changes to it can be reviewed just like code.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Step Two: Test</h2>
+Next, the pipeline runs automatic tests. One test might order two lunches and check that the total is right. If it fails, the pipeline stops and tells the team, so the broken code goes no further.
+
+A pipeline is only as good as its tests. Without them, all you have built is a faster way to ship mistakes.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Step Three: Deploy</h2>
+To deploy means to put the app where people can use it. Azure Pipelines can send it to many places:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">The cloud:</strong> Azure is the easy fit, but it can also deploy to other clouds, such as Amazon Web Services and Google Cloud.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Containers:</strong> A container is a sealed box that holds the app and what it needs to run, so it acts the same wherever it goes.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">On-premises servers:</strong> These are machines in your own building or data center, and an agent inside your network can do the work there.</p></div>
+Most teams use a few stages. The app goes to a test site first, and if it looks good, it moves on to <strong>production</strong>, the live version that customers use. Always move the same package from stage to stage. If you rebuild it each time, what you tested may not be what you release.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Add Guardrails</h2>
+Speed without safety is just a faster way to have a bad day. Build these in from the start:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Approvals:</strong> Require a responsible person to approve each release before it goes to production.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Protected secrets:</strong> Keep passwords and keys in a secure store, such as Azure Key Vault, and never in the YAML file.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Small rollouts:</strong> Send the change to a few users first, and if it goes well, send it to everyone else.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">A way back:</strong> Keep the last good version ready to redeploy, and practice going back to it before you need to. Database changes are harder to undo, so plan for those on their own.</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Keep the pipeline in YAML next to the code. Build once and promote the same package through each stage. Put approvals on production, store secrets in a vault, and test your rollback.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Releases become routine instead of risky, with smaller changes, fewer late nights, and a clear record of what went live, when, and who approved it. The same pipeline can also help you rebuild an app after an outage.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">How many steps in our release still depend on one person's memory?</p><p style="margin: 0 0 6px 0;">If a test fails, does the release stop, or can someone push it through?</p><p style="margin: 0 0 6px 0;">Where do our pipelines keep passwords and keys?</p><p style="margin: 0 0 6px 0;">How long would it take to go back to the last good version, and have we tried it?</p><p style="margin: 0;">If we lost a server today, could our pipeline put the app on a new one?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+The best release is a boring one. Azure Pipelines gets you there by doing the same steps, in the same order, each time. However, automatic tests cannot catch everything. Some problems need a human eye, and that is the subject of the last post: <a href="azure-devops-test-plans.html" class="text-[#00e673] hover:underline">Azure Test Plans: Finding Problems Before Your Customers Do</a>.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

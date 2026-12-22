@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Disaster Recovery & Backup Strategies: etcd, Velero & Cross-Region Failover | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="hover:text-white">Home</a>
+                <a href="../about.html" class="hover:text-white">About</a>
+                <a href="../experience.html" class="hover:text-white">Experience</a>
+                <a href="../certificates.html" class="hover:text-white">Certification/Training</a>
+                <a href="../skills.html" class="hover:text-white">Skills</a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs rounded-lg bg-[#00e673] text-black font-semibold">Exercise Simulations</a>
+            </nav>
+        </div>
+    </header>
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+                <span class="text-xs font-mono text-neutral-500">Reference #K8S-02</span>
+            </div>
+            <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/85 border border-neutral-800 space-y-6">
+                <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                    <span>October 28, 2023</span>
+                    <span></span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Kubernetes Disaster Recovery & Backup Strategies: etcd, Velero & Cross-Region Failover</h1>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">Too many engineering teams assume Kubernetes is automatically 'resilient' just because pods reschedule. Self-healing nodes will not save you from a corrupted etcd database, an accidental <code>kubectl delete ns prod</code>, or an entire cloud region going dark. This guide lays out a battle-tested DR architecture using Velero, immutable backups, cross-region failover, and chaos testing.</p>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">UPDATE: Rubrik has the a similar solution available.  The same idea would apply in that the backups are a full stack protection and works in an air-gapped and immutable backup solution.  It can restore an entire namespace, Invdividual Persistent Volume Claims or specific files back to the original cluster or completely different cluster for Disaster Recovery and various tests one might want to perform.</p>
+                <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">Protecting stateful and stateless workloads against accidental namespace deletions, etcd corruption, and regional cloud outages.</p>
+                <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                    <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// What You Are Looking At in This Diagram</span>
+                    This architecture separates live multi-AZ cluster operations from an immutable cross-region backup vault. Blue blocks show global traffic routing (Route 53 / Azure Traffic Manager). Green blocks depict the Primary cluster running etcd and stateful PVCs. Purple blocks represent Velero CSI snapshots replicated to an S3 Object Lock (WORM) vault and hydrated into a warm standby DR cluster.
+                </div>
+                <div class="my-4"><svg viewBox="0 0 980 540" class="w-full h-auto rounded-xl border border-neutral-800 bg-black" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KUBERNETES DR: VELERO, ETCD SNAPSHOTS & CROSS-REGION FAILOVER">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#00e673" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="980" height="540" fill="#000000"/>
+  <rect width="980" height="540" fill="url(#grid)"/>
+  <text x="490" y="30" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">KUBERNETES DR: VELERO, ETCD SNAPSHOTS & CROSS-REGION FAILOVER</text>
+  <rect x="25" y="60" width="210" height="90" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Global Traffic DNS</text>
+  <text x="130" y="108" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">Route 53 / Traffic Mgr</text>
+  <text x="130" y="126" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Health-Checked Failover</text>
+  <rect x="25" y="175" width="210" height="95" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="203" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">GitOps Control Repo</text>
+  <text x="130" y="223" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">Declarative Manifests</text>
+  <text x="130" y="241" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Single Source of Truth</text>
+  <rect x="25" y="295" width="210" height="190" rx="8" fill="#1c1406" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="130" y="322" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Immutability Plane</text>
+  <text x="130" y="346" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9.5">S3 Object Lock (WORM)</text>
+  <text x="130" y="368" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Cross-Account KMS CMK</text>
+  <text x="130" y="390" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Air-Gapped Backup Vault</text>
+  <text x="130" y="412" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Scheduled Restore Drills</text>
+  <text x="130" y="434" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Chaos Mesh / Litmus</text>
+  <text x="130" y="458" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Verified RTO/RPO SLA</text>
+  <rect x="265" y="55" width="335" height="430" rx="10" fill="#07130d" stroke="#00e673" stroke-width="2"/>
+  <text x="432" y="80" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">PRIMARY REGION CLUSTER (AZ-A / B / C)</text>
+  <rect x="285" y="98" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 1: Stateless Workloads</text>
+  <text x="432" y="142" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Deployments & HPA</text>
+  <text x="432" y="160" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Rebuilt from GitOps</text>
+  <rect x="285" y="205" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 2: Control Plane State</text>
+  <text x="432" y="249" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">etcd Quorum (3-5 Nodes)</text>
+  <text x="432" y="267" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Automated Hourly Snapshots</text>
+  <rect x="285" y="312" width="295" height="150" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.8"/>
+  <text x="432" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 3: Stateful Data (PVCs)</text>
+  <text x="432" y="362" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Databases & Queues</text>
+  <text x="432" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Velero + CSI Snapshots</text>
+  <text x="432" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Encrypted Volume Backups</text>
+  <text x="432" y="432" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Pre/Post Freeze Hooks</text>
+  <rect x="630" y="55" width="325" height="430" rx="10" fill="#130b1f" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="792" y="80" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">DR REGION STANDBY CLUSTER</text>
+  <rect x="650" y="98" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Warm / Pilot-Light Nodes</text>
+  <text x="792" y="142" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Ready for Rapid Scale-Out</text>
+  <rect x="650" y="205" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">ArgoCD Reconcile</text>
+  <text x="792" y="249" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Pulls Identical Config</text>
+  <rect x="650" y="312" width="285" height="150" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="792" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Velero Restore Target</text>
+  <text x="792" y="362" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Hydrates PVCs from Vault</text>
+  <text x="792" y="384" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Clean-Room Validation</text>
+  <text x="792" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Staged DNS Cutover</text>
+  <line x1="235" y1="105" x2="285" y2="135" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="235" y1="222" x2="285" y2="245" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="432" y1="180" x2="432" y2="205" stroke="#00e673" stroke-width="2"/>
+  <line x1="432" y1="287" x2="432" y2="312" stroke="#00e673" stroke-width="2"/>
+  <line x1="580" y1="385" x2="650" y2="385" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="615" y="374" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="8.5">Velero Sync</text>
+  <rect x="25" y="502" width="930" height="26" rx="5" fill="#0b0f0c" stroke="#262626"/>
+</svg></div>
+                <div class="p-4 rounded-xl bg-neutral-900/80 border border-neutral-800 my-4">
+                    <div class="font-mono text-xs uppercase text-[#00e673] font-bold mb-2">// Diagram Color Legend </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono text-neutral-200">
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#38bdf8] inline-block"></span> Ingress / Edge / IAM</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#00e673] inline-block"></span> Control Plane / Flow</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#f59e0b] inline-block"></span> Security / Policy / Storage</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#a855f7] inline-block"></span> DR / Failover / Multi-Cluster</div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                    
+    
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">01 // Stateless vs. Stateful Recovery</h2>
+        <p>Recovering stateless microservices is straightforward: keep 100% of manifests in Git and let ArgoCD or Flux recreate them in a fresh cluster. <strong>Stateful workloads</strong> (PostgreSQL, Kafka, RabbitMQ, Redis) are where DR fails. You must capture both Kubernetes API objects (<code>PersistentVolumeClaims</code>, <code>ConfigMaps</code>, <code>Secrets</code>) <em>and</em> application-consistent disk snapshots.</p>
+        <p>Use <strong>Velero</strong> with CSI snapshot support and <strong>pre/post backup hooks</strong> to flush database buffers (e.g., <code>pg_start_backup</code>) before snapshotting block storage.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">VELERO BACKUP WORKFLOW</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">1. Freeze Hook</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Flush DB Buffers</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">2. CSI Snapshot</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Consistent Block Vol</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">3. Object Lock Vault</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Immutable S3 Copy</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#00e673" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#38bdf8" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">02 // etcd Backup & Split-Brain Protection</h2>
+        <p>In self-managed clusters, <code>etcd</code> holds the entire cluster brain. Schedule automated <code>etcdctl snapshot save</code> jobs every hour and ship encrypted snapshots off-cluster. Remember: etcd requires odd quorum counts (3 or 5 nodes). Never restore an etcd snapshot from a live network-partitioned cluster without first stopping the API server on all control-plane nodes.</p>
+        <p>For managed services (EKS, AKS, GKE), the cloud provider manages etcd snapshots internally, but you are still responsible for protecting <em>your</em> namespace state and persistent volumes against accidental deletion.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#00e673" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">ETCD CORRUPTION RECOVERY</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">1. Stop API Servers</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Prevent Split-Brain</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">2. Restore Snapshot</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">etcdctl snapshot restore</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">3. Verify Quorum</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Health Check & Rejoin</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#00e673" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">03 // Chaos Engineering Your Recovery Time</h2>
+        <p>An untested backup is just a hopeful rumor. Use <strong>Chaos Mesh</strong> or <strong>LitmusChaos</strong> in a staging cluster every quarter to simulate deleted namespaces, severed AZ networking, and node crashes. Measure actual <strong>RTO (Recovery Time Objective)</strong> and <strong>RPO (Recovery Point Objective)</strong>—not what the slide deck claims.</p>
+        <p>Always practice restoring into a brand-new namespace or isolated DR cluster to ensure zero hard-coded IPs, expired TLS certs, or missing StorageClasses block recovery.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#fbbf24" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CROSS-REGION FAILOVER PATTERN</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#f87171" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#f87171" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Primary Offline</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">DNS Health Check Fails</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">DR Cluster Scale-Up</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Velero Hydrates PVCs</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Traffic Cutover</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">5% → 25% → 100%</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#f87171" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#fbbf24" stroke-width="2"/>
+</svg></div>
+        
+    <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">04 // Tabletop Exercise &amp; Operational Checklist</h2>
+    <p>Tabletop Exercise: An automated cleanup script accidentally runs <code>kubectl delete namespace billing-prod</code>. Walk through halting CI/CD, triggering Velero restore with namespace mapping, verifying PVC re-attachment, and measuring exact downtime.</p>
+    <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                <tr>
+                    <th class="px-4 py-3">Domain</th>
+                    <th class="px-4 py-3">Architecture Control</th>
+                    <th class="px-4 py-3">Verification / Day-2 Check</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800 bg-black/50">
+                
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Stateless Apps</td>
+            <td class="px-4 py-3">GitOps repo (ArgoCD/Flux)</td>
+            <td class="px-4 py-3">Deploy fresh cluster from Git in < 15 min</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Stateful PVCs</td>
+            <td class="px-4 py-3">Velero + CSI snapshots + hooks</td>
+            <td class="px-4 py-3">Checksum restored DB in isolated DR cluster</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Cluster Brain</td>
+            <td class="px-4 py-3">Encrypted off-cluster etcd snapshots</td>
+            <td class="px-4 py-3">Quarterly restore drill into clean host</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+    
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+    </footer>
+</body>
+</html>

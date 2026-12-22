@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Repos: One Safe Home for Your Code | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>June 21, 2022</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Azure Repos: One Safe Home for Your Code</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Problem: "Final_v2_REALLY_Final"</h2>
+Most of us have done this at some point. You save a file as "Final," then "Final_v2," then "Final_v2_REALLY_Final," and a week later no one knows which one is right. Now picture that same mess with thousands of code files and fifty people changing them at once.
+
+That is the problem Azure Repos solves. It gives a team one safe home for its source code, which is the set of instructions that makes an app work. It also keeps a history that shows what changed, who changed it, and when. In the <a href="azure-devops-boards.html" class="text-[#00e673] hover:underline">first post</a>, we planned a school lunch app with Azure Boards. Now it is time to write the code.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">What Git Does</h2>
+Azure Repos is built around Git, the most widely used version control tool in the world. Think of Git as a save system in a video game. You can save your progress at any point, and if you make a bad move, you can go back to an earlier save.
+
+Git also gives each developer a full copy of the project on their own computer, so they can work on a plane with no internet and share their changes later. Azure Repos still supports the older system from the TFS days, called Team Foundation Version Control, or TFVC, which keeps the history on one central server. For most new projects, Git is the better choice.
+
+You only need a few words to follow along:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Repository:</strong> The project folder and its full history, often called a "repo" for short.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Clone:</strong> Your own copy of the repo on your computer.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Commit:</strong> A save point with a short note about what you changed.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Push and pull:</strong> Push sends your commits up to the shared repo, while pull brings down the commits from everyone else.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Branch:</strong> A separate line of work where you can make changes without touching the main copy.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Branches: A Safe Place to Work</h2>
+Most teams keep one branch called <strong>main</strong>. This is the trusted copy, so it should always work, and no one should type changes straight into it.
+
+Say Maria picks up the story "Pay by card." She makes a new branch from main, gives it a clear name such as feature/pay-by-card, and commits her code there as she works. If she breaks something, only her branch is broken, and Sam can fix a bug on his own branch at the same time.
+
+Short branches work best. A branch that lives for two days is easy to bring back, but one that lives for two months may have drifted so far from main that putting them together can be painful.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A branch leaves main, gains commits, goes through a pull request, and merges back"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker></defs><text x="500" y="22" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">Design 1 — The Life of a Code Change</text><text x="20" y="72" text-anchor="start" font-size="14" fill="#00e673" font-weight="700">main</text><text x="20" y="250" text-anchor="start" font-size="14" fill="#60a5fa" font-weight="700">your branch</text><path d="M110,67 L985,67" stroke="#00e673" stroke-width="4" fill="none"/><path d="M170,67 L230,245 L560,245" stroke="#3b82f6" stroke-width="4" fill="none"/><circle cx="140" cy="67" r="9" fill="#00e673"/><circle cx="170" cy="67" r="9" fill="#00e673"/><circle cx="930" cy="67" r="9" fill="#00e673"/><circle cx="270" cy="245" r="9" fill="#3b82f6"/><text x="270" y="272" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Commit 1</text><circle cx="390" cy="245" r="9" fill="#3b82f6"/><text x="390" y="272" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Commit 2</text><circle cx="510" cy="245" r="9" fill="#3b82f6"/><text x="510" y="272" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Commit 3</text><text x="170" y="47" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">1. Branch</text><text x="390" y="222" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">2. Commit and push</text><rect x="570" y="130" width="250" height="160" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/><text x="695.0" y="154" text-anchor="middle" font-size="14" fill="#fbbf24" font-weight="700">3. Pull request</text><text x="695.0" y="176" text-anchor="middle" font-size="12.5" fill="#d4d4d4">A teammate reviews the code</text><text x="695.0" y="194" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Comments are answered</text><text x="695.0" y="212" text-anchor="middle" font-size="12.5" fill="#d4d4d4">The build and tests pass</text><text x="695.0" y="230" text-anchor="middle" font-size="12.5" fill="#d4d4d4">A work item is linked</text><path d="M820,210 L930,210 L930,80" stroke="#00e673" stroke-width="2.2" fill="none" marker-end="url(#ga)"/><text x="930" y="47" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">4. Merge</text><path d="M640,290 L640,315 L390,315 L390,284" stroke="#ef4444" stroke-width="2.2" fill="none" stroke-dasharray="6 4" marker-end="url(#ra)"/><text x="515" y="334" text-anchor="middle" font-size="12.5" fill="#f87171" font-weight="700">Changes needed: fix and push again</text></svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Main branch: the trusted copy</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Your branch: a safe place to work</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Pull request: the checkpoint</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #00e673;vertical-align:middle;margin-right:6px;"></span><span>Approved and merged</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px dashed #ef4444;vertical-align:middle;margin-right:6px;"></span><span>Sent back for fixes</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. New work happens on a branch. Nothing reaches the main branch until it passes the pull request.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Pull Requests: A Second Set of Eyes</h2>
+When Maria is done, she opens a <strong>pull request</strong>. It is a formal way to ask the team to check her work before it goes into main. Azure Repos shows each line she added or removed, and teammates can leave comments right next to the code before they approve the change or ask for fixes.
+
+This step catches mistakes early, when they are cheap to fix. It also spreads knowledge, because after a review at least two people understand that piece of code.
+
+Sometimes two people change the same line. Git cannot guess who is right, so it reports a <strong>merge conflict</strong>. That is not a disaster. It just means that a person has to compare both versions and decide which one to keep.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Branch Policies: Rules That Do Not Forget</h2>
+When people get busy, they skip steps. Branch policies turn good habits into rules that the system enforces for everyone. On the main branch, you can require things like these:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Reviewers:</strong> A set number of people must approve. You can also stop people from approving their own work.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">A linked work item:</strong> Each change must connect to a story or bug in Azure Boards, so you know why it was made.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Resolved comments:</strong> Every question must be settled before the merge.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">A passing build:</strong> The code must build, and its tests must pass, before it can join main.</p></div>
+Some people can be given permission to bypass these rules, so keep that list very short and review it often.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Three Habits That Keep You Out of Trouble</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Never store passwords in code:</strong> Git remembers old versions, so deleting a password later does not fully remove it. If one slips in, change that password immediately.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Write useful commit notes:</strong> "Fixed the total when ordering two lunches" helps the next person. "Stuff" does not.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Know how you would get it back:</strong> A clone holds the code and its history, but it does not hold your pull requests, policies, or work items. Find out how you would recover that information too.</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Protect main with branch policies, keep branches short, and require a pull request, a linked work item, and a passing build for every merge. Limit who can bypass the rules.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Your source code is a valuable business asset, and Azure Repos shows who changed it, who approved it, and why. That record is useful in an audit, and it helps even more when something breaks at 2 a.m.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Can anyone change our main branch without a review?</p><p style="margin: 0 0 6px 0;">Who can bypass our branch policies, and when did we last check that list?</p><p style="margin: 0 0 6px 0;">How long do our branches usually stay open?</p><p style="margin: 0 0 6px 0;">Have we ever looked for passwords or keys stored in our code?</p><p style="margin: 0;">If a repo were deleted today, how would we get it back?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Good code storage is about more than saving files, because it is really about trust. With Git, branches, and pull requests, a team can move fast and still know that the main copy is safe. Next, we put that code to work in <a href="azure-devops-pipelines.html" class="text-[#00e673] hover:underline">Azure Pipelines: From Code to Customer Without the Guesswork</a>.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

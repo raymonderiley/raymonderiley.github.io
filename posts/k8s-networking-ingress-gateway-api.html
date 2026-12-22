@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Networking, Ingress & Traffic Management: CNI, CoreDNS & Gateway API | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="hover:text-white">Home</a>
+                <a href="../about.html" class="hover:text-white">About</a>
+                <a href="../experience.html" class="hover:text-white">Experience</a>
+                <a href="../certificates.html" class="hover:text-white">Certification/Training</a>
+                <a href="../skills.html" class="hover:text-white">Skills</a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs rounded-lg bg-[#00e673] text-black font-semibold">Exercise Simulations</a>
+            </nav>
+        </div>
+    </header>
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+                <span class="text-xs font-mono text-neutral-500">Reference #K8S-04</span>
+            </div>
+            <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/85 border border-neutral-800 space-y-6">
+                <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                    <span>October 23, 2023</span>
+                    <span></span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Kubernetes Networking, Ingress & Traffic Management: CNI, CoreDNS & Gateway API</h1>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">Kubernetes networking is famously one of the steepest learning curves for infrastructure engineers because it breaks traditional static-IP assumptions. Pods are ephemeral, Services are virtual, and DNS glues it all together. Here we unpack CNIs, Service types, CoreDNS optimization, and why the modern <strong>Kubernetes Gateway API</strong> is replacing legacy Ingress controllers.</p>
+                <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">Demystifying pod-to-pod routing, Cilium vs. Calico CNIs, internal DNS resolution, and migrating to the modern Gateway API.</p>
+                <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                    <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// What You Are Looking At in This Diagram</span>
+                    This diagram traces a packet from a public browser down to a specific container pod. Blue blocks represent edge load balancing and TLS termination at the Gateway. Green blocks map the internal Kubernetes networking stack (HTTPRoute, Service ClusterIP, CoreDNS, and Cilium eBPF pod routing). Purple blocks show canary traffic splitting and multi-zone failover routing.
+                </div>
+                <div class="my-4"><svg viewBox="0 0 980 540" class="w-full h-auto rounded-xl border border-neutral-800 bg-black" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KUBERNETES NETWORKING: CNI, COREDNS & GATEWAY API">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#00e673" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="980" height="540" fill="#000000"/>
+  <rect width="980" height="540" fill="url(#grid)"/>
+  <text x="490" y="30" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">KUBERNETES NETWORKING: CNI, COREDNS & GATEWAY API</text>
+  <rect x="25" y="60" width="210" height="90" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Public Clients</text>
+  <text x="130" y="108" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">HTTPS (TLS 1.3)</text>
+  <text x="130" y="126" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">External Load Balancer</text>
+  <rect x="25" y="175" width="210" height="95" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="203" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Gateway API Controller</text>
+  <text x="130" y="223" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">GatewayClass & Gateway</text>
+  <text x="130" y="241" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Role-Oriented Config</text>
+  <rect x="25" y="295" width="210" height="190" rx="8" fill="#1c1406" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="130" y="322" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CNI & Data Plane</text>
+  <text x="130" y="346" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9.5">Cilium (eBPF) / Calico</text>
+  <text x="130" y="368" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">Flat Pod IP Overlay</text>
+  <text x="130" y="390" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">No NAT Pod-to-Pod</text>
+  <text x="130" y="412" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">CoreDNS (UDP/TCP 53)</text>
+  <text x="130" y="434" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">ndots:5 Tuning</text>
+  <text x="130" y="458" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">NodeLocal DNSCache</text>
+  <rect x="265" y="55" width="335" height="430" rx="10" fill="#07130d" stroke="#00e673" stroke-width="2"/>
+  <text x="432" y="80" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">INTERNAL CLUSTER TRAFFIC PLANE</text>
+  <rect x="285" y="98" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 1: HTTPRoute / GRPCRoute</text>
+  <text x="432" y="142" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Path & Header Matching</text>
+  <text x="432" y="160" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Traffic Splitting (90/10)</text>
+  <rect x="285" y="205" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 2: Service Abstraction</text>
+  <text x="432" y="249" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">ClusterIP / Headless</text>
+  <text x="432" y="267" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">EndpointSlices Sync</text>
+  <rect x="285" y="312" width="295" height="150" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.8"/>
+  <text x="432" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 3: Ephemeral Pod IPs</text>
+  <text x="432" y="362" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Pod A (10.244.1.12)</text>
+  <text x="432" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Pod B (10.244.2.44)</text>
+  <text x="432" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Readiness Gate Filtering</text>
+  <text x="432" y="432" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Graceful PreStop Drain</text>
+  <rect x="630" y="55" width="325" height="430" rx="10" fill="#130b1f" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="792" y="80" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">ADVANCED TRAFFIC MANAGEMENT</text>
+  <rect x="650" y="98" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Canary & Blue/Green</text>
+  <text x="792" y="142" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Weighted BackendRefs</text>
+  <rect x="650" y="205" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Cross-Namespace Routes</text>
+  <text x="792" y="249" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">ReferenceGrant Security</text>
+  <rect x="650" y="312" width="285" height="150" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="792" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Observability (Hubble)</text>
+  <text x="792" y="362" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">L3/L4/L7 Flow Maps</text>
+  <text x="792" y="384" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Drop Reason Codes</text>
+  <text x="792" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">DNS Latency Metrics</text>
+  <line x1="235" y1="105" x2="285" y2="135" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="235" y1="222" x2="285" y2="245" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="432" y1="180" x2="432" y2="205" stroke="#00e673" stroke-width="2"/>
+  <line x1="432" y1="287" x2="432" y2="312" stroke="#00e673" stroke-width="2"/>
+  <line x1="580" y1="385" x2="650" y2="385" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="615" y="374" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="8.5">eBPF Route</text>
+  <rect x="25" y="502" width="930" height="26" rx="5" fill="#0b0f0c" stroke="#262626"/>
+</svg></div>
+                <div class="p-4 rounded-xl bg-neutral-900/80 border border-neutral-800 my-4">
+                    <div class="font-mono text-xs uppercase text-[#00e673] font-bold mb-2">// Diagram Color Legend </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono text-neutral-200">
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#38bdf8] inline-block"></span> Ingress / Edge / IAM</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#00e673] inline-block"></span> Control Plane / Flow</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#f59e0b] inline-block"></span> Security / Policy / Storage</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#a855f7] inline-block"></span> DR / Failover / Multi-Cluster</div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                    
+    
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">01 // Choosing a CNI: Cilium vs. Calico</h2>
+        <p>Kubernetes delegates actual packet plumbing to a <strong>Container Network Interface (CNI)</strong> plugin. <strong>Calico</strong> is a battle-tested standard using BGP routing and <code>iptables</code> (with an optional eBPF data plane). <strong>Cilium</strong> is built natively on <strong>Linux eBPF</strong>, bypassing <code>iptables</code> entirely for dramatically lower latency at scale, transparent L7 observability (Hubble), and built-in WireGuard encryption.</p>
+        <p>Ensure your pod CIDR block (e.g., <code>10.244.0.0/16</code>) never overlaps with corporate RFC1918 subnets or VPN ranges.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#00e673" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">PACKET PATH: IPTABLES VS. EBPF</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Legacy iptables</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">O(n) Sequential Rules</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Cilium eBPF</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">O(1) Kernel Hash Maps</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Hubble Telemetry</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Real-Time Drop Logs</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#00e673" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">02 // CoreDNS & The Hidden 'ndots:5' Tax</h2>
+        <p>Every Service automatically gets a DNS record: <code>&lt;svc&gt;.&lt;ns&gt;.svc.cluster.local</code>. However, default <code>/etc/resolv.conf</code> sets <code>ndots:5</code>, meaning any external lookup like <code>api.stripe.com</code> triggers 4 failed internal cluster DNS searches before finally resolving externally. Deploy <strong>NodeLocal DNSCache</strong> and tune <code>ndots</code> for high-throughput egress apps.</p>
+        <p>Always use <strong>EndpointSlices</strong> (enabled by default in modern K8s) instead of legacy <code>Endpoints</code> objects to prevent control-plane scaling bottlenecks on large Services.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#00e673" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">COREDNS RESOLUTION FLOW</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">App Pod Query</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">svc.prod.svc.local</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">NodeLocal Cache</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Sub-ms Hit on Node</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">CoreDNS Upstream</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Forwards External</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#00e673" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">03 // Migrating from Ingress to the Gateway API</h2>
+        <p>Traditional <code>Ingress</code> resources forced infrastructure teams and app developers into a single messy YAML full of vendor-specific annotations. The <strong>Kubernetes Gateway API</strong> cleanly separates concerns: platform admins own <code>GatewayClass</code> and <code>Gateway</code> (TLS certs, listeners, load balancers), while app teams own <code>HTTPRoute</code> (paths, headers, canary weights).</p>
+        <p>Use <code>ReferenceGrant</code> to safely allow a route in one namespace to target a backend Service in another.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">GATEWAY API ROLE SEPARATION</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Infra Provider</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">GatewayClass</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Cluster Operator</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Gateway (TLS/Ports)</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">App Developer</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">HTTPRoute (Weights)</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#a855f7" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#38bdf8" stroke-width="2"/>
+</svg></div>
+        
+    <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">04 // Tabletop Exercise &amp; Operational Checklist</h2>
+    <p>Tabletop Exercise: A sudden spike in external API latency hits the checkout service. Packet captures reveal 5x DNS query amplification due to <code>ndots:5</code> exhausting CoreDNS conntrack tables. Walk through immediate mitigation and permanent caching fixes.</p>
+    <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                <tr>
+                    <th class="px-4 py-3">Domain</th>
+                    <th class="px-4 py-3">Architecture Control</th>
+                    <th class="px-4 py-3">Verification / Day-2 Check</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800 bg-black/50">
+                
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">CNI</td>
+            <td class="px-4 py-3">Cilium (eBPF) or Calico</td>
+            <td class="px-4 py-3">Verify non-overlapping Pod/Service CIDRs</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">DNS</td>
+            <td class="px-4 py-3">CoreDNS + NodeLocal DNSCache</td>
+            <td class="px-4 py-3">Monitor DNS timeout & ServFail rates</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Edge</td>
+            <td class="px-4 py-3">Gateway API + HTTPRoute</td>
+            <td class="px-4 py-3">Migrate away from custom Ingress annotations</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+    
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Day 0 to Day 1 Kubernetes Decision Checklist: Build It Right the First Time | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="hover:text-white">Home</a>
+                <a href="../about.html" class="hover:text-white">About</a>
+                <a href="../experience.html" class="hover:text-white">Experience</a>
+                <a href="../certificates.html" class="hover:text-white">Certification/Training</a>
+                <a href="../skills.html" class="hover:text-white">Skills</a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs rounded-lg bg-[#00e673] text-black font-semibold">Exercise Simulations</a>
+            </nav>
+        </div>
+    </header>
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+            <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/85 border border-neutral-800 space-y-6">
+                <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                    <span>September 25, 2022</span>
+                    <span></span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">The Day 0 to Day 1 Kubernetes Decision Checklist: Build It Right the First Time</h1>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">Tight project schedules can tempt teams to skip planning and push straight to production. This side-by-side checklist lays out the exact questions asked during <strong>Day 0 planning</strong> and <strong>Day 1 deployment</strong> so you can run a clean Go / No-Go review before moving into Day 2 operations.</p>
+                <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                    <strong>Key Takeaway:</strong> Good checklists speed projects up by removing guesswork. Confirm non-overlapping IPs, SSO/RBAC, IaC rebuilds, and immutable backups before any real data hits the cluster.
+                </div>
+                <div class="my-4">
+                    <svg viewBox="0 0 920 380" width="100%" xmlns="http://www.w3.org/2000/svg" class="rounded-xl border border-neutral-800 bg-neutral-950">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00e673"/>
+    </marker>
+  </defs>
+  <text x="460" y="30" fill="#00e673" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">Day 0 to Day 1 — Three-Layer Readiness Gate</text>
+  <rect x="36" y="52" width="848" height="84" rx="8" fill="#0c1710" stroke="#00e673" stroke-width="1.5"/>
+  <text x="56" y="76" fill="#00e673" font-family="monospace" font-size="12" font-weight="bold">LAYER 1: GO / NO-GO DECISION MAKERS</text>
+  <rect x="56" y="88" width="808" height="36" rx="4" fill="#13251a" stroke="#2c5c3e"/>
+  <text x="460" y="110" fill="#ffffff" font-family="monospace" font-size="11.5" text-anchor="middle">CIO / VP IT | App Owners | Security Lead | Incident Commander</text>
+  <line x1="460" y1="136" x2="460" y2="160" stroke="#00e673" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="36" y="164" width="848" height="84" rx="8" fill="#0c131d" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="56" y="188" fill="#60a5fa" font-family="monospace" font-size="12" font-weight="bold">LAYER 2: MANDATORY READINESS CHECKS</text>
+  <rect x="56" y="200" width="808" height="36" rx="4" fill="#132033" stroke="#2a4a75"/>
+  <text x="460" y="222" fill="#ffffff" font-family="monospace" font-size="11.5" text-anchor="middle">Budget Caps | Private Networking | RBAC &amp; Vaults | GitOps &amp; Rollback Plan</text>
+  <line x1="460" y1="248" x2="460" y2="272" stroke="#00e673" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="36" y="276" width="848" height="84" rx="8" fill="#1a120a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="56" y="300" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">LAYER 3: PRODUCTION HANDOVER GATE</text>
+  <rect x="56" y="312" width="808" height="36" rx="4" fill="#2b1e10" stroke="#78521c"/>
+  <text x="460" y="334" fill="#ffffff" font-family="monospace" font-size="11.5" text-anchor="middle">Green Smoke Test | Clean-Room Immutable Backups | Day 2 Drill Scheduled</text>
+</svg>
+                </div>
+                <div class="p-4 rounded-xl bg-neutral-900/80 border border-neutral-800 my-4">
+                    <div class="font-mono text-xs uppercase text-[#00e673] font-bold mb-2">Diagram Color Legend</div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono text-neutral-200">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#00e673"></span><span>Application / User Access</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#3b82f6"></span><span>Middleware / Network &amp; Security</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f59e0b"></span><span>Platform / Data &amp; Recovery</span></div>
+<div class="flex items-center gap-2"><span class="inline-block w-5 h-0.5 relative" style="background:#00e673"><span style="position:absolute;right:-1px;top:-4px;color:#00e673;font-size:10px;line-height:1;">&#9654;</span></span><span>Control &amp; Data Flow</span></div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                    
+<h2 class="text-xl font-bold text-white border-l-4 border-[#00e673] pl-3 mt-8">1. Why Teams Need a Practical Day 0 to Day 1 Readiness Gate</h2>
+<p>In real enterprise IT projects, schedules get tight fast. Developers are eager to ship code, project managers want green status bars, and executives want to see return on their cloud investment. Without a clear <strong>Day 0 to Day 1 Decision Checklist</strong>, critical security, networking, and disaster recovery steps get quietly pushed to "after go-live"—where they often stay undone until the first major outage.</p>
+<p>A good checklist does not slow a team down. It actually speeds delivery up by removing guesswork. When everyone knows the exact questions that must be answered before moving from planning (Day 0) to building (Day 1) to running (Day 2), there are fewer surprises, fewer emergency rework sprints, and far fewer 2:00 AM incidents.</p>
+
+<h2 class="text-xl font-bold text-white border-l-4 border-[#00e673] pl-3 mt-8">2. The Side-by-Side Day 0 &amp; Day 1 Question Matrix</h2>
+<p>Use this plain-English checklist during your architecture reviews and go-live readiness meetings. Every item should have a clear <em>Yes</em>, a named owner, or a documented exception approved by leadership.</p>
+<div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+<table class="w-full text-left text-xs md:text-sm">
+  <thead class="bg-neutral-900 text-[#00e673] font-mono uppercase">
+    <tr><th class="p-3 border-b border-neutral-800">Category</th><th class="p-3 border-b border-neutral-800">Day 0 Question (Plan)</th><th class="p-3 border-b border-neutral-800">Day 1 Question (Build &amp; Prove)</th></tr>
+  </thead>
+  <tbody class="divide-y divide-neutral-800">
+    <tr><td class="p-3 font-semibold text-white">Business &amp; Budget</td><td class="p-3">What is the monthly budget cap and who owns the on-call pager?</td><td class="p-3">Are budget alerts and resource tags active on every namespace?</td></tr>
+    <tr><td class="p-3 font-semibold text-white">Networking</td><td class="p-3">Are CIDR ranges conflict-free across on-prem and cloud?</td><td class="p-3">Are private endpoints, WAF rules, and DNS failover tested live?</td></tr>
+    <tr><td class="p-3 font-semibold text-white">Security &amp; Identity</td><td class="p-3">What compliance rules apply (SOC 2, HIPAA, PCI, ISO)?</td><td class="p-3">Is SSO/RBAC active with zero plain-text secrets in YAML files?</td></tr>
+    <tr><td class="p-3 font-semibold text-white">Automation</td><td class="p-3">Will we use Terraform/Bicep and GitOps (Argo CD / Flux)?</td><td class="p-3">Was the dev cluster deleted and rebuilt cleanly from Git?</td></tr>
+    <tr><td class="p-3 font-semibold text-white">Disaster Recovery</td><td class="p-3">What are our signed-off RTO and RPO targets per app tier?</td><td class="p-3">Did we run a real backup-and-restore test from immutable storage?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="text-xl font-bold text-white border-l-4 border-[#00e673] pl-3 mt-8">3. Running a Clean Go / No-Go Review Before Production</h2>
+<p>Before you move any real customer workload onto the cluster, gather the App Owner, Security Lead, Network Lead, and Incident Commander for a fast 20-minute Go / No-Go check. Focus on the three failure points that cause the biggest real-world outages:</p>
+<ul class="list-disc pl-6 space-y-2">
+  <li><strong>External Dependencies:</strong> List every outside service your cluster needs to boot cleanly—DNS, Active Directory or Entra ID, private container registry, and secrets vault. If any one of those goes down, does your team know what breaks first?</li>
+  <li><strong>Ransomware Clean-Room Readiness:</strong> Verify that if an attacker locks or deletes your primary cluster and local snapshots, you have an immutable, air-gapped or vault-locked copy in a separate account ready for clean-room recovery.</li>
+  <li><strong>Rollback &amp; Escalation Clarity:</strong> Make sure every engineer knows how to roll back a bad deployment in under five minutes and who has the authority to declare a major incident if a launch goes sideways.</li>
+</ul>
+<p>If any mandatory gate shows a red gap—such as missing immutable backups or untested rollback steps—pause go-live long enough to close it. Once every box is green, schedule your first Day 2 maintenance and upgrade drill 30 days out so the team keeps its muscle memory sharp.</p>
+
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="border-t border-neutral-900 py-8 text-center text-xs font-mono text-neutral-500">
+        &copy; 2026 Raymond E. Riley &mdash; IT / Cyber-Recovery / Disaster Recovery Leader
+    </footer>
+</body>
+</html>

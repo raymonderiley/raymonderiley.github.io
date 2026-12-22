@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Test Plans: Finding Problems Before Your Customers Do | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>July 25, 2022</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Azure Test Plans: Finding Problems Before Your Customers Do</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Why People Still Need to Test</h2>
+In the <a href="azure-devops-pipelines.html" class="text-[#00e673] hover:underline">last post</a>, our pipeline ran automatic tests on a school lunch app. Those tests are fast and never get tired, but they only check what someone told them to check.
+
+An automatic test can confirm that the "Pay" button works. However, it may not notice that the button is hidden behind a picture on a small phone. It also will not tell you that the page is confusing, or that a worried parent might tap "Pay" twice. People notice those things.
+
+Azure Test Plans is the part of Azure DevOps that helps people test in an organized way. It keeps track of what to test, who tested it, and what they found.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Getting Organized: Plans, Suites, and Cases</h2>
+Test Plans organizes the work into three levels, much like a binder with sections and pages:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Test plan:</strong> The binder itself, which holds all of the testing for one release or sprint, such as "Lunch App Release 1."</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Test suite:</strong> A section in the binder that groups related tests, such as "Online Payments." You can build a suite by hand, tie it to a user story, or fill it with a search.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Test case:</strong> A single page that lists the steps to follow and what should happen after each one.</p></div>
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Test plan to suite to case to run, then pass or fail with a retest loop"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker></defs><text x="500" y="22" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">Design 1 — How a Test Moves Through Azure Test Plans</text><rect x="10" y="50" width="180" height="150" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/><text x="100.0" y="74" text-anchor="middle" font-size="14" fill="#60a5fa" font-weight="700">Test plan</text><text x="100.0" y="96" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Lunch App</text><text x="100.0" y="114" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Release 1</text><text x="100.0" y="132" text-anchor="middle" font-size="12.5" fill="#d4d4d4">The big folder</text><rect x="215" y="50" width="180" height="150" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/><text x="305.0" y="74" text-anchor="middle" font-size="14" fill="#60a5fa" font-weight="700">Test suite</text><text x="305.0" y="96" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Online Payments</text><text x="305.0" y="114" text-anchor="middle" font-size="12.5" fill="#d4d4d4">A group of</text><text x="305.0" y="132" text-anchor="middle" font-size="12.5" fill="#d4d4d4">related tests</text><rect x="420" y="50" width="180" height="150" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/><text x="510.0" y="74" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Test case</text><text x="510.0" y="96" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Pay by card</text><text x="510.0" y="114" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Steps to follow</text><text x="510.0" y="132" text-anchor="middle" font-size="12.5" fill="#d4d4d4">What should happen</text><rect x="625" y="50" width="165" height="150" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/><text x="707.5" y="74" text-anchor="middle" font-size="14" fill="#fbbf24" font-weight="700">Run the test</text><text x="707.5" y="96" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Follow the steps</text><text x="707.5" y="114" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Mark each one</text><text x="707.5" y="132" text-anchor="middle" font-size="12.5" fill="#d4d4d4">pass or fail</text><rect x="825" y="50" width="165" height="64" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.5"/><text x="907" y="74" text-anchor="middle" font-size="14" fill="#00e673" font-weight="700">Pass</text><text x="907" y="96" text-anchor="middle" font-size="12.5" fill="#d4d4d4">Result is saved</text><rect x="825" y="136" width="165" height="64" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.5"/><text x="907" y="160" text-anchor="middle" font-size="14" fill="#f87171" font-weight="700">Fail</text><text x="907" y="182" text-anchor="middle" font-size="12.5" fill="#d4d4d4">File a bug</text><path d="M190,125 L213,125" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M395,125 L418,125" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M600,125 L623,125" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M790,105 L823,84" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M790,145 L823,166" stroke="#d4d4d4" stroke-width="2.2" fill="none" marker-end="url(#wa)"/><path d="M907,200 L907,262 L707,262 L707,202" stroke="#ef4444" stroke-width="2.2" fill="none" stroke-dasharray="6 4" marker-end="url(#ra)"/><text x="807" y="281" text-anchor="middle" font-size="12.5" fill="#f87171" font-weight="700">Fix the bug, then test again</text><rect x="10" y="225" width="590" height="55" rx="8" fill="#111111" stroke="#404040" stroke-width="1.5"/><text x="305" y="248" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700">Exploratory testing</text><text x="305" y="268" text-anchor="middle" font-size="12.5" fill="#d4d4d4">No script: look around, take notes and screenshots, and file bugs as you go</text></svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Ways to group tests</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>The test itself</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>A person runs the test</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Passed</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Failed</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Next step</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px dashed #ef4444;vertical-align:middle;margin-right:6px;"></span><span>Fix and retest</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Planned tests follow the path across the top. Exploratory testing sits beside it and finds the problems no one thought to write a test for.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Manual Testing: Follow the Steps</h2>
+In manual testing, a person follows a written script. Here is what a test case for "Pay by card" might look like:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="text-[#00e673]">Step 1:</strong> Sign in as a parent. You should see your child's name.</p><p style="margin: 0 0 6px 0;"><strong class="text-[#00e673]">Step 2:</strong> Add two lunches to the cart. The total should be the price of two lunches.</p><p style="margin: 0 0 6px 0;"><strong class="text-[#00e673]">Step 3:</strong> Pay with the test card. You should see a "Thank you" page.</p><p style="margin: 0;"><strong class="text-[#00e673]">Step 4:</strong> Check your email. You should have one receipt, not two.</p></div>
+The tester opens a tool called the Test Runner beside the app and marks each step pass or fail along the way. If step 2 fails, they can file a bug on the spot. The bug includes the steps they took, so the developer does not have to guess what happened.
+
+Two features save a lot of typing. <strong>Shared steps</strong> let you write common steps, such as signing in, once and use them in many tests. <strong>Parameters</strong> let you run the same test with different data, such as one lunch, two lunches, and ten lunches.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Exploratory Testing: Go Look Around</h2>
+Exploratory testing has no script. Instead, the tester uses the app like a curious customer and tries unusual things. What if I hit the back button while paying? What if I order zero lunches? What if I lose my signal?
+
+Microsoft offers a free browser add-on for this called Test &amp; Feedback, which works in Chrome and Edge. As you explore, you can take screenshots, write notes, record your screen, and file bugs. You can also invite other people, such as a school office manager, to try the app and send their feedback.
+
+Exploring still needs a goal and a time limit. "Spend 45 minutes trying to break the payment page" works far better than "click around for a while."
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Tracking the Results</h2>
+Testing is only useful if it can tell you whether the app is ready to release. Test Plans saves each result, so you do not have to dig through old email to find the answer:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Progress:</strong> See how many tests have been run, how many passed, and how many are left.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Blocked tests:</strong> Some tests cannot be run yet because something else is broken. Track them separately, because "not tested" is not the same as "passed."</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Links to the work:</strong> Tie tests to user stories, and you can spot a story that no one has tested.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Automatic results too:</strong> Results from your pipelines can be tracked in Azure DevOps as well, so both kinds of testing live in one place.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Which Tests Should Be Automatic?</h2>
+Use both kinds. If a test is run often and rarely changes, let the pipeline do it. If it needs human judgment, or the screen is brand new, give it to a person. When a tester runs the same script for the tenth time, that is a good sign it should be automated.
+
+One note on cost: creating test plans and suites takes a higher access level than the basic one, and most people do not need it. Check who will write the tests and who will only run them before you buy.
+
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Link test cases to user stories, reuse shared steps and parameters, and send pipeline results to the same project. Then you can trace a requirement to its test, its result, and any bugs it raised.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">You get proof instead of a gut feeling. Before a release, you can see what was tested, what failed, and how much risk is left. If an auditor asks how you know it works, you have an answer.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Which user stories in our next release have no tests?</p><p style="margin: 0 0 6px 0;">Who decides that we are ready to release, and what do they look at?</p><p style="margin: 0 0 6px 0;">Which tests do we run by hand every time that a pipeline could run for us?</p><p style="margin: 0 0 6px 0;">When did someone last explore our app without a script?</p><p style="margin: 0;">When a customer finds a bug, do we add a test so it does not come back?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Bugs will always exist, so the goal is to find them before your customers do. That wraps up this series: we planned the work, stored the code, shipped the app, and tested it. Each tool is useful alone, but the real value comes when they are linked. To start from the beginning, see <a href="azure-devops-boards.html" class="text-[#00e673] hover:underline">From TFS to Azure DevOps: Planning Work With Azure Boards</a>.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

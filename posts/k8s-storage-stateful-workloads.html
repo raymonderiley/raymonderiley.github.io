@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Storage & Stateful Workloads: PV, PVC, CSI & Databases in-Cluster | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="hover:text-white">Home</a>
+                <a href="../about.html" class="hover:text-white">About</a>
+                <a href="../experience.html" class="hover:text-white">Experience</a>
+                <a href="../certificates.html" class="hover:text-white">Certification/Training</a>
+                <a href="../skills.html" class="hover:text-white">Skills</a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs rounded-lg bg-[#00e673] text-black font-semibold">Exercise Simulations</a>
+            </nav>
+        </div>
+    </header>
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8 flex items-center justify-between gap-4">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+                <span class="text-xs font-mono text-neutral-500">Reference #K8S-07</span>
+            </div>
+            <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/85 border border-neutral-800 space-y-6">
+                <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                    <span>October 21, 2023</span>
+                    <span></span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-[#00e673] text-center leading-tight">Kubernetes Storage & Stateful Workloads: PV, PVC, CSI & Databases in-Cluster</h1>
+                <p class="text-neutral-200 leading-relaxed max-w-4xl mx-auto text-base my-4">Running stateless web servers in Kubernetes is easy: kill a pod, spawn a clone. Running stateful databases, message brokers, and persistent queues demands careful storage engineering. In this guide, we demystify <strong>PersistentVolumes (PV)</strong>, <strong>PersistentVolumeClaims (PVC)</strong>, <strong>StorageClasses</strong>, and <strong>CSI drivers</strong>—plus an honest framework for when <em>not</em> to run databases in-cluster.</p>
+                <p class="text-neutral-400 text-center max-w-3xl mx-auto text-sm md:text-base">Architecting StatefulSets, dynamic StorageClasses, CSI snapshots, and deciding when to use managed cloud databases instead.</p>
+                <div class="p-4 rounded-xl bg-neutral-900/70 border border-neutral-800 border-l-4 border-l-[#00e673] text-sm text-neutral-200 leading-relaxed">
+                    <span class="block font-mono text-xs font-bold text-[#00e673] uppercase tracking-wider mb-1">// What You Are Looking At in This Diagram</span>
+                    This diagram maps Kubernetes persistent storage binding. Green blocks represent a StatefulSet with deterministic pod identities bound to dynamically provisioned PVCs. Amber blocks enforce encryption, volume expansion, and reclaim policies inside the StorageClass. Purple blocks show the CSI driver communicating with underlying cloud block storage and snapshot engines.
+                </div>
+                <div class="my-4"><svg viewBox="0 0 980 540" class="w-full h-auto rounded-xl border border-neutral-800 bg-black" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KUBERNETES STORAGE: STATEFULSETS, PVC & CSI DRIVERS">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#00e673" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="980" height="540" fill="#000000"/>
+  <rect width="980" height="540" fill="url(#grid)"/>
+  <text x="490" y="30" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">KUBERNETES STORAGE: STATEFULSETS, PVC & CSI DRIVERS</text>
+  <rect x="25" y="60" width="210" height="90" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">StatefulSet Controller</text>
+  <text x="130" y="108" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">Ordered Pod Startup</text>
+  <text x="130" y="126" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Stable DNS: db-0, db-1</text>
+  <rect x="25" y="175" width="210" height="95" rx="8" fill="#091521" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="130" y="203" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">volumeClaimTemplates</text>
+  <text x="130" y="223" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">Auto-Creates 1 PVC/Pod</text>
+  <text x="130" y="241" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Retains Data on Restart</text>
+  <rect x="25" y="295" width="210" height="190" rx="8" fill="#1c1406" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="130" y="322" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">StorageClass Policies</text>
+  <text x="130" y="346" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9.5">reclaimPolicy: Retain</text>
+  <text x="130" y="368" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">allowVolumeExpansion</text>
+  <text x="130" y="390" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">WaitForFirstConsumer</text>
+  <text x="130" y="412" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">KMS Disk Encryption</text>
+  <text x="130" y="434" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9">IOPS / Throughput Tier</text>
+  <text x="130" y="458" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">ReadWriteOnce (RWO)</text>
+  <rect x="265" y="55" width="335" height="430" rx="10" fill="#07130d" stroke="#00e673" stroke-width="2"/>
+  <text x="432" y="80" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">IN-CLUSTER STORAGE ABSTRACTION</text>
+  <rect x="285" y="98" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 1: Application Pod</text>
+  <text x="432" y="142" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Mounts /var/lib/data</text>
+  <text x="432" y="160" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Direct I/O Tuning</text>
+  <rect x="285" y="205" width="295" height="82" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.5"/>
+  <text x="432" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 2: PersistentVolumeClaim</text>
+  <text x="432" y="249" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Requests Size & AccessMode</text>
+  <text x="432" y="267" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Decoupled from Cloud API</text>
+  <rect x="285" y="312" width="295" height="150" rx="7" fill="#0c1c14" stroke="#00e673" stroke-width="1.8"/>
+  <text x="432" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Layer 3: PersistentVolume (PV)</text>
+  <text x="432" y="362" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="9.5">Bound 1:1 to PVC</text>
+  <text x="432" y="384" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">AZ-Pinned Topology</text>
+  <text x="432" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Local NVMe vs. Network</text>
+  <text x="432" y="432" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Survives Pod Reschedule</text>
+  <rect x="630" y="55" width="325" height="430" rx="10" fill="#130b1f" stroke="#a855f7" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="792" y="80" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CLOUD CSI DRIVER & BACKING STORE</text>
+  <rect x="650" y="98" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="122" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CSI Controller Plugin</text>
+  <text x="792" y="142" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Provisions & Snapshots</text>
+  <rect x="650" y="205" width="285" height="82" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="792" y="229" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">CSI Node Plugin</text>
+  <text x="792" y="249" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">Formats & Mounts ext4/xfs</text>
+  <rect x="650" y="312" width="285" height="150" rx="7" fill="#1c112e" stroke="#a855f7" stroke-width="1.8"/>
+  <text x="792" y="338" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">Backing Block Storage</text>
+  <text x="792" y="362" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="9.5">AWS EBS gp3 / Azure Disk</text>
+  <text x="792" y="384" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Cross-AZ Replication via App</text>
+  <text x="792" y="406" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9">Automated CSI Snapshots</text>
+  <line x1="235" y1="105" x2="285" y2="135" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="235" y1="222" x2="285" y2="245" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="432" y1="180" x2="432" y2="205" stroke="#00e673" stroke-width="2"/>
+  <line x1="432" y1="287" x2="432" y2="312" stroke="#00e673" stroke-width="2"/>
+  <line x1="580" y1="385" x2="650" y2="385" stroke="#a855f7" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="615" y="374" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="8.5">CSI Mount</text>
+  <rect x="25" y="502" width="930" height="26" rx="5" fill="#0b0f0c" stroke="#262626"/>
+</svg></div>
+                <div class="p-4 rounded-xl bg-neutral-900/80 border border-neutral-800 my-4">
+                    <div class="font-mono text-xs uppercase text-[#00e673] font-bold mb-2">// Diagram Color Legend </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono text-neutral-200">
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#38bdf8] inline-block"></span> Ingress / Edge / IAM</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#00e673] inline-block"></span> Control Plane / Flow</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#f59e0b] inline-block"></span> Security / Policy / Storage</div>
+                        <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-sm bg-[#a855f7] inline-block"></span> DR / Failover / Multi-Cluster</div>
+                    </div>
+                </div>
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-sans">
+                    
+    
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">01 // PV, PVC & Dynamic StorageClasses</h2>
+        <p>Hard-coding static storage disks does not scale. Instead, cluster admins define a <strong>StorageClass</strong> specifying the CSI driver (e.g., AWS EBS <code>gp3</code>, Azure Managed Disk), encryption key, and IOPS tier. Always set <code>volumeBindingMode: WaitForFirstConsumer</code> so Kubernetes waits to create the disk until it knows which Availability Zone the pod is scheduled in—preventing AZ-mismatch mount errors.</p>
+        <p>In production, set <code>reclaimPolicy: Retain</code> so deleting a PVC accidentally does not permanently wipe the underlying cloud disk.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#38bdf8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">DYNAMIC STORAGE BINDING</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">1. Pod + PVC Created</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">WaitForFirstConsumer</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">2. Scheduler Picks AZ</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">e.g., us-east-1a</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">3. CSI Creates Disk</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Mounted in Same AZ</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#00e673" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#38bdf8" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">02 // Why StatefulSets Matter</h2>
+        <p>A standard Deployment assigns random pod names and shares a single volume template. A <strong>StatefulSet</strong> provides sticky identities (<code>postgres-0</code>, <code>postgres-1</code>, <code>postgres-2</code>), predictable DNS names, ordered startup/shutdown, and a dedicated PVC per replica via <code>volumeClaimTemplates</code>.</p>
+        <p>Use Kubernetes <strong>Operators</strong> (like CloudNativePG or Strimzi for Kafka) to automate backups, primary failover, and rolling upgrades inside the cluster.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#a855f7" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">STATEFULSET IDENTITY</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">postgres-0 (Primary)</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Bound to pvc-data-0</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">postgres-1 (Replica)</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Bound to pvc-data-1</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">postgres-2 (Replica)</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Bound to pvc-data-2</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#00e673" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#a855f7" stroke-width="2"/>
+</svg></div>
+        
+        <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">03 // In-Cluster Databases vs. Managed Cloud DBs</h2>
+        <p>Running PostgreSQL in Kubernetes avoids cloud markup and keeps workloads portable across clouds or on-prem. However, your team now owns storage corruption recovery, major version upgrades, replication tuning, and 24/7 paging. For most enterprises, <strong>managed databases</strong> (RDS, Aurora, Azure SQL) win on total cost of ownership—unless you require strict multi-cloud portability or extreme cost consolidation.</p>
+        <p>Best hybrid pattern: run stateless APIs and workers in Kubernetes, and offload mission-critical relational data to managed Multi-AZ databases.</p>
+        <div class="my-4"><svg viewBox="0 0 760 150" class="w-full h-auto rounded border border-neutral-800 bg-[#090d13]" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="728" height="122" rx="8" fill="none" stroke="#fbbf24" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">BUILD VS. BUY DECISION</text>
+  <rect x="44" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#00e673" stroke-width="1.5"/>
+  <text x="139" y="74" text-anchor="middle" fill="#00e673" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Managed DB (RDS/SQL)</text>
+  <text x="139" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Lowest Ops Overhead</text>
+  <rect x="285" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">K8s Operator DB</text>
+  <text x="380" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Portable / Cost Control</text>
+  <rect x="526" y="48" width="190" height="72" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="621" y="74" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="bold">Stateless Cache</text>
+  <text x="621" y="96" text-anchor="middle" fill="#e5e7eb" font-family="ui-sans-serif, sans-serif" font-size="10.5">Easy In-Cluster Redis</text>
+  <line x1="234" y1="84" x2="285" y2="84" stroke="#00e673" stroke-width="2"/>
+  <line x1="475" y1="84" x2="526" y2="84" stroke="#fbbf24" stroke-width="2"/>
+</svg></div>
+        
+    <h2 class="text-xl font-bold font-mono text-[#00e673] pt-4">04 // Tabletop Exercise &amp; Operational Checklist</h2>
+    <p>Tabletop Exercise: A pod fails to start with <code>Multi-Attach error for volume pvc-8f2a</code> after a sudden node crash. Walk through verifying force-detach safety on ReadWriteOnce block storage to prevent split-brain filesystem corruption.</p>
+    <div class="overflow-x-auto rounded-lg border border-neutral-800 my-4">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-neutral-900 font-mono text-xs uppercase text-[#00e673] border-b border-neutral-800">
+                <tr>
+                    <th class="px-4 py-3">Domain</th>
+                    <th class="px-4 py-3">Architecture Control</th>
+                    <th class="px-4 py-3">Verification / Day-2 Check</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800 bg-black/50">
+                
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">StorageClass</td>
+            <td class="px-4 py-3">WaitForFirstConsumer + Retain</td>
+            <td class="px-4 py-3">Prevent AZ mismatch & accidental disk wipe</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Workloads</td>
+            <td class="px-4 py-3">StatefulSet + Operator</td>
+            <td class="px-4 py-3">Automate primary promotion & backups</td>
+        </tr>
+        <tr>
+            <td class="px-4 py-3 font-semibold text-white">Strategy</td>
+            <td class="px-4 py-3">Managed DB for Tier-0 data</td>
+            <td class="px-4 py-3">Use in-cluster DBs only with mature SRE team</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+    
+                </div>
+            </article>
+        </div>
+    </main>
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+    </footer>
+</body>
+</html>
