@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Call Is Coming From Inside: When Trusted Access Becomes the Threat | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>November 19, 2025</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The Call Is Coming From Inside: When Trusted Access Becomes the Threat</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Person With the Keys</h2>
+A senior administrator resigns on bad terms on a Friday afternoon. On Saturday, backup jobs start failing. On Sunday, someone notices that a storage volume was deleted at 11:40 p.m. by an account that belongs to the backup service. Only four people ever knew that password.
+
+It may be sabotage. It may also be a badly timed cleanup script. In this crisis you have to act as though the first could be true while treating a person as though the second could be. Getting that balance wrong in either direction causes real damage.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">What Makes an Insider Crisis Different</h2>
+Attackers from outside have to find their way around. An insider already knows where the backups are, which alerts nobody reads, and what would hurt the most. Your recovery plan may have been written by the very person you are worried about.
+
+It is also a crisis about people, and that brings obligations a normal outage does not: employment law, privacy, fairness, and sometimes safety. A rushed accusation can ruin someone's reputation, hurt your legal position, and shake the trust of everyone who is left. The word "insider" also covers more than malice. A careless mistake, and a stolen account that only looks like an employee, are both part of the picture.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Move Quietly, Then Move All at Once</h2>
+The most common mistake is removing access in pieces. HR closes the badge, someone disables the email account an hour later, and the remote access token still works on Monday. If the person does mean harm, you have just told them to hurry.
+
+Build the full access list first: directory account, cloud consoles, remote access, service account passwords, API keys, code repositories, vendor portals, shared mailboxes, personal devices, and building entry. Then remove all of it in one coordinated window, with two people carrying it out and a third keeping the record.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel people and technical lanes in an insider crisis">
+<defs><marker id="c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Two Lanes That Have to Move Together</text>
+<text x="12" y="54" font-size="14" font-weight="700" fill="#60a5fa">A. People and legal lane</text>
+<rect x="10" y="66" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="125" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Concern raised</text><text x="22" y="112" font-size="12" fill="#d4d4d4">HR, legal, security, IT, leader meet</text><text x="22" y="131" font-size="12" fill="#d4d4d4">Facts only, no speculation</text><text x="22" y="150" font-size="12" fill="#d4d4d4">Safety considered first</text>
+<line x1="241" y1="124" x2="258" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="260" y="66" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="375" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Set the limits</text><text x="272" y="112" font-size="12" fill="#d4d4d4">What may be reviewed</text><text x="272" y="131" font-size="12" fill="#d4d4d4">Who may know</text><text x="272" y="150" font-size="12" fill="#d4d4d4">Fair process agreed</text>
+<line x1="491" y1="124" x2="508" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="510" y="66" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="625" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">The conversation</text><text x="522" y="112" font-size="12" fill="#d4d4d4">Led by HR</text><text x="522" y="131" font-size="12" fill="#d4d4d4">Timed with the access window</text><text x="522" y="150" font-size="12" fill="#d4d4d4">Respectful and brief</text>
+<line x1="741" y1="124" x2="758" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="760" y="66" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="875" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">The team that stays</text><text x="772" y="112" font-size="12" fill="#d4d4d4">Work is covered</text><text x="772" y="131" font-size="12" fill="#d4d4d4">Plain message, no rumor</text><text x="772" y="150" font-size="12" fill="#d4d4d4">Support offered</text>
+<text x="12" y="226" font-size="14" font-weight="700" fill="#60a5fa">B. Technical lane</text>
+<rect x="10" y="238" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="125" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Protect recovery</text><text x="22" y="284" font-size="12" fill="#d4d4d4">Backup beyond their reach</text><text x="22" y="303" font-size="12" fill="#d4d4d4">Retention locked</text><text x="22" y="322" font-size="12" fill="#d4d4d4">Logs preserved</text>
+<line x1="241" y1="296" x2="258" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="260" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="375" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Map all access</text><text x="272" y="284" font-size="12" fill="#d4d4d4">Named, shared, service accounts</text><text x="272" y="303" font-size="12" fill="#d4d4d4">Cloud, code, vendor portals</text><text x="272" y="322" font-size="12" fill="#d4d4d4">Building and devices</text>
+<line x1="491" y1="296" x2="508" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="510" y="238" width="230" height="116" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="625" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">One window</text><text x="522" y="284" font-size="12" fill="#d4d4d4">All access removed together</text><text x="522" y="303" font-size="12" fill="#d4d4d4">Two people act, one records</text><text x="522" y="322" font-size="12" fill="#d4d4d4">Shared secrets changed</text>
+<line x1="741" y1="296" x2="758" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c4)"/>
+<rect x="760" y="238" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="875" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Hunt and verify</text><text x="772" y="284" font-size="12" fill="#d4d4d4">New accounts and jobs</text><text x="772" y="303" font-size="12" fill="#d4d4d4">Compare with older settings</text><text x="772" y="322" font-size="12" fill="#d4d4d4">Recovery test passes</text>
+<rect x="10" y="372" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="391" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs across both lanes: need-to-know only</text><text x="500" y="408" text-anchor="middle" font-size="12" fill="#d4d4d4">every action logged with a time and an approver · the outcome is not assumed</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. The third step in each lane happens at the same time. If the conversation and the access removal drift apart, the gap between them is the risk.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Protect the Recovery Path First</h2>
+Before you investigate anything, make sure you can still recover. Someone with administrator rights can do the most harm by destroying backups, and that is also the hardest harm to undo. Confirm that at least one copy sits outside that person's reach, under a separate login, and cannot be shortened or deleted by one administrator acting alone.
+
+Then look for what may have been left behind: new accounts, scheduled jobs, altered scripts, forwarding rules, and changes to retention settings. Compare today's configuration with a copy from before the concern began.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+Security cannot run this alone, and neither can HR. What you need is a small standing group whose members trust each other before there is a name on the table. Federal guidance on insider risk makes the <a href="https://www.cisa.gov/assessing-insider-threats" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">same recommendation</a>: a team drawn from several disciplines. You can start with five roles:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">HR:</strong> Owns the conversation with the employee and the timing. Also knows when a departure is coming, which is the most useful early signal you have.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Legal:</strong> Sets the limits on monitoring, evidence handling, and what may be said to whom.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Security:</strong> Collects and protects evidence, and stays neutral about what it means.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">IT operations:</strong> Keeps the access list current and removes access in one window.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">The business leader:</strong> Covers the work and speaks to the remaining team.</p></div>
+Agree on three things and leave the rest flexible. First, what triggers a call between these five. Second, that information stays inside the group. Third, that every departure of someone with privileged access follows the same steps, friendly or not. That last one matters most. When the process is routine, nobody is singled out, and nobody has to make a judgment about a colleague's character.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Convene the small group: HR, legal, security, IT operations, business leader</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Confirm that a clean backup exists beyond that person's reach</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Preserve logs and copies before changing anything</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Build the complete access list, including shared and service accounts</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Assess any safety concern first, and involve the right professionals if there is one</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Remove all access in one coordinated window</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Change shared passwords, service account secrets, and API keys</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Hunt for new accounts, scheduled jobs, and changed scripts</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Tell the remaining team what they need to know, without speculation</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Record every action, the time, and who approved it</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Require two people to delete backups or shorten retention</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Remove knowledge that lives in only one head</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Run the same exit steps for every privileged departure</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Review who holds standing administrator rights every quarter</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">The key controls are separation of duties on backups, vaulted service credentials that can be changed quickly, and logs stored where administrators cannot edit them. If one person can delete both production and the backup, that is the first gap to close.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">This is about designing access so that no single person, on their worst day, can take the company down. Good controls protect our people too, because they keep honest employees from ever being the only suspect.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Is there anyone here who could delete production and every backup alone?</p><p style="margin: 0 0 6px 0;">How long does it take us to remove all of a senior administrator's access, including service accounts?</p><p style="margin: 0 0 6px 0;">Who tells IT that a privileged person is leaving, and when?</p><p style="margin: 0 0 6px 0;">Where do our logs live, and could the person being investigated change them?</p><p style="margin: 0;">Which system depends on one person's knowledge?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Trust your people, and design systems that do not depend on that trust being perfect. A routine that treats every privileged exit the same way is fairer to employees and safer for the business.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

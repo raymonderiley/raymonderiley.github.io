@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Did This to Ourselves: When a Routine Update Takes Everything Down | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>July 22, 2025</span>
+                        <span>6 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">We Did This to Ourselves: When a Routine Update Takes Everything Down</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">A Crisis With No Villain</h2>
+Picture a normal Thursday night. A change goes out on schedule, the ticket is approved, and the person who pushed it goes to bed. By 5:00 a.m. laptops are stuck restarting, the service desk phone queue is full, and the first store, clinic, or plant to open cannot log in. Nobody broke in. No storm hit. An ordinary update did it.
+
+This is not a rare edge case. In July 2024 a single faulty security update crashed millions of machines around the world, and a <a href="https://gao.gov/products/gao-24-107733" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">federal review</a> called it potentially one of the largest IT outages in history. The fix itself was small. Getting that fix onto machines that would no longer start was the hard part, and that is what turned a bad change into a crisis.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Why This One Is Harder Than It Looks</h2>
+Most recovery plans assume the damage came from outside. When it comes from your own change process, three things shift:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">It is everywhere at once:</strong> A failed server is one problem. A bad update pushed to every device is thousands of small problems in thousands of places, many of them needing a pair of hands.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Your tools may be in the blast radius:</strong> The remote support tool, the software deployment tool, and the admin laptops may all have taken the same update.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Failover may not help:</strong> If the recovery site received the same update, you will fail over to the same broken state. Replication and automation are very good at copying mistakes.</p></div>
+There is also a human side. Someone's name is on that change. If the first hour turns into a hunt for who did it, people stop volunteering information just when you need it most. Say early and out loud that the review comes later and the recovery comes first.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Decision That Matters Most: Stop, Then Choose</h2>
+The instinct is to start fixing. The better first move is to stop the spread, because every minute the rollout keeps running adds devices to the pile. Freeze every deployment pipeline, not only the one you suspect. Then choose a path: roll back, fix forward, or rebuild. Rolling back is usually fastest when devices still start. Fixing forward works when the vendor or your own team has a tested correction. Rebuilding is the slow answer, saved for machines that cannot be reached any other way.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps from detecting a faulty update to restoring business priorities">
+<defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — From Bad Update to Business Restored</text>
+<rect x="10" y="46" width="180" height="130" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">1. Symptoms</text><text x="22" y="92" font-size="12" fill="#d4d4d4">Devices failing in waves</text><text x="22" y="111" font-size="12" fill="#d4d4d4">Help desk queue spikes</text><text x="22" y="130" font-size="12" fill="#d4d4d4">Remote tools may be down</text><text x="22" y="149" font-size="12" fill="#d4d4d4">Attack or change?</text>
+<line x1="191" y1="111" x2="208" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c1)"/>
+<rect x="210" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="300" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">2. Stop</text><text x="222" y="92" font-size="12" fill="#d4d4d4">Freeze all deployments</text><text x="222" y="111" font-size="12" fill="#d4d4d4">Hold auto-updates</text><text x="222" y="130" font-size="12" fill="#d4d4d4">Protect the recovery site</text><text x="222" y="149" font-size="12" fill="#d4d4d4">One incident lead</text>
+<line x1="391" y1="111" x2="408" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c1)"/>
+<rect x="410" y="46" width="180" height="130" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="500" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Choose a path</text><text x="422" y="92" font-size="12" fill="#d4d4d4">Roll back</text><text x="422" y="111" font-size="12" fill="#d4d4d4">Fix forward</text><text x="422" y="130" font-size="12" fill="#d4d4d4">Rebuild</text><text x="422" y="149" font-size="12" fill="#d4d4d4">Record the reason</text>
+<line x1="591" y1="111" x2="608" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c1)"/>
+<rect x="610" y="46" width="180" height="130" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">4. Prove it small</text><text x="622" y="92" font-size="12" fill="#d4d4d4">Pilot group first</text><text x="622" y="111" font-size="12" fill="#d4d4d4">Check key access</text><text x="622" y="130" font-size="12" fill="#d4d4d4">Watch for side effects</text><text x="622" y="149" font-size="12" fill="#d4d4d4">Then widen by ring</text>
+<line x1="791" y1="111" x2="808" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c1)"/>
+<rect x="810" y="46" width="180" height="130" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="900" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. Restore work</text><text x="822" y="92" font-size="12" fill="#d4d4d4">Business priority order</text><text x="822" y="111" font-size="12" fill="#d4d4d4">Hands on site</text><text x="822" y="130" font-size="12" fill="#d4d4d4">Shifts and handoffs</text><text x="822" y="149" font-size="12" fill="#d4d4d4">Close and review</text>
+<rect x="10" y="196" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="224" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs the whole time: one known-issue statement for staff · status on a fixed schedule · no blame until the review</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Stopping the spread comes before fixing anything. The recovery order comes from the business, not from the order of the calls.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Restore Work, Not Devices</h2>
+You will not fix ten thousand devices in the order they call in. Fix them in the order the business needs them. A payroll workstation on payday, a nurse's station, a warehouse scanner on the outbound dock, and a cash register at opening time all beat a conference room PC. That order should come from the business, and it is much easier to agree on in a calm week.
+
+Plan for the physical side as well. If the fix needs someone standing at the machine, how many people can do that, in which buildings, and do they have the encryption recovery keys? In a mass recovery, the key lookup is often the slowest step, and those keys may be stored in a system that is also down.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+You do not need a hundred-page change crisis plan. You need a few agreements that hold under pressure, and enough slack for each team to do its part in its own way. Start with a 60-minute conversation that includes the people who push changes, the people who answer the phones, and the people who feel the outage:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Change and platform teams:</strong> Agree on who can hit stop on all deployments without asking permission, and how that is done at 2:00 a.m.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Service desk and field support:</strong> Agree on what they need from everyone else in the first 30 minutes. It is usually one known-issue statement and one place to send people.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Business operations:</strong> Rank the ten kinds of workstations or devices that have to come back first, by location and by time of day.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Security:</strong> Agree on when a protective tool can be paused or removed to get the business moving, who approves it, and how the risk is covered while it is off.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Vendor management:</strong> Know how to reach a real person at each critical software supplier after hours.</p></div>
+Write the answers on two pages, try them in one short exercise, and correct what did not work. That is the framework. It can grow later.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Freeze all deployments and automatic updates, everywhere</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Confirm it is a change and not an attack; keep security in the room until that is certain</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Check whether the recovery site and backups took the same change</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Name one incident lead and one person who only handles updates to the business</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Tell staff what to do with affected devices, including "do not keep restarting it" if that applies</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Choose rollback, fix forward, or rebuild, and write down why</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Prove the fix on a small group before sending it wide</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Recover in business priority order, not call order</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Open a second route to the encryption recovery keys</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Set shifts; a hands-on recovery can run for days</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Release in rings: a few devices, then a department, then everyone</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep the recovery site at least one ring behind production</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Store recovery keys and admin tools somewhere the same update cannot reach</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Practice the "stop all changes" step at least twice a year</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Staged rollout, health checks that halt a release on their own, and a recovery environment that lags production are the controls that matter. A bad change that reaches 2 percent of the fleet is a ticket. The same change at 100 percent is a crisis.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">We cannot promise that every update will be perfect. We can decide how many people a bad one is allowed to hurt before it stops.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Who can stop every deployment right now, and could they do it from a phone?</p><p style="margin: 0 0 6px 0;">If our last update was bad, would our recovery site have it too?</p><p style="margin: 0 0 6px 0;">How would we fix a device that will not start, in a building with no IT staff?</p><p style="margin: 0 0 6px 0;">Where are the encryption recovery keys kept, and can we get to them if the directory is down?</p><p style="margin: 0;">Which ten devices does the business need back first?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Good teams push bad changes. What separates a rough morning from a lost week is how small the first ring was, how quickly someone could say stop, and whether the business had already said what comes back first.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

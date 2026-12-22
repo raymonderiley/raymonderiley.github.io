@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story Got Out Before We Did | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>September 17, 2025</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The Story Got Out Before We Did</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Nine Minutes</h2>
+At 10:02 a customer posts a screenshot of an error page and writes, "Looks like they got hacked." At 10:06 an employee replies that things have been weird all morning. At 10:11 a reporter asks for comment. Your incident team is still trying to work out whether the problem is a failed certificate or something worse.
+
+Nobody did anything wrong yet. Even so, there are now two events: the technical one, and the story about the technical one. They move at different speeds, and the story is winning.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Silence Is a Statement</h2>
+Teams go quiet for understandable reasons. The facts are incomplete, legal is nervous, and nobody wants to be wrong in public. But people fill a gap with whatever is available, and once they have an explanation they tend to hold on to it. Crisis communication guidance written for <a href="https://www.cdc.gov/healthcommunication/risk_communication.html" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">public health emergencies</a> boils the job down to being first, being right, and being credible. Those three pull against each other, and the way to honor all of them is to say less, sooner.
+
+You do not need to know the cause to speak. You can say what you see, what you are doing, what people should do for now, and when you will speak next. That is a complete message, and it can be true at 10:15.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">What a First Statement Needs</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">What we know:</strong> One or two sentences, limited to what has been confirmed. "Some customers cannot sign in" is a fact. "We have not been breached" is a promise you may not be able to keep.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">What we do not know yet:</strong> Say it plainly. Admitting a gap builds more trust than being caught in one.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">What you should do:</strong> Give people an action, even a small one, such as using the phone line or waiting before retrying a payment.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">When we will be back:</strong> Name a time and keep it, even if the update is that nothing has changed.</p></div>
+Avoid the reflex words. "Out of an abundance of caution" and "we take this seriously" use up the reader's attention and tell them nothing.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps from a rumor appearing to closing the communication loop">
+<defs><marker id="c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Getting an Accurate Word Out Early</text>
+<rect x="10" y="46" width="180" height="130" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">1. Rumor appears</text><text x="22" y="92" font-size="12" fill="#d4d4d4">Post, screenshot, or call</text><text x="22" y="111" font-size="12" fill="#d4d4d4">Facts still incomplete</text><text x="22" y="130" font-size="12" fill="#d4d4d4">Staff see it too</text><text x="22" y="149" font-size="12" fill="#d4d4d4">The clock is running</text>
+<line x1="191" y1="111" x2="208" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c3)"/>
+<rect x="210" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="300" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">2. Hold the line</text><text x="222" y="92" font-size="12" fill="#d4d4d4">Pre-cleared statement</text><text x="222" y="111" font-size="12" fill="#d4d4d4">Known and unknown</text><text x="222" y="130" font-size="12" fill="#d4d4d4">One action to take</text><text x="222" y="149" font-size="12" fill="#d4d4d4">Next update time</text>
+<line x1="391" y1="111" x2="408" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c3)"/>
+<rect x="410" y="46" width="180" height="130" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="500" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. One source</text><text x="422" y="92" font-size="12" fill="#d4d4d4">One spokesperson</text><text x="422" y="111" font-size="12" fill="#d4d4d4">One page you control</text><text x="422" y="130" font-size="12" fill="#d4d4d4">Staff told in parallel</text><text x="422" y="149" font-size="12" fill="#d4d4d4">Facts every 30 min</text>
+<line x1="591" y1="111" x2="608" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c3)"/>
+<rect x="610" y="46" width="180" height="130" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">4. Keep promises</text><text x="622" y="92" font-size="12" fill="#d4d4d4">Update on schedule</text><text x="622" y="111" font-size="12" fill="#d4d4d4">Correct false claims once</text><text x="622" y="130" font-size="12" fill="#d4d4d4">Brief key partners</text><text x="622" y="149" font-size="12" fill="#d4d4d4">Refresh the scripts</text>
+<line x1="791" y1="111" x2="808" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c3)"/>
+<rect x="810" y="46" width="180" height="130" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="900" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. Close the loop</text><text x="822" y="92" font-size="12" fill="#d4d4d4">What happened</text><text x="822" y="111" font-size="12" fill="#d4d4d4">What we changed</text><text x="822" y="130" font-size="12" fill="#d4d4d4">Thank the people</text><text x="822" y="149" font-size="12" fill="#d4d4d4">Review the approvals</text>
+<rect x="10" y="196" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="224" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs the whole time: listening to what customers and staff are saying · a log of every statement and who approved it</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. The second box is the one to prepare in advance. If a holding statement is already cleared, the first accurate sentence takes minutes.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Tell Your Own People First, or at Least at the Same Time</h2>
+Employees are your largest audience and your most believed one. If they learn about the event from social media, they will do what anyone does, and speculate. Send staff a short note with the same facts, the same next-update time, and one clear request about where to send questions. Give managers and frontline staff a few sentences they can say out loud to a customer.
+
+Plan for your normal channels to be part of the problem. If email and chat are down, how do you reach everyone? If your status page runs on the same platform as your product, it will fail at the moment it is needed.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">When the Story Is False</h2>
+Sometimes the rumor is simply wrong, or was made up on purpose. Correct it once, clearly, in the places where it is spreading, and point to one page that you control. Do not argue in the comments, and avoid repeating the false claim in your own headline, because that is the part people will remember. If the content is fabricated, such as an altered image or a cloned voice, keep copies and bring in legal and security early.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+Most communication failures in a crisis are approval failures. The words were ready and nobody could release them. A loose framework fixes that by settling the approvals before the pressure arrives:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Communications:</strong> Owns the words and the schedule. Drafts three holding statements ahead of time: an outage, a possible security event, and a safety event.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Legal:</strong> Reviews those drafts now, and marks which phrases can go out without another review.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Incident lead:</strong> Supplies confirmed facts on a fixed rhythm, for example every 30 minutes, so nobody interrupts the engineers to ask.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Customer service and sales:</strong> Report what they are hearing. They usually pick up on the rumor before anyone else.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">HR:</strong> Owns the message to staff and knows how to reach people outside of work systems.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Executive sponsor:</strong> Agrees in writing that a holding statement can go out within a set time without waiting for them.</p></div>
+Get these people together once for an hour. Hand them a made-up screenshot and a timer. Watch where the draft gets stuck, and fix that one step. You will learn more than you would from a year of editing the plan.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Release a holding statement: known, unknown, what to do, next update time</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Send staff the same facts at the same time, with one place for questions</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Name one spokesperson and one approver, each with a backup</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Begin tracking what is being said, and by whom</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Pause scheduled marketing and social posts</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep every promised update time, even with nothing new to say</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Correct false claims once, and point to one page you control</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Give frontline staff a short script and refresh it as facts change</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Brief key customers, partners, and regulators directly</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Log every statement, who approved it, and when it went out</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Pre-approve three holding statements with legal</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Host the status page away from your main systems</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep an offline contact list and a backup way to reach all staff</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Exercise the approval path against a clock</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Treat communication as a recovery dependency. The status page, mass notification tool, and contact lists need their own recovery targets, their own logins, and a home outside the environment they report on.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">You will be asked to approve words before you have all the facts. Decide now how much you are comfortable saying in the first 30 minutes, so your team does not have to guess.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">How long would it take us to publish one accurate sentence, and who would have to approve it?</p><p style="margin: 0 0 6px 0;">If email and chat were down, how would we reach every employee in an hour?</p><p style="margin: 0 0 6px 0;">Does our status page depend on the systems it reports on?</p><p style="margin: 0 0 6px 0;">Who hears customer rumors first, and how does that reach the incident lead?</p><p style="margin: 0;">Which phrases has legal already cleared?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+You cannot control whether the story starts. You can decide whether the first reliable voice in it is yours. Three drafts, one approver, and a clock will take you most of the way.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

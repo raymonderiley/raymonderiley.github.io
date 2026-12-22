@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The First Four Hours of a Ransomware Crisis | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>May 7, 2026</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The First Four Hours of a Ransomware Crisis</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Note on the Screen</h2>
+At 3:20 a.m. a night operator opens a file share and finds a text file that was not there before. Within ten minutes two more teams report the same thing. The technical work ahead will take days or weeks. The decisions that shape it will be made in the next four hours, mostly by people who were asleep when it began.
+
+This post is about those hours. For what comes after them, see <a href="clean-room-infrastructure.html" class="text-[#00e673] hover:underline">The Clean Room</a> on where to rebuild, and <a href="twortos.html" class="text-[#00e673] hover:underline">We Have Two Different RTOs</a> on how long it can take.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Hour One: Contain Without Tipping Your Hand</h2>
+The first goal is to stop the spread. Disconnect affected systems from the network, and do it in a coordinated way. <a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">Federal response guidance</a> points out that attackers may be watching your communications, so agree on the plan over phone calls or another channel they are not likely to see. Switching machines off is a fallback for when you cannot disconnect them, because powering down can erase evidence held in memory.
+
+Protect the backups in the same hour. Cut the path between production and the backup system, suspend any automatic deletion, and confirm that at least one copy cannot be changed. If you save nothing else, save that.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Hour Two: Declare It</h2>
+Teams lose hours here. Nobody wants to wake an executive for something that may turn out to be small. Make declaring easy and make standing down normal. A false alarm costs a few people a night's sleep. A late declaration can cost you the backups.
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Declare on evidence, not certainty:</strong> A ransom note plus one encrypted system is enough.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Name one incident lead:</strong> That person runs the response and does not also do the technical work.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Separate the rooms:</strong> One group for technical response, one for business and executive decisions, and one person who moves between them.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Write it down:</strong> From the first call, one person keeps a log of times, facts, and decisions.</p></div>
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hour by hour priorities at the start of a ransomware crisis">
+<defs><marker id="c8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Four Hours, Four Priorities</text>
+<rect x="10" y="46" width="180" height="130" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">3:20 a.m.</text><text x="22" y="92" font-size="12" fill="#d4d4d4">Ransom note found</text><text x="22" y="111" font-size="12" fill="#d4d4d4">More than one team</text><text x="22" y="130" font-size="12" fill="#d4d4d4">Do not log in as admin</text><text x="22" y="149" font-size="12" fill="#d4d4d4">Pick up the phone</text>
+<line x1="191" y1="111" x2="208" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c8)"/>
+<rect x="210" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="300" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Hour 1: Contain</text><text x="222" y="92" font-size="12" fill="#d4d4d4">Disconnect systems</text><text x="222" y="111" font-size="12" fill="#d4d4d4">Isolate backups</text><text x="222" y="130" font-size="12" fill="#d4d4d4">Stop auto-deletion</text><text x="222" y="149" font-size="12" fill="#d4d4d4">Separate channel</text>
+<line x1="391" y1="111" x2="408" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c8)"/>
+<rect x="410" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="500" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Hour 2: Declare</text><text x="422" y="92" font-size="12" fill="#d4d4d4">One incident lead</text><text x="422" y="111" font-size="12" fill="#d4d4d4">Two rooms, one link</text><text x="422" y="130" font-size="12" fill="#d4d4d4">Start the log</text><text x="422" y="149" font-size="12" fill="#d4d4d4">Executives awake</text>
+<line x1="591" y1="111" x2="608" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c8)"/>
+<rect x="610" y="46" width="180" height="130" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Hour 3: Trust</text><text x="622" y="92" font-size="12" fill="#d4d4d4">Identity is suspect</text><text x="622" y="111" font-size="12" fill="#d4d4d4">Hold all restores</text><text x="622" y="130" font-size="12" fill="#d4d4d4">Hold failover</text><text x="622" y="149" font-size="12" fill="#d4d4d4">Clean devices only</text>
+<line x1="791" y1="111" x2="808" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c8)"/>
+<rect x="810" y="46" width="180" height="130" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="900" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Hour 4: Speak</text><text x="822" y="92" font-size="12" fill="#d4d4d4">Staff message</text><text x="822" y="111" font-size="12" fill="#d4d4d4">Manual procedures on</text><text x="822" y="130" font-size="12" fill="#d4d4d4">Counsel and insurer</text><text x="822" y="149" font-size="12" fill="#d4d4d4">Plan for days</text>
+<rect x="10" y="196" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="224" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs the whole time: evidence preserved · one written log · no restore until the environment is trusted</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Recovery does not start in these hours. What starts is the protection of everything recovery will depend on.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Hour Three: Decide What You Trust</h2>
+Assume that the directory, the admin accounts, and the management consoles have been touched until you can show otherwise. This feels extreme, and it changes everything: how your team signs in, which laptops they use, and whether failing over is safe. If your recovery site trusts the same directory, moving there may simply bring the attacker with you.
+
+Do not start restoring yet. The pressure to bring something back will be intense, and a restore into an environment the attacker still controls can cost you your only clean copy.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Hour Four: Speak and Set Expectations</h2>
+By now staff know something is wrong. Give them a short, true message and a time for the next one. Tell business leaders to start their manual procedures and to plan for days instead of hours. This is a hard message, and it is far easier to deliver now than on day three, after a string of missed estimates.
+
+Bring in outside help during this window too: counsel, the cyber insurer, law enforcement, and an incident response firm if you have one on retainer. Insurance policies often have conditions about which firms you use and when you call, so read yours before you need it.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+In the first four hours, the plan that matters is the one people can remember. Aim for a single card that answers four questions: who can declare, who can disconnect, who can talk, and who can spend. Building it is a team exercise:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Security:</strong> Defines the evidence that is enough to declare.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Infrastructure and network:</strong> State what can be disconnected quickly, what would break, and who has the hands to do it at 3:00 a.m.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Backup team:</strong> Shows how the backups are isolated, and times it.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Business continuity and operations:</strong> List which processes can run by hand, for how long, and with what forms.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Legal, insurance, and finance:</strong> Provide the phone numbers, policy conditions, and emergency spending limits.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Executives:</strong> Agree to be woken up, and agree on what they will decide and what they will leave to the incident lead.</p></div>
+The card is the fixed part. How each team does its work underneath is up to that team. Review the card after every exercise and keep it to one page, printed, because the shared drive may be the thing that is encrypted.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  Hours One and Two:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Disconnect affected systems in a coordinated way, using a separate channel to talk</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Isolate the backup system and stop automatic deletion</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Declare the incident and name one lead</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Start the log: time, fact, decision, owner</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep evidence; avoid powering off if you can disconnect instead</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Hours Three and Four:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Treat directory and admin accounts as compromised until shown otherwise</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Hold all restores and failovers until the environment is trusted</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Call counsel, insurer, law enforcement, and your response firm</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Tell business units to begin manual procedures and plan for days</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Send the first staff message with the time of the next one</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Print the one-page card and give it to every person named on it</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep clean laptops and separate sign-ins ready for the response team</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Time how long it takes to isolate backups</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Rehearse the 3:00 a.m. call, including who does not pick up</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Containment, backup isolation, and a trust decision on identity come before any recovery step. If your failover is automatic, know how to hold it, because automation cannot tell the difference between a failure and an attack.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">For the first four hours our job is to stop the damage, protect the way back, and tell the truth about the timeline. Asking "when will we be up?" in hour one will get you a guess.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Who can declare a cyber crisis at 3:00 a.m. without asking anyone?</p><p style="margin: 0 0 6px 0;">How many minutes does it take to cut our backups off from production?</p><p style="margin: 0 0 6px 0;">If we could not trust our directory, how would the response team log in?</p><p style="margin: 0 0 6px 0;">Which business processes could run on paper for three days?</p><p style="margin: 0;">What does our insurance policy require us to do first?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Nobody recovers from ransomware in four hours, but plenty of recoveries are won or lost there. Put the first decisions on one page, practice them half asleep, and protect the backups before anything else.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

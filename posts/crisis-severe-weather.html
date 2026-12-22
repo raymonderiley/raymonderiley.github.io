@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Building Is Closed: Leading Through a Severe Weather Crisis | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>February 3, 2026</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The Building Is Closed: Leading Through a Severe Weather Crisis</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">People, Then Everything Else</h2>
+The forecast has been getting worse for three days. By the time the storm arrives, roads are closing, the power is flickering, and the first employee texts to say that water is coming into the house. The recovery site is ready. The question you did not plan for is whether anyone is in a position to run it.
+
+Severe weather is the most familiar item on the risk register, which is why it gets underestimated. In 2025 the United States had <a href="https://climatecentral.org/climate-matters/2025-in-review" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">23 separate weather and climate disasters</a> that each caused at least a billion dollars in damage. Your facility, your staff, and your suppliers can all sit inside the same footprint.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The One Crisis That Gives You a Warning</h2>
+Most of the crises in this series start without notice. Weather usually does not. That lead time is a gift, and it is often spent watching the forecast instead of using it. Work backward from the expected arrival and tie actions to the clock, so that nobody has to win an argument about whether it is too early:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">72 hours out:</strong> Check who is in the path, confirm fuel and generator service, review the recovery site, and ask suppliers about their own plans.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">48 hours out:</strong> Decide on an early shift of critical work to another location. Finish backups and send home anyone who needs to prepare a household.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">24 hours out:</strong> Close the building if that is where things are heading. Move to remote operations while the network is still healthy.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Arrival:</strong> No one travels for the company. Account for people first and equipment second.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">After it passes:</strong> Do not send staff back until the building has been declared safe by someone qualified to say so.</p></div>
+An early failover that turns out to be unnecessary costs a weekend. A late one may be impossible. Agree in advance that nobody will be criticized for moving early.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five timed stages before, during, and after severe weather">
+<defs><marker id="c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Let the Clock Make the Call</text>
+<rect x="10" y="46" width="180" height="130" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">72 hours out</text><text x="22" y="92" font-size="12" fill="#d4d4d4">Who is in the path?</text><text x="22" y="111" font-size="12" fill="#d4d4d4">Fuel and generators</text><text x="22" y="130" font-size="12" fill="#d4d4d4">Recovery site review</text><text x="22" y="149" font-size="12" fill="#d4d4d4">Supplier check</text>
+<line x1="191" y1="111" x2="208" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c6)"/>
+<rect x="210" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="300" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">48 hours out</text><text x="222" y="92" font-size="12" fill="#d4d4d4">Early failover decision</text><text x="222" y="111" font-size="12" fill="#d4d4d4">Data copies finished</text><text x="222" y="130" font-size="12" fill="#d4d4d4">Release staff to prepare</text><text x="222" y="149" font-size="12" fill="#d4d4d4">Stand-ins out of region</text>
+<line x1="391" y1="111" x2="408" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c6)"/>
+<rect x="410" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="500" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">24 hours out</text><text x="422" y="92" font-size="12" fill="#d4d4d4">Close the building</text><text x="422" y="111" font-size="12" fill="#d4d4d4">Shift to remote work</text><text x="422" y="130" font-size="12" fill="#d4d4d4">Test remote load</text><text x="422" y="149" font-size="12" fill="#d4d4d4">Contact list confirmed</text>
+<line x1="591" y1="111" x2="608" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c6)"/>
+<rect x="610" y="46" width="180" height="130" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">Arrival</text><text x="622" y="92" font-size="12" fill="#d4d4d4">No company travel</text><text x="622" y="111" font-size="12" fill="#d4d4d4">Account for people</text><text x="622" y="130" font-size="12" fill="#d4d4d4">Run from elsewhere</text><text x="622" y="149" font-size="12" fill="#d4d4d4">Fixed-time updates</text>
+<line x1="791" y1="111" x2="808" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c6)"/>
+<rect x="810" y="46" width="180" height="130" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="900" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">After</text><text x="822" y="92" font-size="12" fill="#d4d4d4">Qualified safety check</text><text x="822" y="111" font-size="12" fill="#d4d4d4">Damage recorded</text><text x="822" y="130" font-size="12" fill="#d4d4d4">Staff support</text><text x="822" y="149" font-size="12" fill="#d4d4d4">Planned return</text>
+<rect x="10" y="196" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="224" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs the whole time: people before systems · one shared countdown · no criticism for moving early</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Each stage has its own actions, so teams move on the clock and not on a debate about the forecast.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Your Recovery Team Has Families</h2>
+Plans tend to assume that the named person is available, rested, and online. In a regional disaster, that person may be evacuating, caring for a parent, or sitting in the dark with a phone at 9 percent. Every critical role needs a backup who lives somewhere else. If your whole database team lives within twenty miles of the data center, you have one point of failure with several names on it.
+
+Staff support is part of the recovery plan, and it helps to treat it that way. Payroll that arrives on time, flexible leave, a hotel room, or a place to charge a device will do more to bring people back than any runbook.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Long Tail</h2>
+The storm lasts a day. The crisis may last a month. Utilities come back in stages, contractors are booked for miles around, and roads or permits slow every repair. Generators are built to run, but fuel has to be delivered, and everyone in the region is ordering from the same few suppliers.
+
+Plan for a second week, not just the first night. Rotate staff before they are exhausted, watch your recovery site's capacity, and set a clear standard for returning home: stable power, tested network, safe building, and a planned move, not a hopeful one.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+This is the best scenario for bringing teams together for the first time, because everyone understands it and nobody feels accused. Use it to build relationships that will carry over to harder topics:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">HR:</strong> Owns the way you account for people, the staff support options, and an up-to-date contact list that works without the office network.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Facilities and safety:</strong> Decide on closing, inspection, and re-entry. They also know which generator loads are real and which are wishful.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">IT and recovery teams:</strong> Match technical steps to the same clock everyone else is using.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Business leaders:</strong> Name the work that must continue, the work that can pause for a week, and who can do the first kind from elsewhere.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Procurement:</strong> Lines up fuel, equipment, and space before the region needs all three.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Finance and insurance:</strong> Explain what must be photographed, logged, and kept to support a claim.</p></div>
+Hang the framework on the countdown. Each team writes its own actions for 72, 48, and 24 hours, arrival, and after. Put the five lists side by side and look for conflicts, such as IT planning to use a room that facilities plans to lock. That side-by-side view is your framework.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  Before Arrival:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Start the countdown and tell every team which stage you are in</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Identify staff in the path and confirm backups who are outside it</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Decide on early failover or work transfer by the 48-hour mark</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Confirm fuel, generator service, and priority delivery</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Test remote access at the load you expect</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  During and Right After:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Account for every person before discussing systems</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep staff off the roads until officials say it is safe</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Give updates on a fixed schedule by text and phone</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Record damage with photos, times, and costs</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Have the building checked by a qualified person before re-entry</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  The Weeks That Follow:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Rotate people and watch for fatigue</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Track what is running at the recovery site and how long that can last</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Set return criteria and plan the move home</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Ask staff what support they still need</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Distance matters. Production, the recovery site, the backups, and the people who run them should not share one storm track, one power grid, or one fuel supplier. Check all four on the same map.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">We get a warning with this one. The measure of our leadership is how much of that warning we use, and whether our people feel looked after when it is over.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Which critical roles have no backup outside our region?</p><p style="margin: 0 0 6px 0;">Who can order an early failover, and will they be supported if the storm turns?</p><p style="margin: 0 0 6px 0;">How long can the generator run at its real load, and who delivers the fuel?</p><p style="margin: 0 0 6px 0;">How would we account for every employee if the office network were down?</p><p style="margin: 0;">What would we need to run from the recovery site for a full month?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+You cannot move the storm. You can move the work, and you can move people out of harm's way. Do both early, and the technology part becomes the easy part.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

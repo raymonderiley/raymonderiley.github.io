@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every Light Is Green and the Numbers Are Wrong | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>August 14, 2025</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Every Light Is Green and the Numbers Are Wrong</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Crisis Nobody Paged You About</h2>
+The dashboards are green. Response times are normal. Then someone in finance notices that a handful of customer balances do not match, and someone in operations says the inventory count has felt off for a while. By the end of the day you know that a job has been writing bad data for eleven days, and that every system downstream has been trusting it.
+
+Outages are loud. Corrupted data is quiet, and that changes everything about how you respond. In an outage, the clock starts when the system goes down. Here the clock started eleven days ago and you only just found out.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Why Your Usual Recovery Plan Can Make It Worse</h2>
+Replication is built to make the second copy match the first as fast as possible. That is what you want when a data center floods, and it is no help at all when the first copy is wrong. The bad records reached the recovery site within seconds.
+
+Backups are better, but they come with a hard choice. Restoring to the point before the corruption also throws away eleven days of good work: orders, payments, case notes, and shipments that really happened. Restoring everything is simple and destructive. Repairing in place is precise and slow. Many teams end up doing some of both, and that takes people who understand the data, not only the database.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Three Questions That Shape the Response</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">When did it start?</strong> Find the last moment you can prove the data was right. Evidence beats memory here: job logs, reconciliation reports, and change records.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Where did it go?</strong> Follow the data. Reports, partner feeds, invoices, regulatory filings, and analytics may all have copies of the wrong numbers.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">What was decided because of it?</strong> This is the one that gets missed. If someone approved a loan, shipped an order, or reported a figure using bad data, fixing the table does not fix the decision.</p></div>
+Consider malice as well as error. Quiet changes to records can be an attack or fraud. Preserve the logs and a copy of the current state before anyone starts cleaning up, because cleanup destroys evidence.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps from noticing wrong data to restoring trust in it">
+<defs><marker id="c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Recovering Data You Can No Longer Trust</text>
+<rect x="10" y="46" width="180" height="130" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="100" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">1. Something is off</text><text x="22" y="92" font-size="12" fill="#d4d4d4">Balances do not match</text><text x="22" y="111" font-size="12" fill="#d4d4d4">Dashboards still green</text><text x="22" y="130" font-size="12" fill="#d4d4d4">A person noticed first</text><text x="22" y="149" font-size="12" fill="#d4d4d4">Error, fraud, or attack?</text>
+<line x1="191" y1="111" x2="208" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c2)"/>
+<rect x="210" y="46" width="180" height="130" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="300" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">2. Hold still</text><text x="222" y="92" font-size="12" fill="#d4d4d4">Pause jobs and feeds</text><text x="222" y="111" font-size="12" fill="#d4d4d4">Snapshot and keep logs</text><text x="222" y="130" font-size="12" fill="#d4d4d4">Read-only if needed</text><text x="222" y="149" font-size="12" fill="#d4d4d4">Protect old backups</text>
+<line x1="391" y1="111" x2="408" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c2)"/>
+<rect x="410" y="46" width="180" height="130" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="500" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Trace it</text><text x="422" y="92" font-size="12" fill="#d4d4d4">Last known good point</text><text x="422" y="111" font-size="12" fill="#d4d4d4">Where the data went</text><text x="422" y="130" font-size="12" fill="#d4d4d4">Decisions made with it</text><text x="422" y="149" font-size="12" fill="#d4d4d4">Owner confirms scope</text>
+<line x1="591" y1="111" x2="608" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c2)"/>
+<rect x="610" y="46" width="180" height="130" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="700" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">4. Restore or repair</text><text x="622" y="92" font-size="12" fill="#d4d4d4">Work on a side copy</text><text x="622" y="111" font-size="12" fill="#d4d4d4">Replay good activity</text><text x="622" y="130" font-size="12" fill="#d4d4d4">Reconcile to a source</text><text x="622" y="149" font-size="12" fill="#d4d4d4">Owner signs off</text>
+<line x1="791" y1="111" x2="808" y2="111" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c2)"/>
+<rect x="810" y="46" width="180" height="130" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="900" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. Rebuild trust</text><text x="822" y="92" font-size="12" fill="#d4d4d4">Fix reports sent out</text><text x="822" y="111" font-size="12" fill="#d4d4d4">Tell affected parties</text><text x="822" y="130" font-size="12" fill="#d4d4d4">Resume feeds in order</text><text x="822" y="149" font-size="12" fill="#d4d4d4">Add the missing check</text>
+<rect x="10" y="196" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="224" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs the whole time: evidence is preserved · the business data owner is in the room · every correction is logged</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. The second box protects everything after it. Cleaning up before taking a snapshot can destroy both the evidence and the way back.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Hardest Call: Do We Turn It Off?</h2>
+A system that is running and wrong is often more dangerous than one that is down. People keep using it, and every new transaction built on a bad record makes the repair bigger. Yet turning off a system that looks healthy feels extreme, and the pressure to keep going will be strong.
+
+Decide ahead of time who can make that call. It should be a business owner with technical advice, not an engineer alone at midnight. There is middle ground too: make the system read-only, pause outbound feeds, or stop only the affected function.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+Technology can tell you that a record changed. Only the business can tell you that it is wrong. That makes this crisis a team effort by nature, and it gives you a good reason to bring people together who rarely meet:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Data owners in the business:</strong> For each critical data set, ask one question: "How would you know if this was wrong?" The answer becomes your check.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Finance:</strong> They reconcile for a living. Ask what they already compare each day or month, then reuse it instead of inventing something new.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Database and application teams:</strong> Map where the critical data goes after it leaves the source, even if the first version is a sketch on a whiteboard.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Legal and compliance:</strong> Agree on which wrong numbers would have to be corrected with a customer, a partner, or a regulator.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Internal audit:</strong> They can test whether the checks really run, and they often have the attention you need to get the work funded.</p></div>
+Keep it light. Start with three data sets, not thirty. For each one, record the owner, the check, how often it runs, and who gets the call when it fails. Once those three work, other teams tend to ask for theirs.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Pause the suspect job, feed, or function, and stop outbound copies</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Preserve logs and a snapshot of the current state before any cleanup</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Bring in the business data owner, not only the database team</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Decide: stay up, go read-only, or stop</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Protect the older backups from being aged out while you investigate</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Establish the last known good point, with evidence</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>List every downstream system, report, and partner that received the data</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Choose restore, repair, or a mix, and estimate what good work would be lost</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Rebuild a copy off to the side and let the data owner check it first</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Start a list of the decisions that were made using bad data</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Name an owner and a simple check for each critical data set</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep at least some backups longer than your likely detection time</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Practice restoring one table or one account, not just a whole system</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Decide who has the authority to stop a system that is running but wrong</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Availability monitoring will not catch this. You need reconciliation checks, point-in-time recovery, and backup retention that is longer than the time it takes to notice a problem. Test a partial restore, because a full restore may cost more than the corruption did.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">"The system is up" and "the system is right" are two separate statements. Ask for both.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">If our most important data set were wrong today, who would notice first, and how long would it take?</p><p style="margin: 0 0 6px 0;">How far back do our backups go, and is that longer than our answer to the first question?</p><p style="margin: 0 0 6px 0;">Can we restore one customer's records without rolling back everyone?</p><p style="margin: 0 0 6px 0;">Which outside parties receive our data automatically?</p><p style="margin: 0;">Who can take a healthy-looking system offline, and would they feel safe doing it?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+Recovery is usually measured by how fast a system returns. In this crisis it is measured by whether people can believe what the system tells them. Build one check with one data owner this month, and you will be ahead of where most of us start.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

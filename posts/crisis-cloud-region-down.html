@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cloud Is Down and It Is Not Yours to Fix | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>December 7, 2025</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">The Cloud Is Down and It Is Not Yours to Fix</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Waiting Is Not a Strategy, but Neither Is Panic</h2>
+Your provider's status page says it is investigating increased error rates. Half of your applications are down. Your team is excellent, and there is nothing they can repair, because the broken part belongs to someone else. The chief executive wants an estimate, and the honest answer is that nobody in your building has one.
+
+This happened to a lot of organizations in October 2025, when one large cloud region had a disruption that ran for <a href="https://www.infoq.com/news/2025/11/aws-dynamodb-outage-postmortem" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">roughly 15 hours</a>. It began with an automation fault that affected how one internal service was looked up by name, and it spread to services that depended on it. Many of the companies that felt it had never thought of themselves as relying on that region.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Real Crisis Is a Decision</h2>
+In your own data center, the work is fixing. In a provider outage, the work is deciding. Do we wait, or do we fail over? Both have a cost. Waiting costs you hours of downtime you cannot control. Failing over costs effort, risk, possible data loss, and a second move later to come back.
+
+The trap is drifting. Teams wait 30 minutes, then another 30, because recovery always seems close. Three hours later they start a failover that should have started in the first hour, just as the provider begins to recover. Set the decision point before the event: if service X is not back within Y minutes, we move, and this person says go.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two lanes showing waiting with reduced service and moving to another region">
+<defs><marker id="c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Wait or Move, Decided by a Clock</text>
+<text x="12" y="54" font-size="14" font-weight="700" fill="#60a5fa">A. Wait and run reduced</text>
+<rect x="10" y="66" width="230" height="116" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="125" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">Provider outage</text><text x="22" y="112" font-size="12" fill="#d4d4d4">Confirmed by two sources</text><text x="22" y="131" font-size="12" fill="#d4d4d4">Changes frozen</text><text x="22" y="150" font-size="12" fill="#d4d4d4">Decision clock started</text>
+<line x1="241" y1="124" x2="258" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="260" y="66" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="375" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Reduce on purpose</text><text x="272" y="112" font-size="12" fill="#d4d4d4">Optional features off</text><text x="272" y="131" font-size="12" fill="#d4d4d4">Manual steps with the business</text><text x="272" y="150" font-size="12" fill="#d4d4d4">Customers told what works</text>
+<line x1="491" y1="124" x2="508" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="510" y="66" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="625" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Limit reached?</text><text x="522" y="112" font-size="12" fill="#d4d4d4">Compare to the agreed wait limit</text><text x="522" y="131" font-size="12" fill="#d4d4d4">Named person decides</text><text x="522" y="150" font-size="12" fill="#d4d4d4">No silent extensions</text>
+<line x1="741" y1="124" x2="758" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="760" y="66" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="875" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Service returns</text><text x="772" y="112" font-size="12" fill="#d4d4d4">Verify before full load</text><text x="772" y="131" font-size="12" fill="#d4d4d4">Reconcile delayed work</text><text x="772" y="150" font-size="12" fill="#d4d4d4">Stand down in order</text>
+<text x="12" y="226" font-size="14" font-weight="700" fill="#60a5fa">B. Move to the alternate region</text>
+<rect x="10" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="125" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Ready to move?</text><text x="22" y="284" font-size="12" fill="#d4d4d4">Team can sign in there</text><text x="22" y="303" font-size="12" fill="#d4d4d4">Capacity is available</text><text x="22" y="322" font-size="12" fill="#d4d4d4">Data loss understood</text>
+<line x1="241" y1="296" x2="258" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="260" y="238" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="375" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Fail over</text><text x="272" y="284" font-size="12" fill="#d4d4d4">Highest priority first</text><text x="272" y="303" font-size="12" fill="#d4d4d4">Confirm each service</text><text x="272" y="322" font-size="12" fill="#d4d4d4">Vendors checked too</text>
+<line x1="491" y1="296" x2="508" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="510" y="238" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="625" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Run from there</text><text x="522" y="284" font-size="12" fill="#d4d4d4">Watch cost and capacity</text><text x="522" y="303" font-size="12" fill="#d4d4d4">Protect the new data</text><text x="522" y="322" font-size="12" fill="#d4d4d4">Update recovery status</text>
+<line x1="741" y1="296" x2="758" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c5)"/>
+<rect x="760" y="238" width="230" height="116" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="875" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Planned return</text><text x="772" y="284" font-size="12" fill="#d4d4d4">Provider stable for a set time</text><text x="772" y="303" font-size="12" fill="#d4d4d4">Scheduled, not rushed</text><text x="772" y="322" font-size="12" fill="#d4d4d4">Reconcile, then close</text>
+<rect x="10" y="372" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="391" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs across both lanes: customer updates on a fixed schedule</text><text x="500" y="408" text-anchor="middle" font-size="12" fill="#d4d4d4">a written record of each decision and the time it was made</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Both lanes are acceptable. Drifting between them is what costs the most, which is why the limit and the decision-maker are set in advance.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Dependencies You Did Not Know You Had</h2>
+A second region only helps if everything needed to use it also works. These are the pieces that surprise people:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Identity:</strong> If staff sign in through a service tied to the affected region, your recovery team may be locked out of the healthy one.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">The control plane:</strong> Running workloads may survive while the tools to create, resize, or change them do not. A plan that says "we will build it when we need it" depends on the part most likely to fail.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Your vendors:</strong> The payment tool, the ticketing system, and the chat platform may sit in the same region as you.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Capacity:</strong> Everyone else is failing over to the same alternate region at the same moment.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Name records:</strong> If moving traffic means changing records that are managed from the affected region, the switch may be out of reach.</p></div>
+You do not need a perfect map. Take your top five services and ask, for each one, what else has to be alive for it to work somewhere else.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Running Degraded on Purpose</h2>
+There is a third option between waiting and moving: run with less. Take orders and process them later. Show yesterday's inventory with a clear note. Turn off recommendations and keep checkout. Customers forgive a smaller service much faster than a missing one. This has to be designed with the business, because only they can say which parts are optional.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+The question "how long can we wait?" sounds technical, but it belongs to the business. Use it to start the conversation:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Business service owners:</strong> Ask when the pain starts, when it becomes serious, and what they could do by hand in between. You will get better answers than if you ask for an RTO.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Cloud and application teams:</strong> State how long a failover really takes, based on a test, and what data could be lost.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Finance:</strong> Put a rough hourly cost on the top services, so waiting and moving can be compared fairly.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Vendor management:</strong> Find out where your critical suppliers run and what they plan to do if that region fails.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Customer service:</strong> Agree on the message customers will hear while you wait.</p></div>
+From that, write one line per service: who decides, how long we wait, what we do in the meantime, and what we do next. Ten services fit on one page. Teams keep their own runbooks and their own methods. The page is what makes them work together.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Confirm the provider issue from more than one source, including your own monitoring</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Start the decision clock for each critical service</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Freeze changes, so your own work does not add to the confusion</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Test that the recovery team can sign in to the alternate region</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Tell customers and staff what is affected and when you will update them</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Make the wait, degrade, or move call at the agreed time, and record it</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Move the highest priority services first and confirm each before the next</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Turn on manual or reduced-service options with the business</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Track any transactions that will need to be reconciled</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Plan the return trip before you start it</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Write a wait limit and a named decision-maker for each critical service</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep a minimum footprint already running in the alternate region</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Set up emergency access that does not rely on the primary region</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Time a real failover and a real failback at least once a year</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Design so that recovery uses what is already running, and not what has to be created during the event. Pre-provision the critical minimum, keep identity and name records independent of the primary region, and test failback as seriously as failover.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Moving to the cloud moved the repair work to someone else. The accountability to our customers stayed here. What we can control is how long we agree to wait, and what we do in the meantime.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">For our top five services, how long will we wait before we move, and who decides?</p><p style="margin: 0 0 6px 0;">If our main region failed, could our team still log in to the other one?</p><p style="margin: 0 0 6px 0;">When did we last time a full failover, and what was the number?</p><p style="margin: 0 0 6px 0;">Which of our critical vendors run in the same region we do?</p><p style="margin: 0;">What could we turn off to keep the most important part running?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+You will not fix your provider's outage. You can avoid spending the first three hours of it deciding how to decide. Agree on the wait limit while the status page is green.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

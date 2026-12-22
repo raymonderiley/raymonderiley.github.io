@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>That Was Not the CFO: Crisis Response to Deepfake Payment Fraud | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>November 22, 2026</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">That Was Not the CFO: Crisis Response to Deepfake Payment Fraud</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Voice Was Perfect</h2>
+A finance manager gets an email about a confidential acquisition, followed by a short call. The voice is the CFO's, down to the way he clears his throat. The request is urgent, the amount is large, and she is asked to keep it quiet until the announcement. She sends the wire. Forty minutes later she passes the real CFO in the hallway.
+
+What happens in the next hour matters more than how the trick worked. Payment fraud is one of the few crises where money that has left can sometimes be brought back, and the chance shrinks quickly.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Clock You Did Not Know About</h2>
+Speed is the whole response. United States financial authorities say they are most likely to be able to stop or recover fraudulent wires that are <a href="https://www.fincen.gov/system/files/2026-04/RRPFactSheet.pdf" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">reported within 72 hours</a>, and sooner is better. Business email compromise, the wider family this belongs to, cost victims who reported to federal authorities <a href="https://bankingjournal.aba.com/2026/04/fbi-cybercrime-losses-increased-26-in-2025/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">about $3 billion in 2025</a>.
+
+The first call is to your bank's fraud department, asking for a recall of the payment and a hold on the receiving account. The second is a report to law enforcement. Do both before the internal meeting, and before anyone finishes writing up what happened.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Biggest Risk Is Embarrassment</h2>
+The person who sent the payment is the one who can start the clock, and also the one with the most reason to hesitate. If your culture punishes this mistake, you will hear about it on Monday instead of in five minutes. That delay may cost more than the fraud.
+
+Leaders set this in advance. Say it in plain words: "If you think you have been fooled, call right away. You will be thanked." Then mean it when the call comes. These schemes are designed by professionals to work on careful people, and the employee is a victim here as well as a witness.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Money lane and source lane in a deepfake payment fraud crisis">
+<defs><marker id="c10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Chase the Money and Find the Source at the Same Time</text>
+<text x="12" y="54" font-size="14" font-weight="700" fill="#60a5fa">A. Follow the money</text>
+<rect x="10" y="66" width="230" height="116" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="125" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">Payment sent</text><text x="22" y="112" font-size="12" fill="#d4d4d4">Employee speaks up</text><text x="22" y="131" font-size="12" fill="#d4d4d4">No blame, no delay</text><text x="22" y="150" font-size="12" fill="#d4d4d4">Time recorded</text>
+<line x1="241" y1="124" x2="258" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="260" y="66" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="375" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Call the bank</text><text x="272" y="112" font-size="12" fill="#d4d4d4">Fraud department first</text><text x="272" y="131" font-size="12" fill="#d4d4d4">Recall requested</text><text x="272" y="150" font-size="12" fill="#d4d4d4">Hold on receiving account</text>
+<line x1="491" y1="124" x2="508" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="510" y="66" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="625" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Report it</text><text x="522" y="112" font-size="12" fill="#d4d4d4">Law enforcement</text><text x="522" y="131" font-size="12" fill="#d4d4d4">Insurer and counsel</text><text x="522" y="150" font-size="12" fill="#d4d4d4">Within hours, not days</text>
+<line x1="741" y1="124" x2="758" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="760" y="66" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="875" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Stop the next one</text><text x="772" y="112" font-size="12" fill="#d4d4d4">Pending payments held</text><text x="772" y="131" font-size="12" fill="#d4d4d4">Bank changes reviewed</text><text x="772" y="150" font-size="12" fill="#d4d4d4">Recovery tracked</text>
+<text x="12" y="226" font-size="14" font-weight="700" fill="#60a5fa">B. Find the source</text>
+<rect x="10" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="125" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Keep the evidence</text><text x="22" y="284" font-size="12" fill="#d4d4d4">Emails and headers</text><text x="22" y="303" font-size="12" fill="#d4d4d4">Call logs, recordings</text><text x="22" y="322" font-size="12" fill="#d4d4d4">Employee's account</text>
+<line x1="241" y1="296" x2="258" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="260" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="375" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Check for access</text><text x="272" y="284" font-size="12" fill="#d4d4d4">Forwarding rules</text><text x="272" y="303" font-size="12" fill="#d4d4d4">Unfamiliar sign-ins</text><text x="272" y="322" font-size="12" fill="#d4d4d4">What did they know?</text>
+<line x1="491" y1="296" x2="508" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="510" y="238" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="625" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Warn others</text><text x="522" y="284" font-size="12" fill="#d4d4d4">Finance and service desk</text><text x="522" y="303" font-size="12" fill="#d4d4d4">Executive assistants</text><text x="522" y="322" font-size="12" fill="#d4d4d4">Share the pattern</text>
+<line x1="741" y1="296" x2="758" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c10)"/>
+<rect x="760" y="238" width="230" height="116" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="875" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Close the gap</text><text x="772" y="284" font-size="12" fill="#d4d4d4">Callback rule for everyone</text><text x="772" y="303" font-size="12" fill="#d4d4d4">Two people on large sums</text><text x="772" y="322" font-size="12" fill="#d4d4d4">Thank the reporter</text>
+<rect x="10" y="372" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="400" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs across both lanes: the employee is supported · facts are written down as they happen · one contact for the bank</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Lane A starts first, by minutes. Both lanes depend on the same thing: someone feeling safe enough to say it happened.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">It May Not Be Only a Payment</h2>
+A convincing impersonation usually rests on real knowledge. Someone knew about the acquisition, the approval limits, and the CFO's travel. Treat the payment as one symptom, and look for the source:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Mailbox access:</strong> Look for forwarding rules, unfamiliar sign-ins, and threads that were read by someone else.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Other targets:</strong> Ask whether anyone else received a similar message or call this week. There is often more than one.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Changed details:</strong> Review recent changes to vendor bank accounts and payroll deposits.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Reused trust:</strong> The same fake voice can call the service desk and ask for a password reset. Warn them now.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">One Habit Beats Better Detection</h2>
+You cannot train people to hear a good fake, and the fakes keep improving. So take the judgment out of it. Any request to move money, change bank details, or reset privileged access is confirmed through a second channel, using a number you already had. Never use the one in the message. The rule applies to everyone, and it matters most that it applies to the most senior people. An executive who once says "just do it, I am in a hurry" has undone the control for the whole company.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+Fraud falls between departments. Finance sees a payment problem, security sees an email problem, and HR sees a people problem. A short working session gets them looking at the same event:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Finance and treasury:</strong> Own the callback rule, the bank contacts, and the approval limits. They keep the bank's fraud number on paper.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Security:</strong> Investigates the accounts and the source, and watches for follow-up attempts.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Service desk:</strong> Applies the same callback rule to password and access requests.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Executive assistants:</strong> Know how leaders really communicate, and are often the first to sense that something is wrong.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">HR:</strong> Supports the employee and protects the no-blame promise.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Legal and insurance:</strong> Know what the policy covers, since fraud and cyber coverage may be separate.</p></div>
+Ask each group for one thing: a single request that they would never act on without a callback. Combine the answers into a half-page list. Have the chief executive sign it and send it out under their own name. The rest can stay flexible. For more on where AI helps and where it does not, see <a href="ai-in-dr.html" class="text-[#00e673] hover:underline">AI in Disaster Recovery: Co-Pilot, Not Autopilot</a>.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Call the bank's fraud department: request a recall and a hold</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Report it to law enforcement; in the U.S., file with the FBI's Internet Crime Complaint Center</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Stop other pending payments to the same or newly changed accounts</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Preserve emails, call logs, and any recordings</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Reassure the employee, and get their account while it is fresh</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Check mailboxes for forwarding rules and unfamiliar sign-ins</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Alert finance, service desk, and executive assistants to the pattern</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Review recent bank detail changes for vendors and payroll</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Notify insurer and counsel</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Decide what to tell staff, and thank whoever reported it</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Require a callback to a known number for money, bank details, and access</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Require two people for large or unusual payments</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Keep the bank's fraud contacts on paper</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Run a short fake-call exercise with finance and the service desk</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Strong sign-in protection, alerts on mailbox rules, and checks on bank detail changes reduce the opening. The control that stops the loss is a confirmation step that does not rely on how real the request looks or sounds.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Our voices and faces can no longer serve as proof of who we are. When someone calls back to check that it was really us, the right response is "thank you."</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">If a wire went out by mistake right now, who would call the bank, and on what number?</p><p style="margin: 0 0 6px 0;">Has any executive ever skipped the callback, and what happened?</p><p style="margin: 0 0 6px 0;">Would our newest finance employee feel safe reporting this within five minutes?</p><p style="margin: 0 0 6px 0;">Does the service desk use the same rule for access requests?</p><p style="margin: 0;">Does our insurance cover a payment that an employee sent willingly?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+The fake will be good. Let it be good, and make sure that nobody can move money on the strength of a voice. Then make it easy, and safe, to say "I think I was fooled" within minutes.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>

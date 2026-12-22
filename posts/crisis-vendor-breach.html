@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Vendor Got Breached. Now It Is Your Crisis | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>June 5, 2026</span>
+                        <span>5 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Your Vendor Got Breached. Now It Is Your Crisis</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">News Travels Around You</h2>
+You learn about it from a customer, who read it online. A company that processes your payroll, hosts your support tickets, or connects to your sales system has had a security incident. Your account manager is not answering. Your own systems look fine. Within an hour your leadership is asking three questions, and you cannot answer any of them: are we affected, what did they have, and are they still connected to us?
+
+This is becoming a common way to have a bad week. One major <a href="https://www.techrepublic.com/article/news-verizon-dbir-vulnerability-exploitation-2026/" target="_blank" rel="noopener" class="text-[#00e673] hover:underline">2026 breach study</a> found a third party involved in 48 percent of the breaches it examined, up from 30 percent the year before.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">A Crisis You Cannot See Into</h2>
+When the incident is yours, you can look at your own logs. When it belongs to a vendor, you wait for their lawyers to approve a paragraph. That lack of sight is the central feature of this crisis, and it leads to two mistakes. Some teams wait politely for details. Others cut every connection in the first ten minutes and stop their own payroll.
+
+Work from what you can see and control. You know what data you sent them, which accounts they hold in your systems, and which of your processes stop without them. That is enough to begin.
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Access:</strong> What can they reach inside your environment? Think of remote access, service accounts, API keys, and app connections that a business team approved years ago.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Data:</strong> What did you give them, how much, and how far back?</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Service:</strong> If they went dark for two weeks, what would stop, and on which day would it start to hurt?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Cut, Limit, or Watch</h2>
+Disconnecting is a business decision with a security reason. Take the choice in steps. Limit first where you can: change shared secrets, remove standing access, and reduce what the connection may do. Cut fully if there are signs of misuse, if the vendor cannot tell you whether attackers still have access, or if the process can survive without it. If you leave the connection up, watch it closely and set a time to decide again.
+
+Then plan the way back before you cut. A vendor saying "we are fine now" is not a condition for reconnecting. Ask for something specific: how the attacker got in, what was closed, who confirmed it, and what has changed.
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 428" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lane for your own environment and lane for the vendor relationship">
+<defs><marker id="c9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker></defs>
+<text x="500" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — What You Control While You Wait for Answers</text>
+<text x="12" y="54" font-size="14" font-weight="700" fill="#60a5fa">A. Your side: act on what you can see</text>
+<rect x="10" y="66" width="230" height="116" rx="8" fill="#1c0909" stroke="#ef4444" stroke-width="1.8"/><text x="125" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">News arrives</text><text x="22" y="112" font-size="12" fill="#d4d4d4">Time and source recorded</text><text x="22" y="131" font-size="12" fill="#d4d4d4">Vendor page pulled</text><text x="22" y="150" font-size="12" fill="#d4d4d4">Business owner called</text>
+<line x1="241" y1="124" x2="258" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="260" y="66" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="375" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Cut, limit, or watch</text><text x="272" y="112" font-size="12" fill="#d4d4d4">Based on access and evidence</text><text x="272" y="131" font-size="12" fill="#d4d4d4">Secrets changed</text><text x="272" y="150" font-size="12" fill="#d4d4d4">Time set to decide again</text>
+<line x1="491" y1="124" x2="508" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="510" y="66" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="625" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Look inward</text><text x="522" y="112" font-size="12" fill="#d4d4d4">Vendor account activity</text><text x="522" y="131" font-size="12" fill="#d4d4d4">Data they hold for us</text><text x="522" y="150" font-size="12" fill="#d4d4d4">Our own notice duties</text>
+<line x1="741" y1="124" x2="758" y2="124" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="760" y="66" width="230" height="116" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.8"/><text x="875" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Keep working</text><text x="772" y="112" font-size="12" fill="#d4d4d4">Workaround started</text><text x="772" y="131" font-size="12" fill="#d4d4d4">Customers told plainly</text><text x="772" y="150" font-size="12" fill="#d4d4d4">Delayed work tracked</text>
+<text x="12" y="226" font-size="14" font-weight="700" fill="#60a5fa">B. Vendor side: ask, and set terms</text>
+<rect x="10" y="238" width="230" height="116" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.8"/><text x="125" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Reach the right person</text><text x="22" y="284" font-size="12" fill="#d4d4d4">Security contact, not sales</text><text x="22" y="303" font-size="12" fill="#d4d4d4">Contract terms in hand</text><text x="22" y="322" font-size="12" fill="#d4d4d4">Update schedule agreed</text>
+<line x1="241" y1="296" x2="258" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="260" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="375" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Written questions</text><text x="272" y="284" font-size="12" fill="#d4d4d4">How they got in</text><text x="272" y="303" font-size="12" fill="#d4d4d4">Is access closed?</text><text x="272" y="322" font-size="12" fill="#d4d4d4">What of ours was touched?</text>
+<line x1="491" y1="296" x2="508" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="510" y="238" width="230" height="116" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.8"/><text x="625" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Check the answers</text><text x="522" y="284" font-size="12" fill="#d4d4d4">Evidence, not assurances</text><text x="522" y="303" font-size="12" fill="#d4d4d4">Outside confirmation</text><text x="522" y="322" font-size="12" fill="#d4d4d4">Gaps written down</text>
+<line x1="741" y1="296" x2="758" y2="296" stroke="#d4d4d4" stroke-width="2" marker-end="url(#c9)"/>
+<rect x="760" y="238" width="230" height="116" rx="8" fill="#111111" stroke="#ffffff" stroke-width="1.8"/><text x="875" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Reconnect on terms</text><text x="772" y="284" font-size="12" fill="#d4d4d4">New secrets, less reach</text><text x="772" y="303" font-size="12" fill="#d4d4d4">Watched for a set period</text><text x="772" y="322" font-size="12" fill="#d4d4d4">Contract gaps fixed</text>
+<rect x="10" y="372" width="980" height="46" rx="7" fill="#111111" stroke="#404040"/><text x="500" y="391" text-anchor="middle" font-size="12" fill="#d4d4d4">Runs across both lanes: known, unknown, and assumed kept apart</text><text x="500" y="408" text-anchor="middle" font-size="12" fill="#d4d4d4">each decision has a review time · legal works in parallel</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Trigger or highest risk</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Act now: contain or protect</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Assess or decide</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Recover or communicate</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Close out and improve</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:3px solid #d4d4d4;vertical-align:middle;margin-right:6px;"></span><span>Order of work</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Lane A does not wait for lane B. You can protect your own environment long before the vendor can explain what happened in theirs.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Your Customers Do Not Care Whose Fault It Was</h2>
+The people whose data was exposed gave it to you. Pointing at the vendor may be accurate, and it will still sound like an excuse. Say what happened, what it means for them, and what you are doing. Legal can work through the contract in parallel.
+
+Check your own duties as well. If a vendor holds data on your behalf, you may still be the one who has to notify people, and your deadline may depend on when you were told. Record the exact time and method of the first notice.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Building a Loose Framework With Cross-Functional Teams</h2>
+In most companies, nobody owns the full picture of a vendor. Procurement has the contract, IT has the connection, a business unit has the relationship, and accounts payable has the list that is truly complete. Bring those pieces together:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Procurement:</strong> Supplies the contract terms, including notice periods, security contacts, and the right to ask questions.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Accounts payable:</strong> Shares the list of who you pay. It will include vendors that IT has never heard of.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Business owners:</strong> Say what stops without the vendor, and what the workaround is.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Security and identity teams:</strong> List every account, key, and connection for the vendor, and how to turn each one off.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Privacy and legal:</strong> Record what data the vendor holds and who must be told.</p></div>
+Begin with your ten most critical vendors and one page for each. The page holds five things: what they do, what they can reach, what they hold, how to cut them off, and who to call at midnight. Different teams fill in different lines. Then run a 45-minute exercise using one real vendor page and see which lines are blank.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">High-Level Checklist</h2>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  First Hour:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Record when and how you learned about it</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Pull the vendor page: access, data, service, contacts</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Reach their security contact, not only the account manager</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Decide: cut, limit, or watch, and set a time to review that decision</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Look for unusual activity from the vendor's accounts and connections</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  First Day:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Change shared passwords, keys, and tokens</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Send written questions with a deadline for answers</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Start the workaround for any process that depends on them</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Have legal review your own notification duties</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Brief leadership on what is known, unknown, and assumed</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Before It Happens:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Build a one-page record for each critical vendor</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Remove access that vendors no longer need</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Put notice times and cooperation terms into contracts at renewal</p><p style="margin: 0 0 6px 0; padding-left: 3ch; text-indent: -3ch;"><span class="text-[#00e673]" style="display:inline-block;width:3ch;text-indent:0;" aria-hidden="true">&#9744;</span>Test one workaround for real, for one day</p></div>
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Give each vendor its own identity, limited reach, and a tested off switch. A connection you cannot turn off in 15 minutes without breaking something unexpected is a dependency you have not finished documenting.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">We can hand off the work. We cannot hand off the responsibility. The fair test of our vendor program is how fast we can say what a vendor can reach and what they hold.</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Five Questions to Ask Your Team</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Could we list, today, every connection our top ten vendors have into our environment?</p><p style="margin: 0 0 6px 0;">What data of ours do they hold that they no longer need?</p><p style="margin: 0 0 6px 0;">How long could we run without each one?</p><p style="margin: 0 0 6px 0;">Who has the authority to cut a vendor off, and who has to be told first?</p><p style="margin: 0;">What would we need to see before we reconnected?</p></div>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+You will probably hear about it late, and you will not get all the facts. Prepare the parts that are yours: a page per vendor, an off switch that works, and a workaround somebody has tried.
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>
