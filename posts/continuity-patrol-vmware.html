@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuity Patrol in an On-Premises VMware Environment: Architecture, Engineering, and Administration | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between selection:bg-white selection:text-black relative overflow-x-hidden">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-[#00e673]">&lt;</span>Raymond E. Riley<span class="text-[#00e673]">/&gt;</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-400">
+                <a href="../index.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../about.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../experience.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../certificates.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../skills.html" class="nav-link hover:text-white transition-colors flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+                <a href="../contact.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-neutral-300 border border-neutral-800 hover:bg-neutral-800 hover:text-white transition-all">Contact</a>
+                <a href="../blog.html" class="px-4 py-2 rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Blog</a>
+                <a href="../masterttexs.html" class="px-2 py-1 text-xs max-w-[95px] inline-block text-center leading-tight rounded-lg bg-[#00e673] text-black font-semibold hover:bg-[#00cc55] transition-all">Exercise Simulations</a>
+            </nav>
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none text-xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-neutral-900 px-6 py-4 space-y-3">
+            <a href="../index.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Home<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../about.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>About<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../experience.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Experience<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../certificates.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Certification/Training<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../skills.html" class="block text-neutral-300 hover:text-white flex items-center gap-1.5"><span class="text-[#00e673]">&lt;</span>Skills<span class="text-[#00e673]">/&gt;</span></a>
+            <a href="../contact.html" class="block text-neutral-300 hover:text-white font-semibold">Contact</a>
+            <a href="../blog.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Blog<span class="text-white">/&gt;</span></a>
+            <a href="../masterttexs.html" class="block text-[#00e673] font-semibold flex items-center gap-1.5"><span class="text-white">&lt;</span>Exercise Simulations<span class="text-white">/&gt;</span></a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <a href="../blog.html" class="text-sm font-mono text-neutral-400 hover:text-[#00e673] transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Master Blog
+                </a>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Blog Article Container -->
+                <article class="p-6 md:p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800 backdrop-blur-sm transition-all space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-neutral-500">
+                        <span>October 13, 2026</span>
+                        <span>14 min read</span>
+                    </div>
+<!--Fill in blog content here -->
+<pre class="text-sm font-mono text-neutral-400 whitespace-pre-wrap break-words"><code>
+<h2 class="text-3xl md:text-2xl font-bold mb-4 text-[#00e673] text-center">Continuity Patrol in an On-Premises VMware Environment: Architecture, Engineering, and Administration</h2>
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Why VMware Replication Alone Is Not Enough</h2>
+If you run an on-premises VMware vSphere environment, you probably already have a replication tool doing the heavy lifting at the hypervisor or storage layer—VMware Site Recovery Manager (SRM), storage-array replication, Zerto, or native replication. Those tools move blocks and power on virtual machines at the disaster recovery (DR) site. What they do not solve on their own is everything that happens around those virtual machines: database consistency checks, Active Directory and DNS updates, firewall and NAT policy flips, application startup sequencing across heterogeneous Linux and Windows tiers, drift detection between production and DR, and audit-ready compliance evidence.
+
+That is the gap Perpetuuiti's <strong class="font-bold text-white">Continuity Patrol™</strong> is built to close. Positioned as a Unified Enterprise Resiliency Management Platform, Continuity Patrol™ acts as an agentless, orchestration-focused control plane that sits above your hypervisor, storage, network, database, and application layers. Rather than replacing your VMware replication engine, it coordinates it end to end alongside your operating systems, databases, identity services, and—crucially for teams planning a future platform shift—modern virtualization targets like <strong class="font-bold text-white">Red Hat OpenShift Virtualization</strong>.
+
+In this post, we will walk through setting up and running Continuity Patrol™ in an on-premises VMware environment from three perspectives: <strong class="font-bold text-white">architecture</strong> (where the components live and how they stay isolated), <strong class="font-bold text-white">engineering</strong> (how you wire it into vSphere, storage, OS, and automation), and <strong class="font-bold text-white">day-two administration</strong> (how you handle drift, run weekly drills, and stay audit-ready).
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Architecture: Where Continuity Patrol Sits in Your VMware Estate</h2>
+The first architectural rule of disaster recovery orchestration is simple: <strong class="font-bold text-white">never put the control plane inside the failure domain it is supposed to recover.</strong> If your primary data center goes dark—or gets encrypted during a ransomware event—the orchestration platform must already be running at the DR site (or inside an isolated recovery environment).
+
+In a standard dual-site on-premises VMware deployment, the Continuity Patrol™ control plane is deployed in the <strong class="font-bold text-white">DR site</strong> on a hardened management cluster, backed by a dedicated metadata database (such as Microsoft SQL Server or Oracle Database). All communication between Continuity Patrol™ and the managed infrastructure is encrypted, and the metadata database stores the topology, dependency graphs, workflow definitions, and audit history.
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Agentless Communication:</strong> Continuity Patrol™ avoids deploying persistent agents onto production VMs. It communicates over native, enterprise-grade protocols: SSH for Linux/Unix (including Red Hat Enterprise Linux / RHEL and AIX), OpenSSH/WMI for Windows, SNMP for storage and network gear, and REST/vendor APIs for VMware vCenter, SRM, and storage arrays.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Unified Control Plane:</strong> It integrates directly with VMware vSphere (and also supports Microsoft Hyper-V, Nutanix AHV, and major public clouds), pulling together replication status, server health, database states, and network dependencies into one operational workspace.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Red Hat OpenShift Virtualization Path:</strong> According to Red Hat's partner ecosystem documentation, Perpetuuiti's Continuity Patrol™ platform includes support for <strong class="font-bold text-white">OpenShift Virtualization</strong> as part of its DR and business continuity capabilities. That means if your on-premises roadmap includes migrating or modernizing VMs off VMware onto Red Hat OpenShift, you can keep a single orchestration plane governing both environments during the transition and afterward.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Isolated Recovery Compatibility:</strong> The platform is built to orchestrate not just traditional site failovers, but also cyber recovery workflows into immutable, air-gapped, or isolated recovery vaults.</p></div>
+
+<!-- ===== DESIGN 1 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continuity Patrol on-premises VMware dual-site architecture">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d4d4d4"/></marker>
+    <marker id="a1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker>
+    <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+  </defs>
+  <text x="500" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 1 — Continuity Patrol™ Dual-Site On-Premises VMware Architecture</text>
+
+  <!-- Primary Site -->
+  <rect x="20" y="50" width="380" height="400" rx="10" fill="#0a0a0a" stroke="#525252" stroke-width="2"/>
+  <text x="210" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Primary Data Center (Production)</text>
+
+  <rect x="40" y="92" width="340" height="100" rx="7" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#60a5fa">VMware vSphere Cluster (Prod)</text>
+  <text x="55" y="136" font-size="11.5" fill="#d4d4d4">• vCenter Server &amp; ESXi Hosts</text>
+  <text x="55" y="154" font-size="11.5" fill="#d4d4d4">• Tier-0 / Tier-1 Workloads (RHEL, Windows)</text>
+  <text x="55" y="172" font-size="11.5" fill="#d4d4d4">• Databases (Oracle, SQL Server, SAP HANA)</text>
+
+  <rect x="40" y="208" width="340" height="90" rx="7" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="210" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">Core Network &amp; Identity Services</text>
+  <text x="55" y="252" font-size="11.5" fill="#d4d4d4">• Active Directory / DNS / NTP</text>
+  <text x="55" y="270" font-size="11.5" fill="#d4d4d4">• Firewall / NAT / Load Balancers (SNMP / API)</text>
+
+  <rect x="40" y="314" width="340" height="110" rx="7" fill="#111111" stroke="#737373" stroke-width="1.5"/>
+  <text x="210" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Primary Storage &amp; Replication Layer</text>
+  <text x="55" y="358" font-size="11.5" fill="#d4d4d4">• SAN / NAS / Block Arrays</text>
+  <text x="55" y="376" font-size="11.5" fill="#d4d4d4">• VMware SRM / Array-Based Replication</text>
+  <text x="55" y="394" font-size="11.5" fill="#d4d4d4">• Native or 3rd-Party Continuous Replication</text>
+
+  <!-- DR Site -->
+  <rect x="520" y="50" width="460" height="400" rx="10" fill="#04140c" stroke="#00e673" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="750" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#00e673">DR Site / Recovery Data Center</text>
+
+  <!-- Continuity Patrol Control Plane -->
+  <rect x="540" y="92" width="420" height="125" rx="7" fill="#05190f" stroke="#00e673" stroke-width="2"/>
+  <text x="750" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#00e673">Continuity Patrol™ Control Plane (HA / Mgmt Cluster)</text>
+  <text x="555" y="136" font-size="11.5" fill="#d4d4d4">• Orchestration Engine + Dependency Discovery Engine</text>
+  <text x="555" y="154" font-size="11.5" fill="#d4d4d4">• AI Agents: LISA™ (Live Ops / Audit) &amp; DAVE™ (IaC / Workflows)</text>
+  <text x="555" y="172" font-size="11.5" fill="#d4d4d4">• Encrypted Metadata DB (Oracle / SQL Server)</text>
+  <text x="555" y="190" font-size="11.5" fill="#d4d4d4">• Integrations: ServiceNow / BMC CMDB, Ansible, Terraform</text>
+
+  <!-- Target Compute -->
+  <rect x="540" y="232" width="205" height="90" rx="7" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="642" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#60a5fa">DR vSphere Cluster</text>
+  <text x="552" y="274" font-size="11" fill="#d4d4d4">• DR vCenter &amp; ESXi</text>
+  <text x="552" y="290" font-size="11" fill="#d4d4d4">• Recovery VMs / Isolated</text>
+  <text x="560" y="306" font-size="11" fill="#d4d4d4">Test Bubble VLANs</text>
+
+  <!-- OpenShift Virtualization target -->
+  <rect x="755" y="232" width="205" height="90" rx="7" fill="#1c0909" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="857" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#f87171">OpenShift Virtualization</text>
+  <text x="767" y="274" font-size="11" fill="#d4d4d4">• Red Hat OpenShift Target</text>
+  <text x="767" y="290" font-size="11" fill="#d4d4d4">• VM Modernization &amp; DR</text>
+  <text x="767" y="306" font-size="11" fill="#d4d4d4">• Unified Orchestration</text>
+
+  <!-- DR Storage -->
+  <rect x="540" y="338" width="420" height="86" rx="7" fill="#111111" stroke="#737373" stroke-width="1.5"/>
+  <text x="750" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DR Storage &amp; Immutable Recovery Vault</text>
+  <text x="555" y="382" font-size="11.5" fill="#d4d4d4">• Replicated LUNs / Datastores + Snapshot Targets</text>
+  <text x="555" y="400" font-size="11.5" fill="#d4d4d4">• Air-Gapped / Immutable Vault for Cyber Recovery Drills</text>
+
+  <!-- Arrows -->
+  <line x1="380" y1="369" x2="538" y2="369" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#a1b)"/>
+  <text x="459" y="358" text-anchor="middle" font-size="10.5" fill="#60a5fa">block / VM</text>
+  <text x="459" y="384" text-anchor="middle" font-size="10.5" fill="#60a5fa">replication</text>
+
+  <path d="M540,142 L410,142 L410,142 L382,142" stroke="#00e673" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#a1g)"/>
+  <text x="459" y="132" text-anchor="middle" font-size="10" fill="#00e673">agentless API /</text>
+  <text x="459" y="156" text-anchor="middle" font-size="10" fill="#00e673">SSH / WMI / SNMP</text>
+
+  <line x1="642" y1="217" x2="642" y2="230" stroke="#00e673" stroke-width="2" marker-end="url(#a1g)"/>
+  <line x1="857" y1="217" x2="857" y2="230" stroke="#00e673" stroke-width="2" marker-end="url(#a1g)"/>
+
+  <!-- Footer bar -->
+  <rect x="20" y="470" width="960" height="46" rx="7" fill="#111111" stroke="#404040"/>
+  <text x="500" y="490" text-anchor="middle" font-size="11.5" fill="#d4d4d4">Key Principle: Continuity Patrol™ lives at the DR site (outside the primary failure domain) and orchestrates</text>
+  <text x="500" y="506" text-anchor="middle" font-size="11.5" fill="#d4d4d4">failover, failback, drift checks, and cyber-recovery drills across VMware vSphere and Red Hat OpenShift Virtualization.</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#04140c;border:2px dashed #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>DR site boundary (hosts the control plane)</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#05190f;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Continuity Patrol™ orchestration &amp; AI agents</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>VMware vSphere compute clusters</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1c0909;border:2px solid #ef4444;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Red Hat OpenShift Virtualization target</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:2.5px solid #60a5fa;vertical-align:middle;margin-right:6px;"></span><span>Storage / hypervisor data replication</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:24px;height:0;border-top:2px dashed #00e673;vertical-align:middle;margin-right:6px;"></span><span>Encrypted agentless orchestration channel</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 1. Placing Continuity Patrol™ in the DR management cluster ensures the orchestration plane survives a primary-site outage while maintaining agentless visibility into both production and recovery stacks.</p></div>
+<!-- ===== DESIGN 1 END ===== -->
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Engineering: Setting Up Continuity Patrol on VMware</h2>
+Getting Continuity Patrol™ from an OVA/server build to a working, one-click DR orchestrator is mostly an engineering exercise in <strong class="font-bold text-white">least-privilege access, dependency mapping, and automation hygiene</strong>. Here is the build sequence that works in enterprise VMware shops:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">1. Deploy the Control Plane &amp; Metadata DB:</strong> Stand up the Continuity Patrol™ server on your DR management cluster with redundant NICs on the out-of-band/DR management VLAN. Connect it to a dedicated, encrypted metadata database (SQL Server or Oracle) and configure multi-level authentication integrated with Active Directory.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">2. Lock Down Firewall Rules &amp; Service Accounts:</strong> Because the platform is agentless, you must open narrow, explicitly scoped management ports from the Continuity Patrol™ server to your managed tiers—HTTPS (443) for vCenter, SRM, and storage APIs; SSH (22) for RHEL/Linux guests; WinRM/WMI/OpenSSH for Windows; and SNMPv3 for network/storage telemetry. Store all credentials in a password vault integration rather than hardcoding them into workflows.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">3. Connect ITSM &amp; CMDB Sources:</strong> Integrate with ServiceNow, BMC Remedy, or Jira Service Management so recovery plans stay anchored to your authoritative CMDB rather than stale spreadsheets.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">4. Run Dependency Discovery:</strong> Use Continuity Patrol's Dependency Discovery Engine to auto-discover application, database, server, storage, and network interdependencies across both production and DR. This turns tribal SME knowledge into a live dependency graph that dictates exact recovery sequencing.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">5. Build &amp; Validate Recovery Workflows:</strong> Combine built-in vSphere/storage connectors with <strong class="font-bold text-white">Ansible, Terraform, Chef, or Puppet</strong> automation. Use <strong class="font-bold text-white">DAVE™</strong> (Digital Automation Virtual Engineer) to convert legacy Word/Excel runbooks into executable, validated workflows in plain English—removing fragile copy-paste shell scripts from your DR playbook.</p></div>
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Execution Flow: Dependency-Aware Failover at Machine Speed</h2>
+When you trigger a planned switchover, an unplanned failover, or a scheduled DR drill, Continuity Patrol™ executes tasks <strong class="font-bold text-white">in parallel wherever dependencies allow</strong>, and strictly <strong class="font-bold text-white">in sequence wherever dependencies require it</strong>. On VMware, a typical Tier-0 recovery wave looks like this:
+
+<!-- ===== DESIGN 2 START ===== -->
+<div class="my-2 p-4 rounded-xl border border-neutral-800 bg-black/60" style="white-space: normal;"><svg font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="width:100%;height:auto;display:block" viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continuity Patrol dependency-aware VMware failover workflow">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e673"/></marker>
+  </defs>
+  <text x="500" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Design 2 — Dependency-Aware Recovery Execution Flow (One-Click Orchestration)</text>
+
+  <g font-size="11" fill="#d4d4d4">
+    <rect x="15" y="65" width="145" height="165" rx="8" fill="#08111f" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="87" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#60a5fa">1. Pre-Checks</text>
+    <text x="25" y="112">• Verify RPO / sync lag</text>
+    <text x="25" y="130">• Check DR ESXi capacity</text>
+    <text x="25" y="148">• Detect config drift</text>
+    <text x="25" y="166">• Confirm change ticket</text>
+    <text x="25" y="184">• Pre-validate workflow</text>
+    <text x="25" y="202">  via DAVE™</text>
+
+    <rect x="180" y="65" width="145" height="165" rx="8" fill="#1a1306" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="252" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#fbbf24">2. Storage &amp; SRM</text>
+    <text x="190" y="112">• Quiesce prod (planned)</text>
+    <text x="190" y="130">• Promote DR LUNs</text>
+    <text x="190" y="148">• Trigger VMware SRM</text>
+    <text x="190" y="166">  or array failover</text>
+    <text x="190" y="184">• Rescan &amp; mount</text>
+    <text x="190" y="202">  DR datastores</text>
+
+    <rect x="345" y="65" width="145" height="165" rx="8" fill="#0a0a0a" stroke="#525252" stroke-width="1.5"/>
+    <text x="417" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#ffffff">3. Network &amp; ID</text>
+    <text x="355" y="112">• Flip port groups /</text>
+    <text x="363" y="128">SDN segments</text>
+    <text x="355" y="146">• Update DNS / NAT</text>
+    <text x="355" y="164">• Apply firewall rules</text>
+    <text x="355" y="182">• Validate AD / LDAP</text>
+    <text x="355" y="200">  reachability</text>
+
+    <rect x="510" y="65" width="145" height="165" rx="8" fill="#0a0a0a" stroke="#00e673" stroke-width="1.5"/>
+    <text x="582" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#00e673">4. DB &amp; App Boot</text>
+    <text x="520" y="112">• Boot DB VMs first</text>
+    <text x="520" y="130">• Recover Oracle / SQL</text>
+    <text x="520" y="148">  / SAP HANA services</text>
+    <text x="520" y="166">• Start middleware &amp;</text>
+    <text x="520" y="184">  RHEL / Win app tiers</text>
+    <text x="520" y="202">• Parallel wave execution</text>
+
+    <rect x="675" y="65" width="145" height="165" rx="8" fill="#05190f" stroke="#00e673" stroke-width="1.5"/>
+    <text x="747" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#00e673">5. Validation</text>
+    <text x="685" y="112">• Synthetic app checks</text>
+    <text x="685" y="130">• Port &amp; service probes</text>
+    <text x="685" y="148">• DB row-count /</text>
+    <text x="685" y="164">  integrity checks</text>
+    <text x="685" y="182">• Anomaly checks for</text>
+    <text x="685" y="200">  cyber recovery</text>
+
+    <rect x="840" y="65" width="145" height="165" rx="8" fill="#111111" stroke="#ffffff" stroke-width="2"/>
+    <text x="912" y="88" text-anchor="middle" font-weight="700" font-size="12.5" fill="#ffffff">6. Evidence &amp; Ops</text>
+    <text x="850" y="112">• Real-time RTO/RPO</text>
+    <text x="858" y="128">scorecard (LISA™)</text>
+    <text x="850" y="146">• Export audit evidence</text>
+    <text x="858" y="162">(ISO 22301, DORA)</text>
+    <text x="850" y="180">• Update ITSM ticket</text>
+    <text x="850" y="198">• Notify exec dashboard</text>
+  </g>
+
+  <g stroke="#00e673" stroke-width="2.2" marker-end="url(#a2)">
+    <line x1="160" y1="148" x2="178" y2="148"/>
+    <line x1="325" y1="148" x2="343" y2="148"/>
+    <line x1="490" y1="148" x2="508" y2="148"/>
+    <line x1="655" y1="148" x2="673" y2="148"/>
+    <line x1="820" y1="148" x2="838" y2="148"/>
+  </g>
+
+  <rect x="15" y="255" width="970" height="44" rx="7" fill="#111111" stroke="#404040"/>
+  <text x="500" y="274" text-anchor="middle" font-size="11.5" fill="#d4d4d4">Failback uses the same dependency graph in reverse: re-protect LUNs, resync deltas, quiesce DR, promote Primary,</text>
+  <text x="500" y="290" text-anchor="middle" font-size="11.5" fill="#d4d4d4">and run the identical validation suite so you never leave an environment half-restored.</text>
+</svg><div class="text-xs text-neutral-300" style="margin:14px 0 0 0;padding:10px 12px;border:1px solid #262626;border-radius:8px;background:#0a0a0a;line-height:1.4;"><span class="font-bold font-mono text-[#00e673]" style="display:block;margin:0 0 8px 0;">Legend</span><div style="display:flex;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#08111f;border:2px solid #3b82f6;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Pre-execution validation &amp; drift checks</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#1a1306;border:2px solid #f59e0b;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Storage &amp; VMware SRM failover</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #525252;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Network, DNS, NAT, firewall &amp; identity</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#0a0a0a;border:2px solid #00e673;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Database &amp; application tier startup</span></span><span style="display:inline-flex;align-items:center;margin:0 18px 6px 0;"><span style="display:inline-block;width:18px;height:12px;background:#111111;border:2px solid #ffffff;border-radius:3px;vertical-align:middle;margin-right:6px;"></span><span>Automated evidence &amp; compliance reporting</span></span></div></div><p class="text-xs text-neutral-500 mt-3" style="margin:12px 0 0 0;">Design 2. Each phase acts as a hard gate. Dependent application tiers do not boot until storage, network, DNS, and databases pass automated health checks.</p></div>
+<!-- ===== DESIGN 2 END ===== -->
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">Day-Two Administration: Keeping DR Honest</h2>
+Most DR platforms fail not on deployment day, but six months later when someone patches a RHEL kernel in production, adds a new VLAN, or modifies a database connection string without updating the DR site. Day-two administration in Continuity Patrol™ focuses on four operational habits:
+
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Continuous Drift Management:</strong> Run scheduled drift checks comparing production and DR VMs for CPU/memory mismatches, OS patch deviations, missing firewall rules, and storage capacity gaps. Treat a drift alert like a failed backup—assign it to an owner and clear it before the next test window.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Routine Automated Drills:</strong> Perpetuuiti reports over 150,000 automated recovery drills executed across its customer base. Instead of a single stressful annual fire drill, schedule non-disruptive automated validation drills monthly or weekly into isolated DR VLANs so your recovery muscle memory stays fresh and RTO/RPO numbers are proven, not estimated.</p><p style="margin: 0 0 6px 0;"><strong class="font-bold text-lg text-[#00e673]">Plain-English Ops with LISA™:</strong> Use <strong class="font-bold text-white">LISA™</strong> (Live Incident Service Assistant) to query real-time recovery readiness, inspect dependency bottlenecks, coordinate drill planning, and generate post-drill reports and executive dashboards without hunting through raw logs.</p><p style="margin: 0;"><strong class="font-bold text-lg text-[#00e673]">Audit-Ready Compliance Evidence:</strong> Every drill and failover produces timestamped, exportable evidence aligned with regulatory frameworks like <strong class="font-bold text-white">ISO 22301, DORA, and FCA/PRA</strong>—saving days of manual screenshot gathering before an audit.</p></div>
+
+<h2 class="text-sm font-bold font-mono text-[#00e673]">  The Technical View:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Continuity Patrol™ does not replace VMware replication—it turns replication into a repeatable, dependency-aware recovery engine. Place the control plane in the DR site, connect it agentlessly via encrypted APIs/SSH/WMI/SNMP, anchor dependencies to your CMDB, automate drift checks, and keep an eye on Red Hat OpenShift Virtualization if your long-term roadmap moves beyond vSphere.</p></div><h2 class="text-sm font-bold font-mono text-[#00e673]">  Leadership Translation:</h2><div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Buying replication software does not guarantee you can recover an application. Continuity Patrol™ removes the manual runbooks, human hand-offs, and SME bottlenecks that slow recovery down—turning an annual fire drill into a predictable, audit-ready capability with measurable RTO/RPO performance.</p></div>
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">The Bottom Line</h2>
+If your VMware DR plan still relies on a 40-page Word document and two senior engineers remembering which database starts before which middleware service, your bottleneck is orchestration, not storage. Deploying a dedicated, agentless control plane like Continuity Patrol™ at your DR site gives you the dependency mapping, drift control, and automated validation needed to prove your recovery objectives every week—and gives you a clear bridge if you modernize toward Red Hat OpenShift Virtualization down the road.
+
+<h2 class="text-xl font-bold font-mono text-[#00e673]">References</h2>
+<div style="padding-left: 2ch; white-space: normal; margin: 0;"><p style="margin: 0 0 6px 0;">Perpetuuiti — Continuity Patrol™ Product Overview: <a href="https://ptechnosoft.com/products/continuity-patrol/" target="_blank" class="text-[#00e673] hover:underline">https://ptechnosoft.com/products/continuity-patrol/</a></p><p style="margin: 0;">Red Hat — Accelerating VM Migration and Modernization with Red Hat OpenShift Virtualization Partner Ecosystem: <a href="https://www.redhat.com/en/blog/accelerating-vm-migration-modernization-red-hat-virtualization-partner-ecosystem-momentum" target="_blank" class="text-[#00e673] hover:underline">https://www.redhat.com/en/blog/accelerating-vm-migration-modernization-red-hat-virtualization-partner-ecosystem-momentum</a></p></div>
+</code></pre>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 border-t border-neutral-900 bg-black/90 py-8 px-6 text-center text-sm text-neutral-500 font-mono">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Raymond E. Riley. All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/raymonderiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://linkedin.com/in/RaymondERiley" target="_blank" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                <a href="../contact.html" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+    </script>
+</body>
+</html>
