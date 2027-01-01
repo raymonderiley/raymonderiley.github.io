@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Raymond E. Riley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            800: '#166534',
+                            950: '#052e16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                <span class="text-brand-500">&lt;</span>Raymond E. Riley<span class="text-brand-500">/&gt;</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="index.html" class="nav-link hover:text-brand-400 transition-colors">Home</a>
+                <a href="about.html" class="nav-link hover:text-brand-400 transition-colors">About</a>
+                <a href="experience.html" class="nav-link hover:text-brand-400 transition-colors">Experience</a>
+                <a href="certificates.html" class="nav-link hover:text-brand-400 transition-colors">Certificates</a>
+                <a href="skills.html" class="nav-link hover:text-brand-400 transition-colors">Skills</a>
+                <a href="contact.html" class="px-4 py-2 rounded-lg bg-brand-600 text-white hover:bg-brand-500 transition-all shadow-lg shadow-brand-600/20">Contact</a>
+            </nav>
+
+            <button id="menu-btn" class="md:hidden text-slate-300 focus:outline-none text-xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
+            <a href="index.html" class="block text-slate-300">Home</a>
+            <a href="about.html" class="block text-slate-300">About</a>
+            <a href="experience.html" class="block text-slate-300">Experience</a>
+            <a href="certificates.html" class="block text-slate-300">Certificates</a>
+            <a href="skills.html" class="block text-slate-300">Skills</a>
+            <a href="contact.html" class="block text-brand-400 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-32 pb-20 px-6 max-w-6xl mx-auto">
+        <div class="mb-12">
+            <span class="text-brand-400 text-xs font-semibold uppercase tracking-wider">Background</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-white mt-2">About Me</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div class="space-y-4 text-slate-300 leading-relaxed">
+                <p>
+                    Exploring emerging technologies, continuous learning, and fostering innovative solutions are what drive my daily workflow. As someone deeply passionate about cloud computing and systems architecture, I love diving into complex challenges and leaving a real technical footprint.
+                </p>
+                <p>
+                    Every project is a chance to expand my horizons and enjoy the engineering journey. The best part of my technical career? The rush of resolving legacy constraints, stabilizing infrastructure components, and scaling performance.
+                </p>
+                <div class="pt-6 grid grid-cols-2 gap-4 border-t border-slate-800">
+                    <div><strong class="text-white block text-sm">Focus:</strong> <span class="text-slate-400 text-sm">Hybrid Cloud / Automation</span></div>
+                    <div><strong class="text-white block text-sm">Location:</strong> <span class="text-slate-400 text-sm">United States</span></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl space-y-6">
+                <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-brand-500"></i> Core Philosophy
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    I believe secure infrastructures rely on strict baselines, rigorous auditing, and automation. By minimizing manual repetition through custom scripts, organizations can focus on scaling forward rather than firefighting recurring issues.
+                </p>
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                    <i class="fa-solid fa-quote-left text-brand-500 mr-2"></i> "Simplicity is prerequisite for reliability."
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-900 text-center text-xs text-slate-500">
+        <p>&copy; <span id="year"></span> Raymond E. Riley.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

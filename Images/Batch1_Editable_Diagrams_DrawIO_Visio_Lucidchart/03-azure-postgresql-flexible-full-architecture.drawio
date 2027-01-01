@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-20T00:00:00.000Z" agent="Gemini" version="24.0.0">
+  <diagram id="pg-flex-full" name="PostgreSQL Flexible Full DR">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="#000000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t3" value="Azure Database for PostgreSQL Flexible Server: Full End-to-End HA &amp; WAL Geo-Restore" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#00e673;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="200" y="15" width="1000" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_r1" value="PRIMARY REGION (ZONE-REDUNDANT HA)" style="swimlane;startSize=28;fillColor=#0a0a0a;strokeColor=#00e673;fontColor=#00e673;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="520" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_az1" value="AZ 1 — Primary&#xa;PostgreSQL + PgBouncer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#00e673;fontColor=#fff;" vertex="1" parent="pg_r1">
+          <mxGeometry x="30" y="60" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_az2" value="AZ 2 — Sync Standby&#xa;RPO = 0 | RTO 60-120s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#3b82f6;fontColor=#93c5fd;" vertex="1" parent="pg_r1">
+          <mxGeometry x="280" y="60" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_wal" value="WAL Archive + Automated Snapshots" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#f59e0b;fontColor=#fcd34d;" vertex="1" parent="pg_r1">
+          <mxGeometry x="100" y="175" width="320" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_r2" value="PAIRED REGION (DR &amp; CLEAN ROOM)" style="swimlane;startSize=28;fillColor=#0a0a0a;strokeColor=#3b82f6;fontColor=#93c5fd;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="610" y="80" width="390" height="290" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_geo" value="Geo-Restore Server&#xa;(New FQDN! Update Private DNS CNAME)&#xa;WAL Replay CPU/IO Bottleneck" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#f59e0b;fontColor=#fcd34d;" vertex="1" parent="pg_r2">
+          <mxGeometry x="35" y="60" width="320" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg_rr" value="Cross-Region Read Replica (Optional)&#xa;Async Promotion | Lower RTO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#3b82f6;fontColor=#93c5fd;" vertex="1" parent="pg_r2">
+          <mxGeometry x="35" y="175" width="320" height="80" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

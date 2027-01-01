@@ -1,114 +1,323 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Technical Skills | Raymond E. Riley</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            800: '#166534',
-                            950: '#052e16',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZS57X026L"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-YZS57X026L');
+</script>
+<!--End google-->
+
+<meta charset="UTF-8">
+<title>The Ransomware Recovery Order</title>
+<style>
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: radial-gradient(circle at 50% 30%, #0a1c12 0%, #000000 70%);
+    border-radius: 20px;
+    padding: 50px 50px 50px 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Main layout grid to place the sidebar and workflow side-by-side */
+  .content-layout {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 20px 0;
+  }
+  
+  /* Sidebar container matching the workflow height with overflow hidden for continuous scrolling wheel effect */
+  .sidebar-wrapper {
+    width: 120px;
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  @keyframes continuousScroll {
+    0% {
+      transform: translateY(0px) rotate(-8deg);
+    }
+    100% {
+      transform: translateY(-138px) rotate(-8deg);
+    }
+  }
+
+  /* Moving track holding duplicate cards for a seamless infinite loop wheel */
+  .scroll-track {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 95px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: continuousScroll 4s linear infinite;
+  }
+
+  /* Ransomware Alert Box - softer, rounded, floating look */
+  .ransomware-alert {
+    width: 95px;
+    background: rgba(30, 8, 8, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(239, 68, 68, 0.7);
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  .ransomware-alert svg {
+    color: #ef4444;
+  }
+  .ransomware-alert span {
+    font-size: 8px;
+    font-weight: 800;
+    color: #ef4444;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .telemetry-text {
+    font-size: 6.5px;
+    color: #f87171;
+    font-family: monospace;
+    opacity: 0.85;
+    letter-spacing: 0.2px;
+  }
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .header h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span {
+    color: #22c55e;
+  }
+  .header p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #86efac;
+    opacity: 0.8;
+    margin: 0;
+  }
+  .workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex: 1;
+  }
+  /* Relaxed, softer rounded cards with subtle glow */
+  .card {
+    background: rgba(8, 24, 15, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(34, 197, 94, 0.35);
+    border-radius: 22px;
+    padding: 24px 14px;
+    flex: 1;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34, 197, 94, 0.7);
+  }
+  .badge {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 14px;
+    color: #000000;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  }
+  .icon-container {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: #4ade80;
+  }
+  .card h3 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+  }
+  .card p {
+    font-size: 10.5px;
+    color: #bbf7d0;
+    opacity: 0.85;
+    margin: 0;
+    line-height: 1.4;
+  }
+  .arrow {
+    color: #22c55e;
+    opacity: 0.7;
+    font-size: 24px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .footer {
+    text-align: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer p {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4ade80;
+    opacity: 0.9;
+    letter-spacing: 1.5px;
+    margin: 0;
+  }
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+<body>
 
-    <!-- Header Navigation -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span class="text-green-500">&lt;</span>Raymond E. Riley<span class="text-green-500">/&gt;</span>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="index.html" class="nav-link hover:text-brand-400 transition-colors">Home</a>
-                <a href="about.html" class="nav-link hover:text-brand-400 transition-colors">About</a>
-                <a href="experience.html" class="nav-link hover:text-brand-400 transition-colors">Experience</a>
-                <a href="certificates.html" class="nav-link hover:text-brand-400 transition-colors">Certificates</a>
-                <a href="skills.html" class="nav-link hover:text-brand-400 transition-colors">Skills</a>
-                <a href="contact.html" class="px-4 py-2 rounded-lg bg-brand-600 text-white hover:bg-brand-500 transition-all shadow-lg shadow-brand-600/20">Contact</a>
-            </nav>
-
-            <button id="menu-btn" class="md:hidden text-slate-300 focus:outline-none text-xl">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
-            <a href="index.html" class="block text-slate-300">Home</a>
-            <a href="about.html" class="block text-slate-300">About</a>
-            <a href="experience.html" class="block text-slate-300">Experience</a>
-            <a href="certificates.html" class="block text-slate-300">Certificates</a>
-            <a href="skills.html" class="block text-slate-300">Skills</a>
-            <a href="contact.html" class="block text-brand-400 font-medium">Contact</a>
-        </div>
-    </header>
-
-<main class="flex-grow pt-32 pb-20 px-6 max-w-6xl mx-auto w-full">
-    <div class="mb-12">
-        <span class="text-neutral-400 text-xs font-semibold uppercase tracking-wider">Expertise</span>
-        <h1 class="text-3xl md:text-4xl font-bold text-white mt-2">Professional Skills</h1>
+<div class="slide">
+  <div class="main-content">
+    <div class="header">
+      <h1>The Ransomware Recovery Order:</h1>
+      <h1><span>What to Restore First</span></h1>
+      <p>RR</p>
     </div>
 
-    <!-- Skills Category Card -->
-    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-shield-halved text-neutral-400"></i> Disaster Recovery & Business Continuity
-        </h2>
-        
-        <!-- Initialskill tag pills -->
-        <div class="flex flex-wrap gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Disaster Recovery (DR)</span>          
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Cyber-Recovery</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Business Continuity Plan (BCP)</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">High Availability (HA)</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Zerto</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Veeam Backup & Replication</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Veeam Recovery Orchestrator</span>  
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Veeam One</span>  
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Rubrik</span>
-
+    <!-- Layout container holding the scrolling sidebar and workflow cards -->
+    <div class="content-layout">
+      <!-- Sidebar containing the continuous wheel-like scrolling track with a single card -->
+      <div class="sidebar-wrapper">
+        <div class="scroll-track">
+          <!-- Single Item -->
+          <div class="ransomware-alert">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>RANSOMWARE DETECTED</span>
+            <div class="telemetry-text">ERR_CODE: 0x884</div>
+          </div>
         </div>
+      </div>
+
+      <div class="workflow">
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="badge">1</div>
+          <div class="icon-container">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3>IDENTITY & AUTHENTICATION</h3>
+          <p>Restore identity services and verify access controls.</p>
+        </div>
+
+        <div class="arrow">&rsaquo;</div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="badge">2</div>
+          <div class="icon-container">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          </div>
+          <h3>CORE NETWORK SERVICES</h3>
+          <p>Bring up essential infrastructure like DNS, DHCP, and AD.</p>
+        </div>
+
+        <div class="arrow">&rsaquo;</div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="badge">3</div>
+          <div class="icon-container">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>SECURITY MONITORING</h3>
+          <p>Restore security tools and validate system integrity.</p>
+        </div>
+
+        <div class="arrow">&rsaquo;</div>
+
+        <!-- Card 4 -->
+        <div class="card">
+        <div class="badge">4</div>
+          <div class="icon-container">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <h3>BUSINESS APPLICATIONS</h3>
+          <p>Recover critical applications and related dependencies.</p>
+        </div>
+
+        <div class="arrow">&rsaquo;</div>
+
+        <!-- Card 5 -->
+        <div class="card">
+          <div class="badge">5</div>
+          <div class="icon-container">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+          </div>
+          <h3>USER ACCESS</h3>
+          <p>Restore user access and validate operations.</p>
+        </div>
+      </div>
     </div>
 
-    <!-- Second Skills Category Card -->
-    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-6 md:p-8 mb-8">
-        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-network-wired text-neutral-400"></i> Infrastructure, Identity & Cloud
-        </h2>
-        
-        <div class="flex flex-wrap gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Active Directory</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Microsoft Entra ID</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Okta Identity Management</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">VMware Virtualization</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Microsoft Azure</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">Fortinet Firewalls</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm font-medium hover:border-neutral-600 transition-colors cursor-default">PowerShell Automation</span>
-        </div>
+    <div class="footer">
+      <p>THE SAFE, STAGED APPROACH. &nbsp;&nbsp;|&nbsp;&nbsp; REDUCES RISK. &nbsp;|&nbsp; RESTORES CONFIDENCE. &nbsp;|&nbsp; THE BUSINESS STARTS BACK SAFELY.</p>
     </div>
-</main>
+  </div>
+</div>
 
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-slate-900 text-center text-xs text-slate-500">
-        <p>&copy; <span id="year"></span> Raymond E. Riley.</p>
-    </footer>
-
-    <script src="js/main.js"></script>
 </body>
 </html>

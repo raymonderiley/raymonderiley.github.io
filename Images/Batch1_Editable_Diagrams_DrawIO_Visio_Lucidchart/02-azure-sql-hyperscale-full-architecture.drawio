@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-20T00:00:00.000Z" agent="Gemini" version="24.0.0">
+  <diagram id="sql-hyperscale-full" name="SQL Hyperscale Full DR">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="#000000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t2" value="Azure SQL Database Hyperscale: Full End-to-End Architecture &amp; Snapshot Recovery" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#00e673;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="200" y="15" width="1000" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_r1" value="PRIMARY REGION (HYPERSCALE 4-TIER ARCHITECTURE)" style="swimlane;startSize=28;fillColor=#0a0a0a;strokeColor=#00e673;fontColor=#00e673;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="960" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_c" value="Primary Compute Node&#xa;+ RBPEX Local SSD Cache" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#00e673;fontColor=#fff;" vertex="1" parent="hs_r1">
+          <mxGeometry x="30" y="55" width="190" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_nr" value="Named / HA Replicas&#xa;(Same-Region Fault Domain)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#525252;fontColor=#d4d4d4;" vertex="1" parent="hs_r1">
+          <mxGeometry x="30" y="160" width="190" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_log" value="Log Service&#xa;Landing Zone (SSD)&#xa;Infinite Log History" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#3b82f6;fontColor=#93c5fd;" vertex="1" parent="hs_r1">
+          <mxGeometry x="270" y="80" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_ps" value="Page Servers (1 TB each)&#xa;Parallel Catch-Up&#xa;Constant-Time Snapshots" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#00e673;fontColor=#fff;" vertex="1" parent="hs_r1">
+          <mxGeometry x="510" y="80" width="200" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_st" value="Azure Storage&#xa;Authoritative Copy&#xa;Zero-IO Snapshots" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#f59e0b;fontColor=#fcd34d;" vertex="1" parent="hs_r1">
+          <mxGeometry x="760" y="75" width="170" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_r2" value="SECONDARY REGION &amp; CLEAN-ROOM PITR" style="swimlane;startSize=28;fillColor=#0a0a0a;strokeColor=#3b82f6;fontColor=#93c5fd;fontFamily=Courier New;" vertex="1" parent="1">
+          <mxGeometry x="40" y="385" width="960" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_geo" value="GZRS / RA-GRS Snapshot Vault&#xa;(Set at Creation Time!)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#f59e0b;fontColor=#fcd34d;" vertex="1" parent="hs_r2">
+          <mxGeometry x="40" y="45" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_pitr" value="Clean-Room PITR Restore (T-15 min)&#xa;Private Endpoint Isolated VNet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#00e673;fontColor=#fff;" vertex="1" parent="hs_r2">
+          <mxGeometry x="360" y="55" width="280" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="hs_rep" value="Geo-Replica (Optional)&#xa;Async Copy / Lower RTO" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=#3b82f6;fontColor=#93c5fd;" vertex="1" parent="hs_r2">
+          <mxGeometry x="690" y="55" width="230" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
